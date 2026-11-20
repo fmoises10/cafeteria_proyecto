@@ -17,6 +17,8 @@ public class ReporteController {
         private final ContenedorRepository contenedorRepository;
         private final InsumoRepository insumoRepository;
         private final UsuarioRepository usuarioRepository;
+        private final DetalleVentaRepository detalleVentaRepository;
+        private final ProductoRepository productoRepository;
 
         public ReporteController(
                         VentaRepository ventaRepository,
@@ -24,7 +26,9 @@ public class ReporteController {
                         ConsumoRepository consumoRepository,
                         ContenedorRepository contenedorRepository,
                         InsumoRepository insumoRepository,
-                        UsuarioRepository usuarioRepository) {
+                        UsuarioRepository usuarioRepository,
+                        DetalleVentaRepository detalleVentaRepository,
+                        ProductoRepository productoRepository) {
 
                 this.ventaRepository = ventaRepository;
                 this.cajaRepository = cajaRepository;
@@ -32,9 +36,37 @@ public class ReporteController {
                 this.contenedorRepository = contenedorRepository;
                 this.insumoRepository = insumoRepository;
                 this.usuarioRepository = usuarioRepository;
+                this.detalleVentaRepository = detalleVentaRepository;
+                this.productoRepository = productoRepository;
         }
 
-        // REPORTE DE VENTAS
+        private String nombreCompleto(Usuario usuario) {
+                if (usuario == null) {
+                        return "Usuario no identificado";
+                }
+
+                String nombre = usuario.getNombre() == null ? "" : usuario.getNombre().trim();
+                String apellidos = usuario.getApellidos() == null ? "" : usuario.getApellidos().trim();
+
+                String completo = (nombre + " " + apellidos).trim();
+
+                return completo.isEmpty() ? "Usuario no identificado" : completo;
+        }
+
+        private String identificarUsuario(Usuario usuario) {
+                if (usuario == null) {
+                        return "Usuario no identificado";
+                }
+
+                String nombre = nombreCompleto(usuario);
+                String ci = usuario.getCi();
+
+                if (ci == null || ci.trim().isEmpty()) {
+                        return nombre + " (CI no registrado)";
+                }
+
+                return nombre + " (CI: " + ci.trim() + ")";
+        }
 
         @GetMapping("/ventas")
         public Map<String, Object> reporteVentas() {
@@ -42,9 +74,13 @@ public class ReporteController {
                 List<Venta> ventas = ventaRepository.findAll();
 
                 Map<Long, Usuario> usuarios = new HashMap<>();
-
                 for (Usuario usuario : usuarioRepository.findAll()) {
                         usuarios.put(usuario.getId(), usuario);
+                }
+
+                Map<Long, Producto> productos = new HashMap<>();
+                for (Producto producto : productoRepository.findAll()) {
+                        productos.put(producto.getId(), producto);
                 }
 
                 double totalVentas = ventas.stream()
@@ -72,13 +108,8 @@ public class ReporteController {
 
                         Usuario usuario = usuarios.get(venta.getUsuarioId());
 
-                        String nombreUsuario = usuario != null
-                                        ? usuario.getNombre()
-                                        : "No identificado";
-
-                        String rolUsuario = usuario != null
-                                        ? usuario.getRol()
-                                        : "-";
+                        String nombre = nombreCompleto(usuario);
+                        String identificacion = identificarUsuario(usuario);
 
                         Map<String, Object> registro = new LinkedHashMap<>();
 
@@ -86,18 +117,37 @@ public class ReporteController {
                         registro.put("fecha", venta.getFecha());
                         registro.put("total", venta.getTotal());
                         registro.put("metodoPago", venta.getMetodoPago());
+
                         registro.put("usuarioId", venta.getUsuarioId());
+                        registro.put("usuario", identificacion);
+                        registro.put("vendedor", identificacion);
+                        registro.put("nombreUsuario", nombre);
+                        registro.put("apellidos", usuario != null ? usuario.getApellidos() : null);
+                        registro.put("ci", usuario != null ? usuario.getCi() : null);
+                        registro.put("username", usuario != null ? usuario.getUsername() : null);
+                        registro.put("rol", usuario != null ? usuario.getRol() : "-");
 
-                        registro.put("usuario", nombreUsuario);
-                        registro.put("rol", rolUsuario);
+                        List<Map<String, Object>> productosVenta = new ArrayList<>();
 
-                        // Compatibilidad con la versión actual de reportes.html
-                        registro.put("vendedor", nombreUsuario);
+                        List<DetalleVenta> detalles = detalleVentaRepository.findByVentaId(venta.getId());
 
+                        for (DetalleVenta detalle : detalles) {
+
+                                Producto producto = productos.get(detalle.getProductoId());
+
+                                Map<String, Object> item = new LinkedHashMap<>();
+                                item.put("nombre",
+                                                producto != null ? producto.getNombre() : "Producto no encontrado");
+                                item.put("cantidad", detalle.getCantidad());
+
+                                productosVenta.add(item);
+                        }
+
+                        registro.put("productos", productosVenta);
                         detalleVentas.add(registro);
                 }
 
-                Map<String, Object> reporte = new HashMap<>();
+                Map<String, Object> reporte = new LinkedHashMap<>();
 
                 reporte.put("cantidadVentas", ventas.size());
                 reporte.put("totalVentas", totalVentas);
@@ -109,14 +159,10 @@ public class ReporteController {
                 return reporte;
         }
 
-        // REPORTE DE CAJAS
-
         @GetMapping("/cajas")
         public List<Caja> reporteCajas() {
                 return cajaRepository.findAll();
         }
-
-        // REPORTE DE CONSUMOS
 
         @GetMapping("/consumos")
         public Map<String, Object> reporteConsumos() {
@@ -124,50 +170,34 @@ public class ReporteController {
                 List<Consumo> consumos = consumoRepository.findAll();
 
                 Map<Long, Contenedor> contenedores = new HashMap<>();
-
-                for (Contenedor c : contenedorRepository.findAll()) {
-                        contenedores.put(c.getId(), c);
+                for (Contenedor contenedor : contenedorRepository.findAll()) {
+                        contenedores.put(contenedor.getId(), contenedor);
                 }
 
                 Map<Long, Insumo> insumos = new HashMap<>();
-
-                for (Insumo i : insumoRepository.findAll()) {
-                        insumos.put(i.getId(), i);
+                for (Insumo insumo : insumoRepository.findAll()) {
+                        insumos.put(insumo.getId(), insumo);
                 }
 
                 Map<Long, Usuario> usuarios = new HashMap<>();
-
-                for (Usuario u : usuarioRepository.findAll()) {
-                        usuarios.put(u.getId(), u);
+                for (Usuario usuario : usuarioRepository.findAll()) {
+                        usuarios.put(usuario.getId(), usuario);
                 }
 
                 Map<Long, Map<String, Object>> totalesPorInsumo = new LinkedHashMap<>();
-
                 List<Map<String, Object>> detalle = new ArrayList<>();
 
                 for (Consumo consumo : consumos) {
 
                         Contenedor contenedor = contenedores.get(consumo.getContenedorId());
-
                         Insumo insumo = insumos.get(consumo.getInsumoId());
-
                         Usuario usuario = usuarios.get(consumo.getUsuarioId());
 
-                        String nombreInsumo = insumo != null
-                                        ? insumo.getNombre()
-                                        : "Insumo no encontrado";
+                        String nombreInsumo = insumo != null ? insumo.getNombre() : "Insumo no encontrado";
 
-                        String unidad = insumo != null
-                                        ? insumo.getUnidad()
-                                        : "";
+                        String unidad = insumo != null ? insumo.getUnidad() : "";
 
-                        String codigoContenedor = contenedor != null
-                                        ? contenedor.getCodigoBarras()
-                                        : "-";
-
-                        String nombreUsuario = usuario != null
-                                        ? usuario.getNombre()
-                                        : "Usuario no encontrado";
+                        String codigoContenedor = contenedor != null ? contenedor.getCodigoBarras() : "-";
 
                         Map<String, Object> registro = new LinkedHashMap<>();
 
@@ -177,20 +207,20 @@ public class ReporteController {
                         registro.put("unidad", unidad);
                         registro.put("cantidad", consumo.getCantidad());
                         registro.put("contenedor", codigoContenedor);
-                        registro.put("usuario", nombreUsuario);
+
+                        registro.put("usuario", identificarUsuario(usuario));
+                        registro.put("usuarioId", consumo.getUsuarioId());
+                        registro.put("ci", usuario != null ? usuario.getCi() : null);
 
                         detalle.add(registro);
 
                         Long clave = consumo.getInsumoId();
 
                         Map<String, Object> resumen = totalesPorInsumo.computeIfAbsent(clave, k -> {
-
                                 Map<String, Object> nuevo = new LinkedHashMap<>();
-
                                 nuevo.put("insumo", nombreInsumo);
                                 nuevo.put("unidad", unidad);
                                 nuevo.put("cantidadTotal", 0.0);
-
                                 return nuevo;
                         });
 
@@ -204,11 +234,7 @@ public class ReporteController {
                 Map<String, Object> reporte = new LinkedHashMap<>();
 
                 reporte.put("cantidadRegistros", consumos.size());
-
-                reporte.put(
-                                "totalPorInsumo",
-                                new ArrayList<>(totalesPorInsumo.values()));
-
+                reporte.put("totalPorInsumo", new ArrayList<>(totalesPorInsumo.values()));
                 reporte.put("consumos", detalle);
 
                 return reporte;

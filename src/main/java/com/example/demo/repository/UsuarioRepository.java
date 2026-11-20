@@ -1,3 +1,4 @@
+
 package com.example.demo.repository;
 
 import com.example.demo.model.Usuario;
@@ -8,4 +9,10 @@ import java.util.Optional;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByEmail(String email);
+
+    Optional<Usuario> findByEmailIgnoreCase(String email);
+
+    Optional<Usuario> findByUsernameIgnoreCase(String username);
+
+    Optional<Usuario> findByCiIgnoreCase(String ci);
 }

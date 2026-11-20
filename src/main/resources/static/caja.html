@@ -60,12 +60,9 @@
             border-radius: 16px;
         }
 
-        .modal-header {
-            border-bottom: none;
-        }
-
+        .modal-header,
         .modal-footer {
-            border-top: none;
+            border: none;
         }
     </style>
 </head>
@@ -87,18 +84,29 @@
         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
             <div>
                 <h3 class="fw-bold mb-1">Control de Caja</h3>
-                <p class="text-secondary mb-0">Administración de apertura, movimientos y cierre</p>
+                <p class="text-secondary mb-0">
+                    Apertura, movimientos y cierre de tu caja
+                </p>
+                <small id="usuarioActual" class="text-secondary"></small>
             </div>
+
             <span id="estado" class="badge text-bg-secondary fs-6 p-2">
                 Consultando caja...
             </span>
         </div>
 
-        <div id="apertura" class="card p-4 mb-4">
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <!-- APERTURA -->
+        <div id="apertura" class="card p-4 mb-4" style="display:none;">
+
             <h5 class="section-title mb-3">
                 <i class="bi bi-unlock me-2"></i>Abrir caja
             </h5>
-            <p class="text-secondary">Registra el dinero inicial disponible en caja.</p>
+
+            <p class="text-secondary">
+                Registra el dinero inicial disponible para trabajar.
+            </p>
 
             <div class="row align-items-end">
                 <div class="col-md-4">
@@ -106,25 +114,30 @@
                     <input type="number" id="montoInicial" class="form-control" step="0.01" min="0"
                         placeholder="Ej. 100.00">
                 </div>
+
                 <div class="col-md-3 mt-3 mt-md-0">
-                    <button class="btn btn-primary w-100" onclick="abrirCaja()">
+                    <button id="btnAbrir" class="btn btn-primary w-100" onclick="abrirCaja()">
                         <i class="bi bi-unlock me-1"></i> Abrir caja
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- CAJA ABIERTA -->
         <div id="cierre" style="display:none;">
 
             <h5 class="section-title mb-3">Resumen de caja actual</h5>
 
             <div class="row g-3 mb-4">
+
                 <div class="col-md-4">
                     <div class="card p-3">
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-secondary mb-1">Monto inicial</p>
-                                <div class="stat-value">Bs <span id="mostrarInicial">0.00</span></div>
+                                <div class="stat-value">
+                                    Bs <span id="mostrarInicial">0.00</span>
+                                </div>
                             </div>
                             <i class="bi bi-wallet2 stat-icon text-primary"></i>
                         </div>
@@ -136,8 +149,12 @@
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-secondary mb-1">Ventas en efectivo</p>
-                                <div class="stat-value">Bs <span id="totalEfectivo">0.00</span></div>
-                                <small class="text-secondary"><span id="cantidadEfectivo">0</span> ventas</small>
+                                <div class="stat-value">
+                                    Bs <span id="totalEfectivo">0.00</span>
+                                </div>
+                                <small class="text-secondary">
+                                    <span id="cantidadEfectivo">0</span> ventas
+                                </small>
                             </div>
                             <i class="bi bi-cash stat-icon text-success"></i>
                         </div>
@@ -149,16 +166,21 @@
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-secondary mb-1">Efectivo esperado</p>
-                                <div class="stat-value text-success">Bs <span id="mostrarEsperado">0.00</span></div>
+                                <div class="stat-value text-success">
+                                    Bs <span id="mostrarEsperado">0.00</span>
+                                </div>
                             </div>
                             <i class="bi bi-calculator stat-icon text-success"></i>
                         </div>
                     </div>
                 </div>
+
             </div>
 
+            <!-- MÉTODOS DE PAGO -->
             <div class="card p-4 mb-4">
                 <h5 class="section-title mb-3">Ventas por método de pago</h5>
+
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead>
@@ -172,8 +194,10 @@
                 </div>
             </div>
 
+            <!-- MOVIMIENTOS -->
             <div class="card p-4 mb-4">
                 <h5 class="section-title mb-3">Detalle de ventas en efectivo</h5>
+
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead>
@@ -189,10 +213,12 @@
                 </div>
             </div>
 
+            <!-- CIERRE -->
             <div class="card p-4 mb-4">
                 <h5 class="section-title mb-2">
                     <i class="bi bi-lock me-2"></i>Cerrar caja
                 </h5>
+
                 <p class="text-secondary">
                     Cuenta el dinero físico disponible e ingresa el total contado.
                 </p>
@@ -201,8 +227,9 @@
                     <div class="col-md-4">
                         <label class="form-label">Dinero contado (Bs)</label>
                         <input type="number" id="montoFinal" class="form-control" step="0.01" min="0"
-                            placeholder="Ej. 108.00">
+                            placeholder="Ej. 120.00">
                     </div>
+
                     <div class="col-md-3 mt-3 mt-md-0">
                         <button class="btn btn-danger w-100" onclick="cerrarCaja()">
                             <i class="bi bi-lock me-1"></i> Cerrar caja
@@ -210,12 +237,16 @@
                     </div>
                 </div>
             </div>
+
         </div>
 
-        <div class="card p-4 mb-4">
+        <!-- HISTORIAL: SOLO ADMINISTRADOR -->
+        <div id="seccionHistorial" class="card p-4 mb-4" style="display:none;">
+
             <h5 class="section-title mb-3">
                 <i class="bi bi-clock-history me-2"></i>Historial de cajas
             </h5>
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
@@ -240,13 +271,14 @@
             <button class="btn btn-outline-secondary" onclick="volver()">
                 <i class="bi bi-arrow-left me-1"></i> Volver
             </button>
-            <p id="mensaje" class="mb-0 fw-semibold"></p>
         </div>
+
     </div>
 
-    <!-- Modal de confirmación de cierre -->
+    <!-- MODAL DE CONFIRMACIÓN -->
     <div class="modal fade" id="modalConfirmarCierre" tabindex="-1" aria-labelledby="tituloModalCierre"
         aria-hidden="true">
+
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
 
@@ -255,12 +287,13 @@
                         <i class="bi bi-exclamation-circle text-warning me-2"></i>
                         Confirmar cierre de caja
                     </h5>
+
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
 
                 <div class="modal-body text-center py-4">
                     <p class="text-secondary mb-2">
-                        Estás a punto de cerrar la caja actual.
+                        Estás a punto de cerrar tu caja actual.
                     </p>
 
                     <div class="bg-light rounded-3 p-3 mb-3">
@@ -270,9 +303,8 @@
                         </h3>
                     </div>
 
-                    <p class="mb-0">
-                        ¿Confirmas que deseas cerrar esta caja?
-                    </p>
+                    <p class="mb-0">¿Confirmas que deseas cerrar esta caja?</p>
+
                     <small class="text-danger">
                         Esta operación registrará el cierre de caja.
                     </small>
@@ -282,6 +314,7 @@
                     <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
                         Cancelar
                     </button>
+
                     <button type="button" class="btn btn-danger px-4" id="btnConfirmarCierre"
                         onclick="confirmarCierreCaja()">
                         <i class="bi bi-lock me-1"></i> Confirmar cierre
@@ -295,18 +328,105 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+
+        let rolUsuario = "";
+        let modalCierre = null;
+
+        function mostrarMensaje(texto, tipo = "info") {
+            const elemento = document.getElementById("mensaje");
+
+            elemento.textContent = texto;
+            elemento.className = "alert alert-" + tipo;
+        }
+
+        function limpiarMensaje() {
+            const elemento = document.getElementById("mensaje");
+            elemento.textContent = "";
+            elemento.className = "alert d-none";
+        }
+
+        function dinero(valor) {
+            return Number(valor ?? 0).toFixed(2);
+        }
+
+        function formatearFecha(fecha) {
+            if (!fecha) return "-";
+
+            const fechaConvertida = new Date(fecha);
+
+            if (isNaN(fechaConvertida.getTime())) {
+                return fecha;
+            }
+
+            return fechaConvertida.toLocaleString();
+        }
+
+        async function verificarSesion() {
+            try {
+                const respuesta = await fetch("/login/actual", {
+                    credentials: "same-origin"
+                });
+
+                if (!respuesta.ok) {
+                    window.location.href = "/index.html";
+                    return false;
+                }
+
+                const usuario = await respuesta.json();
+
+                rolUsuario = String(usuario.rol || "").toUpperCase();
+
+                if (
+                    rolUsuario !== "CAJERO" &&
+                    rolUsuario !== "BARISTA" &&
+                    rolUsuario !== "ADMIN" &&
+                    rolUsuario !== "ADMINISTRADOR"
+                ) {
+                    window.location.href = "/index.html";
+                    return false;
+                }
+
+                document.getElementById("usuarioActual").textContent =
+                    "Usuario: " + (usuario.nombre || "");
+
+                if (
+                    rolUsuario === "ADMIN" ||
+                    rolUsuario === "ADMINISTRADOR"
+                ) {
+                    document.getElementById("seccionHistorial").style.display = "block";
+                    await cargarHistorial();
+                }
+
+                return true;
+
+            } catch (error) {
+                console.error(error);
+                window.location.href = "/index.html";
+                return false;
+            }
+        }
+
         async function cargarCaja() {
+            limpiarMensaje();
+
             try {
                 const respuesta = await fetch("/cajas/actual", {
                     credentials: "same-origin"
                 });
 
                 if (!respuesta.ok) {
-                    document.getElementById("estado").textContent = "No se pudo consultar la caja.";
+                    document.getElementById("estado").textContent =
+                        "No se pudo consultar la caja";
+
+                    mostrarMensaje(
+                        "No fue posible consultar el estado de la caja.",
+                        "danger"
+                    );
                     return;
                 }
 
                 const caja = await respuesta.json();
+
                 const apertura = document.getElementById("apertura");
                 const cierre = document.getElementById("cierre");
 
@@ -314,25 +434,37 @@
                     document.getElementById("estado").textContent = "Caja cerrada";
                     document.getElementById("estado").className =
                         "badge text-bg-secondary fs-6 p-2";
+
                     apertura.style.display = "block";
                     cierre.style.display = "none";
-                } else {
-                    document.getElementById("estado").textContent = "Caja abierta. ID: " + caja.id;
-                    document.getElementById("estado").className =
-                        "badge text-bg-success fs-6 p-2";
-                    apertura.style.display = "none";
-                    cierre.style.display = "block";
 
-                    document.getElementById("mostrarInicial").textContent =
-                        Number(caja.montoInicial).toFixed(2);
-                    document.getElementById("mostrarEsperado").textContent =
-                        Number(caja.efectivoEsperado).toFixed(2);
-
-                    await cargarResumen();
+                    return;
                 }
+
+                document.getElementById("estado").textContent =
+                    "Caja abierta. ID: " + caja.id;
+
+                document.getElementById("estado").className =
+                    "badge text-bg-success fs-6 p-2";
+
+                apertura.style.display = "none";
+                cierre.style.display = "block";
+
+                document.getElementById("mostrarInicial").textContent =
+                    dinero(caja.montoInicial);
+
+                document.getElementById("mostrarEsperado").textContent =
+                    dinero(caja.efectivoEsperado);
+
+                await cargarResumen();
+
             } catch (error) {
                 console.error(error);
-                document.getElementById("estado").textContent = "Error al consultar la caja.";
+
+                document.getElementById("estado").textContent =
+                    "Error al consultar la caja";
+
+                mostrarMensaje("Ocurrió un error al consultar la caja.", "danger");
             }
         }
 
@@ -341,157 +473,240 @@
                 const respuesta = await fetch("/cajas/actual/resumen", {
                     credentials: "same-origin"
                 });
-                if (!respuesta.ok) return;
+
+                if (!respuesta.ok) {
+                    mostrarMensaje("No se pudo cargar el resumen de caja.", "danger");
+                    return;
+                }
 
                 const resumen = await respuesta.json();
 
                 document.getElementById("cantidadEfectivo").textContent =
-                    resumen.cantidadVentasEfectivo;
-                document.getElementById("totalEfectivo").textContent =
-                    Number(resumen.totalVentasEfectivo).toFixed(2);
-                document.getElementById("mostrarInicial").textContent =
-                    Number(resumen.montoInicial).toFixed(2);
-                document.getElementById("mostrarEsperado").textContent =
-                    Number(resumen.efectivoEsperado).toFixed(2);
+                    resumen.cantidadVentasEfectivo ?? 0;
 
+                document.getElementById("totalEfectivo").textContent =
+                    dinero(resumen.totalVentasEfectivo);
+
+                document.getElementById("mostrarInicial").textContent =
+                    dinero(resumen.montoInicial);
+
+                document.getElementById("mostrarEsperado").textContent =
+                    dinero(resumen.efectivoEsperado);
+
+                // Ventas por método de pago
                 const tablaMetodos = document.getElementById("resumenMetodos");
                 tablaMetodos.innerHTML = "";
 
-                const metodos = Object.entries(resumen.totalesPorMetodoPago);
+                const metodos = Object.entries(
+                    resumen.totalesPorMetodoPago || {}
+                );
 
                 if (metodos.length === 0) {
-                    tablaMetodos.innerHTML =
-                        '<tr><td colspan="2" class="text-center text-secondary">Todavía no hay ventas.</td></tr>';
+                    const fila = document.createElement("tr");
+                    const celda = document.createElement("td");
+
+                    celda.colSpan = 2;
+                    celda.className = "text-center text-secondary";
+                    celda.textContent = "Todavía no hay ventas.";
+
+                    fila.appendChild(celda);
+                    tablaMetodos.appendChild(fila);
+
                 } else {
                     metodos.forEach(([metodo, total]) => {
                         const fila = document.createElement("tr");
-                        fila.innerHTML = `
-                        <td>${metodo}</td>
-                        <td>Bs ${Number(total).toFixed(2)}</td>
-                    `;
+                        const celdaMetodo = document.createElement("td");
+                        const celdaTotal = document.createElement("td");
+
+                        celdaMetodo.textContent = metodo;
+                        celdaTotal.textContent = "Bs " + dinero(total);
+
+                        fila.appendChild(celdaMetodo);
+                        fila.appendChild(celdaTotal);
+
                         tablaMetodos.appendChild(fila);
                     });
                 }
 
-                const tablaMovimientos = document.getElementById("movimientosEfectivo");
+                // Movimientos en efectivo
+                const tablaMovimientos =
+                    document.getElementById("movimientosEfectivo");
+
                 tablaMovimientos.innerHTML = "";
 
-                if (resumen.movimientosEfectivo.length === 0) {
-                    tablaMovimientos.innerHTML =
-                        '<tr><td colspan="4" class="text-center text-secondary">No hay ventas en efectivo.</td></tr>';
+                const movimientos = resumen.movimientosEfectivo || [];
+
+                if (movimientos.length === 0) {
+                    const fila = document.createElement("tr");
+                    const celda = document.createElement("td");
+
+                    celda.colSpan = 4;
+                    celda.className = "text-center text-secondary";
+                    celda.textContent = "No hay ventas en efectivo.";
+
+                    fila.appendChild(celda);
+                    tablaMovimientos.appendChild(fila);
+
                 } else {
-                    resumen.movimientosEfectivo.forEach(venta => {
+                    movimientos.forEach(venta => {
                         const fila = document.createElement("tr");
-                        fila.innerHTML = `
-                        <td>${venta.id}</td>
-                        <td>${formatearFecha(venta.fecha)}</td>
-                        <td>Bs ${Number(venta.total).toFixed(2)}</td>
-                        <td>${venta.usuarioId ?? "-"}</td>
-                    `;
+
+                        const datos = [
+                            venta.id,
+                            formatearFecha(venta.fecha),
+                            "Bs " + dinero(venta.total),
+                            venta.usuarioId ?? "-"
+                        ];
+
+                        datos.forEach(dato => {
+                            const celda = document.createElement("td");
+                            celda.textContent = dato;
+                            fila.appendChild(celda);
+                        });
+
                         tablaMovimientos.appendChild(fila);
                     });
                 }
+
             } catch (error) {
                 console.error(error);
+                mostrarMensaje("Error al cargar el resumen de caja.", "danger");
             }
         }
 
         async function abrirCaja() {
-            const monto = parseFloat(document.getElementById("montoInicial").value);
+            limpiarMensaje();
 
-            if (isNaN(monto) || monto < 0) {
-                alert("Ingrese un monto inicial válido.");
-                return;
-            }
+            const campo = document.getElementById("montoInicial");
+            const boton = document.getElementById("btnAbrir");
+            const monto = Number(campo.value);
 
-            try {
-                const respuesta = await fetch("/cajas/abrir?montoInicial=" + monto, {
-                    method: "POST",
-                    credentials: "same-origin"
-                });
-
-                if (!respuesta.ok) {
-                    document.getElementById("mensaje").textContent = await respuesta.text();
-                    return;
-                }
-
-                const caja = await respuesta.json();
-
-                if (caja && caja.id) {
-                    document.getElementById("mensaje").textContent = "Caja abierta correctamente.";
-                    document.getElementById("montoInicial").value = "";
-                    await cargarCaja();
-                    await cargarHistorial();
-                }
-            } catch (error) {
-                console.error(error);
-                document.getElementById("mensaje").textContent = "Error al abrir la caja.";
-            }
-        }
-
-        // Primero muestra el modal, sin cerrar todavía la caja.
-        function cerrarCaja() {
-            const monto = parseFloat(document.getElementById("montoFinal").value);
-
-            if (isNaN(monto) || monto < 0) {
-                alert("Ingrese un monto final válido.");
-                return;
-            }
-
-            document.getElementById("modalMontoFinal").textContent =
-                monto.toFixed(2);
-
-            const modal = new bootstrap.Modal(
-                document.getElementById("modalConfirmarCierre")
-            );
-
-            modal.show();
-        }
-
-        // Solo se ejecuta cuando el usuario confirma en el modal.
-        async function confirmarCierreCaja() {
-            const boton = document.getElementById("btnConfirmarCierre");
-            const monto = parseFloat(document.getElementById("montoFinal").value);
-
-            if (isNaN(monto) || monto < 0) {
+            if (campo.value.trim() === "" || !Number.isFinite(monto) || monto < 0) {
+                mostrarMensaje("Ingrese un monto inicial válido.", "warning");
                 return;
             }
 
             boton.disabled = true;
-            boton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Cerrando...';
+            boton.textContent = "Abriendo...";
 
             try {
-                const respuesta = await fetch("/cajas/cerrar?montoFinal=" + monto, {
-                    method: "POST",
-                    credentials: "same-origin"
-                });
+                const respuesta = await fetch(
+                    "/cajas/abrir?montoInicial=" + encodeURIComponent(monto),
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
 
                 if (!respuesta.ok) {
-                    document.getElementById("mensaje").textContent = await respuesta.text();
+                    const error = await respuesta.text();
+                    mostrarMensaje(error || "No se pudo abrir la caja.", "danger");
+                    return;
+                }
+
+                campo.value = "";
+
+                mostrarMensaje("Caja abierta correctamente.", "success");
+
+                await cargarCaja();
+
+                if (
+                    rolUsuario === "ADMIN" ||
+                    rolUsuario === "ADMINISTRADOR"
+                ) {
+                    await cargarHistorial();
+                }
+
+            } catch (error) {
+                console.error(error);
+                mostrarMensaje("Error al abrir la caja.", "danger");
+
+            } finally {
+                boton.disabled = false;
+                boton.innerHTML = '<i class="bi bi-unlock me-1"></i> Abrir caja';
+            }
+        }
+
+        function cerrarCaja() {
+            limpiarMensaje();
+
+            const campo = document.getElementById("montoFinal");
+            const monto = Number(campo.value);
+
+            if (campo.value.trim() === "" || !Number.isFinite(monto) || monto < 0) {
+                mostrarMensaje("Ingrese un monto contado válido.", "warning");
+                return;
+            }
+
+            document.getElementById("modalMontoFinal").textContent =
+                dinero(monto);
+
+            modalCierre = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("modalConfirmarCierre")
+            );
+
+            modalCierre.show();
+        }
+
+        async function confirmarCierreCaja() {
+            const boton = document.getElementById("btnConfirmarCierre");
+            const campo = document.getElementById("montoFinal");
+            const monto = Number(campo.value);
+
+            if (campo.value.trim() === "" || !Number.isFinite(monto) || monto < 0) {
+                return;
+            }
+
+            boton.disabled = true;
+            boton.innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>Cerrando...';
+
+            try {
+                const respuesta = await fetch(
+                    "/cajas/cerrar?montoFinal=" + encodeURIComponent(monto),
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
+
+                if (!respuesta.ok) {
+                    const error = await respuesta.text();
+                    mostrarMensaje(error || "No se pudo cerrar la caja.", "danger");
                     return;
                 }
 
                 const caja = await respuesta.json();
 
-                if (caja && caja.id) {
-                    const modalElemento = document.getElementById("modalConfirmarCierre");
-                    const modal = bootstrap.Modal.getInstance(modalElemento);
-                    modal.hide();
+                if (modalCierre) {
+                    modalCierre.hide();
+                }
 
-                    document.getElementById("mensaje").textContent =
-                        "Caja cerrada correctamente. Diferencia: Bs " +
-                        Number(caja.diferencia).toFixed(2);
+                campo.value = "";
 
-                    document.getElementById("montoFinal").value = "";
-                    await cargarCaja();
+                mostrarMensaje(
+                    "Caja cerrada correctamente. Diferencia: Bs " +
+                    dinero(caja.diferencia),
+                    "success"
+                );
+
+                await cargarCaja();
+
+                if (
+                    rolUsuario === "ADMIN" ||
+                    rolUsuario === "ADMINISTRADOR"
+                ) {
                     await cargarHistorial();
                 }
+
             } catch (error) {
                 console.error(error);
-                document.getElementById("mensaje").textContent = "Error al cerrar la caja.";
+                mostrarMensaje("Error al cerrar la caja.", "danger");
+
             } finally {
                 boton.disabled = false;
-                boton.innerHTML = '<i class="bi bi-lock me-1"></i> Confirmar cierre';
+                boton.innerHTML =
+                    '<i class="bi bi-lock me-1"></i> Confirmar cierre';
             }
         }
 
@@ -501,57 +716,101 @@
                     credentials: "same-origin"
                 });
 
-                if (!respuesta.ok) return;
+                if (!respuesta.ok) {
+                    return;
+                }
 
                 const cajas = await respuesta.json();
                 const tabla = document.getElementById("historial");
+
                 tabla.innerHTML = "";
+
+                if (!Array.isArray(cajas) || cajas.length === 0) {
+                    const fila = document.createElement("tr");
+                    const celda = document.createElement("td");
+
+                    celda.colSpan = 9;
+                    celda.className = "text-center text-secondary";
+                    celda.textContent = "No hay registros de cajas.";
+
+                    fila.appendChild(celda);
+                    tabla.appendChild(fila);
+                    return;
+                }
 
                 cajas.forEach(caja => {
                     const fila = document.createElement("tr");
 
-                    const montoContado = !caja.abierta && caja.montoFinal != null
-                        ? "Bs " + Number(caja.montoFinal).toFixed(2)
-                        : "-";
+                    const montoContado =
+                        !caja.abierta && caja.montoFinal != null
+                            ? "Bs " + dinero(caja.montoFinal)
+                            : "-";
 
-                    const diferencia = !caja.abierta && caja.diferencia != null
-                        ? "Bs " + Number(caja.diferencia).toFixed(2)
-                        : "-";
+                    const diferencia =
+                        !caja.abierta && caja.diferencia != null
+                            ? "Bs " + dinero(caja.diferencia)
+                            : "-";
 
-                    fila.innerHTML = `
-                    <td>${caja.id}</td>
-                    <td>${formatearFecha(caja.fechaApertura)}</td>
-                    <td>Bs ${Number(caja.montoInicial).toFixed(2)}</td>
-                    <td>Bs ${Number(caja.efectivoEsperado).toFixed(2)}</td>
-                    <td>${montoContado}</td>
-                    <td>${diferencia}</td>
-                    <td>${caja.usuarioAperturaNombre ?? "-"}</td>
-                    <td>${caja.usuarioCierreNombre ?? "-"}</td>
-                    <td>
-                        <span class="badge ${caja.abierta ? "text-bg-success" : "text-bg-secondary"}">
-                            ${caja.abierta ? "ABIERTA" : "CERRADA"}
-                        </span>
-                    </td>
-                `;
+                    const valores = [
+                        caja.id,
+                        formatearFecha(caja.fechaApertura),
+                        "Bs " + dinero(caja.montoInicial),
+                        "Bs " + dinero(caja.efectivoEsperado),
+                        montoContado,
+                        diferencia,
+                        caja.usuarioAperturaNombre ?? "-",
+                        caja.usuarioCierreNombre ?? "-"
+                    ];
+
+                    valores.forEach(valor => {
+                        const celda = document.createElement("td");
+                        celda.textContent = valor;
+                        fila.appendChild(celda);
+                    });
+
+                    const celdaEstado = document.createElement("td");
+                    const badge = document.createElement("span");
+
+                    badge.className = caja.abierta
+                        ? "badge text-bg-success"
+                        : "badge text-bg-secondary";
+
+                    badge.textContent = caja.abierta ? "ABIERTA" : "CERRADA";
+
+                    celdaEstado.appendChild(badge);
+                    fila.appendChild(celdaEstado);
 
                     tabla.appendChild(fila);
                 });
+
             } catch (error) {
                 console.error(error);
             }
         }
 
-        function formatearFecha(fecha) {
-            if (!fecha) return "-";
-            return new Date(fecha).toLocaleString();
-        }
-
         function volver() {
-            window.location.href = "/panel-admin.html";
+            if (
+                rolUsuario === "CAJERO" ||
+                rolUsuario === "BARISTA"
+            ) {
+                window.location.href = "/panel-cajero.html";
+            } else {
+                window.location.href = "/panel-admin.html";
+            }
         }
 
-        cargarCaja();
-        cargarHistorial();
+        async function iniciarPagina() {
+            const sesionValida = await verificarSesion();
+
+            if (!sesionValida) {
+                return;
+            }
+
+            await cargarCaja();
+        }
+
+        iniciarPagina();
+
     </script>
 
 </body>

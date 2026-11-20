@@ -18,6 +18,7 @@ public class Consumo {
     private Long contenedorId;
     private Long insumoId;
     private Long usuarioId;
+    private Long ventaId;
 
     private double cantidad;
 
@@ -56,6 +57,14 @@ public class Consumo {
 
     public void setUsuarioId(Long usuarioId) {
         this.usuarioId = usuarioId;
+    }
+
+    public Long getVentaId() {
+        return ventaId;
+    }
+
+    public void setVentaId(Long ventaId) {
+        this.ventaId = ventaId;
     }
 
     public double getCantidad() {

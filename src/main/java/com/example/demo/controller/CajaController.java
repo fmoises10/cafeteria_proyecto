@@ -7,7 +7,9 @@ import com.example.demo.model.Venta;
 import com.example.demo.repository.CajaRepository;
 import com.example.demo.repository.UsuarioRepository;
 import com.example.demo.repository.VentaRepository;
+
 import jakarta.servlet.http.HttpSession;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,24 +37,18 @@ public class CajaController {
                 this.usuarioRepository = usuarioRepository;
         }
 
-        private List<Venta> obtenerVentasPeriodo(Caja caja) {
+        private List<Venta> obtenerVentasCaja(Caja caja) {
 
-                return ventaRepository.findAll()
-                                .stream()
-                                .filter(v -> v.getFecha() != null
-                                                && !v.getFecha().isBefore(caja.getFechaApertura())
-                                                && (caja.getFechaCierre() == null
-                                                                || !v.getFecha().isAfter(caja.getFechaCierre())))
-                                .toList();
+                if (caja.getId() == null) {
+                        return List.of();
+                }
+
+                return ventaRepository.findByCajaId(caja.getId());
         }
 
         private double calcularEfectivoEsperado(Caja caja) {
 
-                if (caja.getFechaApertura() == null) {
-                        return caja.getMontoInicial();
-                }
-
-                double ventasEfectivo = obtenerVentasPeriodo(caja)
+                double ventasEfectivo = obtenerVentasCaja(caja)
                                 .stream()
                                 .filter(v -> "EFECTIVO".equalsIgnoreCase(v.getMetodoPago()))
                                 .mapToDouble(Venta::getTotal)
@@ -77,10 +73,17 @@ public class CajaController {
         }
 
         @GetMapping("/actual")
-        public ResponseEntity<?> cajaActual() {
+        public ResponseEntity<?> cajaActual(HttpSession session) {
+
+                Long usuarioId = (Long) session.getAttribute("usuarioId");
+
+                if (usuarioId == null) {
+                        return ResponseEntity.status(401)
+                                        .body(Map.of("error", "Debe iniciar sesión"));
+                }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrue()
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
                                 .orElse(null);
 
                 if (caja == null) {
@@ -94,18 +97,25 @@ public class CajaController {
         }
 
         @GetMapping("/actual/resumen")
-        public ResponseEntity<?> resumenCajaActual() {
+        public ResponseEntity<?> resumenCajaActual(HttpSession session) {
+
+                Long usuarioId = (Long) session.getAttribute("usuarioId");
+
+                if (usuarioId == null) {
+                        return ResponseEntity.status(401)
+                                        .body("Debe iniciar sesión");
+                }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrue()
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
                                 .orElse(null);
 
                 if (caja == null) {
                         return ResponseEntity.badRequest()
-                                        .body("No hay una caja abierta.");
+                                        .body("No tienes una caja abierta.");
                 }
 
-                List<Venta> ventas = obtenerVentasPeriodo(caja);
+                List<Venta> ventas = obtenerVentasCaja(caja);
 
                 List<Venta> ventasEfectivo = ventas.stream()
                                 .filter(v -> "EFECTIVO".equalsIgnoreCase(v.getMetodoPago()))
@@ -148,18 +158,18 @@ public class CajaController {
                                         .body("Debe iniciar sesión para abrir la caja.");
                 }
 
-                if (montoInicial < 0) {
+                if (!Double.isFinite(montoInicial) || montoInicial < 0) {
                         return ResponseEntity.badRequest()
-                                        .body("El monto inicial no puede ser negativo.");
+                                        .body("El monto inicial no puede ser negativo ni inválido.");
                 }
 
                 Caja cajaAbierta = cajaRepository
-                                .findFirstByAbiertaTrue()
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
                                 .orElse(null);
 
                 if (cajaAbierta != null) {
                         return ResponseEntity.badRequest()
-                                        .body("Ya existe una caja abierta.");
+                                        .body("Ya tienes una caja abierta. Debes cerrarla antes de abrir otra.");
                 }
 
                 Caja caja = new Caja();
@@ -187,25 +197,24 @@ public class CajaController {
                                         .body("Debe iniciar sesión para cerrar la caja.");
                 }
 
-                if (montoFinal < 0) {
+                if (!Double.isFinite(montoFinal) || montoFinal < 0) {
                         return ResponseEntity.badRequest()
-                                        .body("El monto final no puede ser negativo.");
+                                        .body("El monto final no puede ser negativo ni inválido.");
                 }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrue()
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
                                 .orElse(null);
 
                 if (caja == null) {
                         return ResponseEntity.badRequest()
-                                        .body("No hay una caja abierta.");
+                                        .body("No tienes una caja abierta para cerrar.");
                 }
-
-                caja.setFechaCierre(LocalDateTime.now());
 
                 double efectivoEsperado = calcularEfectivoEsperado(caja);
                 double diferencia = montoFinal - efectivoEsperado;
 
+                caja.setFechaCierre(LocalDateTime.now());
                 caja.setEfectivoEsperado(efectivoEsperado);
                 caja.setMontoFinal(montoFinal);
                 caja.setDiferencia(diferencia);

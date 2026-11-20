@@ -19,6 +19,7 @@ public class Venta {
     private String metodoPago;
     private LocalDateTime fecha;
     private Long usuarioId;
+    private Long cajaId;
 
     public Venta() {
     }
@@ -61,5 +62,13 @@ public class Venta {
 
     public void setUsuarioId(Long usuarioId) {
         this.usuarioId = usuarioId;
+    }
+
+    public Long getCajaId() {
+        return cajaId;
+    }
+
+    public void setCajaId(Long cajaId) {
+        this.cajaId = cajaId;
     }
 }

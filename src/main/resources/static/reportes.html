@@ -181,6 +181,8 @@
                                 <th>Fecha</th>
                                 <th>Total</th>
                                 <th>Método de pago</th>
+                                <th>Productos vendidos</th>
+                                <th>Cantidades</th>
                                 <th>Usuario responsable</th>
                             </tr>
                         </thead>
@@ -515,10 +517,24 @@
 
                 const fila = document.createElement("tr");
 
+                const productos = Array.isArray(venta.productos)
+                    ? venta.productos
+                    : [];
+
+                const nombres = productos.length
+                    ? productos.map(p => p.nombre).join(", ")
+                    : "Sin detalle";
+
+                const cantidades = productos.length
+                    ? productos.map(p => p.cantidad).join(", ")
+                    : "-";
+
                 fila.appendChild(crearCelda(venta.id));
                 fila.appendChild(crearCelda(formatearFecha(venta.fecha)));
                 fila.appendChild(crearCelda("Bs " + numero(venta.total)));
                 fila.appendChild(crearCelda(venta.metodoPago || "-"));
+                fila.appendChild(crearCelda(nombres));
+                fila.appendChild(crearCelda(cantidades));
                 fila.appendChild(crearCeldaUsuario(venta));
 
                 lista.appendChild(fila);
@@ -526,7 +542,7 @@
 
             if (ventas.length === 0) {
                 lista.innerHTML =
-                    '<tr><td colspan="5" class="text-center text-muted">No hay ventas en este período</td></tr>';
+                    '<tr><td colspan="7" class="text-center text-muted">No hay ventas en este período</td></tr>';
             }
         }
 

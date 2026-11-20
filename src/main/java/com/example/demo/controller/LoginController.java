@@ -13,77 +13,94 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/login")
 public class LoginController {
 
-    private final UsuarioRepository usuarioRepository;
+        private final UsuarioRepository usuarioRepository;
 
-    public LoginController(UsuarioRepository usuarioRepository) {
-        this.usuarioRepository = usuarioRepository;
-    }
-
-    @PostMapping
-    public ResponseEntity<?> login(
-            @RequestBody LoginRequest datos,
-            HttpSession session) {
-
-        Usuario usuario = usuarioRepository
-                .findByEmail(datos.getEmail())
-                .orElse(null);
-
-        if (usuario == null ||
-                !usuario.getPassword().equals(datos.getPassword()) ||
-                !usuario.isActivo()) {
-
-            return ResponseEntity
-                    .status(401)
-                    .body("Credenciales incorrectas");
+        public LoginController(UsuarioRepository usuarioRepository) {
+                this.usuarioRepository = usuarioRepository;
         }
 
-        session.setAttribute("usuarioId", usuario.getId());
+        @PostMapping
+        public ResponseEntity<?> login(
+                        @RequestBody LoginRequest datos,
+                        HttpSession session) {
 
-        LoginResponse respuesta = new LoginResponse(
-                usuario.getId(),
-                usuario.getNombre(),
-                usuario.getEmail(),
-                usuario.getRol());
+                String identificador = datos.getUsuario();
 
-        return ResponseEntity.ok(respuesta);
-    }
+                if (identificador == null || identificador.trim().isEmpty()) {
+                        identificador = datos.getEmail();
+                }
 
-    @GetMapping("/actual")
-    public ResponseEntity<?> usuarioActual(HttpSession session) {
+                if (identificador == null || datos.getPassword() == null) {
+                        return ResponseEntity.status(401)
+                                        .body("Credenciales incorrectas");
+                }
 
-        Long usuarioId = (Long) session.getAttribute("usuarioId");
+                identificador = identificador.trim();
 
-        if (usuarioId == null) {
-            return ResponseEntity
-                    .status(401)
-                    .body("No hay una sesión activa");
+                Usuario usuario = usuarioRepository
+                                .findByUsernameIgnoreCase(identificador)
+                                .orElse(null);
+
+                // Compatibilidad con las cuentas antiguas que ingresan por email.
+                if (usuario == null) {
+                        usuario = usuarioRepository
+                                        .findByEmailIgnoreCase(identificador)
+                                        .orElse(null);
+                }
+
+                if (usuario == null
+                                || !datos.getPassword().equals(usuario.getPassword())
+                                || !usuario.isActivo()) {
+
+                        return ResponseEntity.status(401)
+                                        .body("Credenciales incorrectas");
+                }
+
+                session.setAttribute("usuarioId", usuario.getId());
+
+                return ResponseEntity.ok(crearRespuesta(usuario));
         }
 
-        Usuario usuario = usuarioRepository
-                .findById(usuarioId)
-                .orElse(null);
+        @GetMapping("/actual")
+        public ResponseEntity<?> usuarioActual(HttpSession session) {
 
-        if (usuario == null || !usuario.isActivo()) {
-            session.invalidate();
+                Long usuarioId = (Long) session.getAttribute("usuarioId");
 
-            return ResponseEntity
-                    .status(401)
-                    .body("Sesión no válida");
+                if (usuarioId == null) {
+                        return ResponseEntity.status(401)
+                                        .body("No hay una sesión activa");
+                }
+
+                Usuario usuario = usuarioRepository
+                                .findById(usuarioId)
+                                .orElse(null);
+
+                if (usuario == null || !usuario.isActivo()) {
+                        session.invalidate();
+
+                        return ResponseEntity.status(401)
+                                        .body("Sesión no válida");
+                }
+
+                return ResponseEntity.ok(crearRespuesta(usuario));
         }
 
-        return ResponseEntity.ok(
-                new LoginResponse(
-                        usuario.getId(),
-                        usuario.getNombre(),
-                        usuario.getEmail(),
-                        usuario.getRol()));
-    }
+        @PostMapping("/logout")
+        public ResponseEntity<?> logout(HttpSession session) {
 
-    @PostMapping("/logout")
-    public ResponseEntity<?> logout(HttpSession session) {
+                session.invalidate();
 
-        session.invalidate();
+                return ResponseEntity.ok("Sesión cerrada correctamente");
+        }
 
-        return ResponseEntity.ok("Sesión cerrada correctamente");
-    }
+        private LoginResponse crearRespuesta(Usuario usuario) {
+
+                return new LoginResponse(
+                                usuario.getId(),
+                                usuario.getNombre(),
+                                usuario.getCi(),
+                                usuario.getUsername(),
+                                usuario.getEmail(),
+                                usuario.getRol());
+        }
 }

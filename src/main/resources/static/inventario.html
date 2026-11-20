@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Inventario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Inventario</title>
 </head>
 
 <body>
@@ -20,7 +21,6 @@
         <br><br>
 
         <label>Unidad:</label>
-
         <select id="unidad" required>
             <option value="GRAMOS">Gramos</option>
             <option value="ML">Mililitros</option>
@@ -30,7 +30,7 @@
         <br><br>
 
         <label>Stock:</label>
-        <input type="number" id="stock" min="0" required>
+        <input type="number" id="stock" min="0" step="any" required>
 
         <br><br>
 
@@ -44,7 +44,7 @@
 
     <button onclick="cargarInsumos()">Actualizar lista</button>
 
-    <br><br>
+    <p id="mensaje"></p>
 
     <table border="1">
 
@@ -58,8 +58,7 @@
             </tr>
         </thead>
 
-        <tbody id="tablaInsumos">
-        </tbody>
+        <tbody id="tablaInsumos"></tbody>
 
     </table>
 
@@ -67,60 +66,52 @@
 
     <a href="/panel-admin.html">Volver al panel</a>
 
-
     <script>
+
+        function mostrarMensaje(texto, error = false) {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.textContent = texto;
+            mensaje.style.color = error ? "red" : "green";
+        }
 
         // REGISTRAR INSUMO
 
-        document.getElementById("formularioInsumo").addEventListener("submit", async function (event) {
+        document.getElementById("formularioInsumo")
+            .addEventListener("submit", async function (event) {
 
-            event.preventDefault();
+                event.preventDefault();
 
-            const nombre = document.getElementById("nombre").value;
-            const unidad = document.getElementById("unidad").value;
-            const stock = document.getElementById("stock").value;
+                const nombre = document.getElementById("nombre").value;
+                const unidad = document.getElementById("unidad").value;
+                const stock = Number(document.getElementById("stock").value);
 
-            try {
+                try {
 
-                const respuesta = await fetch("/insumos", {
+                    const respuesta = await fetch("/insumos", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            nombre,
+                            unidad,
+                            stock
+                        })
+                    });
 
-                    method: "POST",
+                    if (!respuesta.ok) {
+                        throw new Error();
+                    }
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        nombre: nombre,
-                        unidad: unidad,
-                        stock: Number(stock)
-                    })
-
-                });
-
-                if (respuesta.ok) {
-
-                    alert("Insumo registrado correctamente.");
-
-                    document.getElementById("formularioInsumo").reset();
-
+                    this.reset();
+                    mostrarMensaje("Insumo registrado correctamente.");
                     cargarInsumos();
 
-                } else {
-
-                    alert("Error al registrar el insumo.");
-
+                } catch (error) {
+                    mostrarMensaje("Error al registrar el insumo.", true);
                 }
 
-            } catch (error) {
-
-                console.error(error);
-
-                alert("Error al conectar con el servidor.");
-
-            }
-
-        });
+            });
 
 
         // LISTAR INSUMOS
@@ -132,11 +123,10 @@
                 const respuesta = await fetch("/insumos");
 
                 if (!respuesta.ok) {
-                    throw new Error("Error al obtener los insumos");
+                    throw new Error();
                 }
 
                 const insumos = await respuesta.json();
-
                 const tabla = document.getElementById("tablaInsumos");
 
                 tabla.innerHTML = "";
@@ -146,21 +136,15 @@
                     const fila = document.createElement("tr");
 
                     fila.innerHTML = `
-
                         <td>${insumo.id}</td>
-
                         <td>${insumo.nombre}</td>
-
                         <td>${insumo.unidad}</td>
-
                         <td>${insumo.stock}</td>
-
                         <td>
-                            <button onclick="editarInsumo(${insumo.id})">
-                                Editar
+                            <button onclick="actualizarStock(${insumo.id}, ${insumo.stock})">
+                                Actualizar stock
                             </button>
                         </td>
-
                     `;
 
                     tabla.appendChild(fila);
@@ -168,82 +152,92 @@
                 });
 
             } catch (error) {
+                mostrarMensaje("No se pudieron cargar los insumos.", true);
+            }
 
-                console.error(error);
+        }
 
-                alert("No se pudieron cargar los insumos.");
+
+        // MOSTRAR CAMPO PARA ACTUALIZAR STOCK
+
+        function actualizarStock(id, stockActual) {
+
+            const filas = document.getElementById("tablaInsumos").rows;
+
+            for (const fila of filas) {
+
+                if (Number(fila.cells[0].textContent) === id) {
+
+                    fila.cells[4].innerHTML = `
+                        <input
+                            type="number"
+                            id="nuevoStock${id}"
+                            min="0"
+                            step="any"
+                            value="${stockActual}"
+                            style="width: 90px;"
+                        >
+
+                        <button onclick="guardarStock(${id})">
+                            Guardar
+                        </button>
+
+                        <button onclick="cargarInsumos()">
+                            Cancelar
+                        </button>
+                    `;
+
+                    break;
+                }
 
             }
 
         }
 
 
-        // EDITAR INSUMO
+        // GUARDAR NUEVO STOCK
 
-        async function editarInsumo(id) {
+        async function guardarStock(id) {
 
-            const nombre = prompt("Ingrese el nuevo nombre:");
+            const campo = document.getElementById(`nuevoStock${id}`);
+            const stock = Number(campo.value);
 
-            if (!nombre) {
-                return;
-            }
-
-            const unidad = prompt(
-                "Ingrese la unidad:\n\nGRAMOS\nML\nUNIDADES"
-            );
-
-            if (!unidad) {
-                return;
-            }
-
-            const stock = prompt("Ingrese el nuevo stock:");
-
-            if (stock === null || stock === "") {
+            if (campo.value.trim() === "" || !Number.isFinite(stock) || stock < 0) {
+                mostrarMensaje("Ingresa una cantidad válida.", true);
                 return;
             }
 
             try {
 
-                const respuesta = await fetch(`/insumos/${id}`, {
+                const respuesta = await fetch(`/insumos/${id}/stock`, {
 
-                    method: "PUT",
+                    method: "PATCH",
 
                     headers: {
                         "Content-Type": "application/json"
                     },
 
                     body: JSON.stringify({
-                        nombre: nombre,
-                        unidad: unidad,
-                        stock: Number(stock)
+                        stock: stock
                     })
 
                 });
 
-                if (respuesta.ok) {
-
-                    alert("Insumo actualizado correctamente.");
-
-                    cargarInsumos();
-
-                } else {
-
-                    alert("Error al actualizar el insumo.");
-
+                if (!respuesta.ok) {
+                    throw new Error();
                 }
 
+                mostrarMensaje("Stock actualizado correctamente.");
+                cargarInsumos();
+
             } catch (error) {
-
-                console.error(error);
-
-                alert("Error al conectar con el servidor.");
-
+                mostrarMensaje("Error al actualizar el stock.", true);
             }
 
         }
 
 
-        // CARGAR AL ABRIR LA PÁGINA
+
 
         cargarInsumos();
 

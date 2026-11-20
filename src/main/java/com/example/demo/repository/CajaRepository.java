@@ -1,3 +1,4 @@
+
 package com.example.demo.repository;
 
 import com.example.demo.model.Caja;
@@ -8,4 +9,6 @@ import java.util.Optional;
 public interface CajaRepository extends JpaRepository<Caja, Long> {
 
     Optional<Caja> findFirstByAbiertaTrue();
+
+    Optional<Caja> findFirstByAbiertaTrueAndUsuarioAperturaId(Long usuarioId);
 }

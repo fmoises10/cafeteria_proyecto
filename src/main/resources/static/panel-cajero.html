@@ -5,32 +5,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Cajero / Barista</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            color: #263238;
+        }
+
+        .panel {
+            max-width: 850px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .06);
+        }
+
+        .modulo {
+            min-height: 100px;
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Panel de Cajero / Barista</h1>
+    <div class="container">
+        <div class="panel">
 
-    <p id="bienvenida">Verificando sesión...</p>
+            <h2 class="fw-bold mb-3">Panel de Cajero / Barista</h2>
 
-    <hr>
+            <p id="bienvenida" class="text-secondary">
+                Verificando sesión...
+            </p>
 
-    <h2>Módulos</h2>
+            <hr>
 
-    <button onclick="irVentas()">Nuevo Pedido</button>
-    <button onclick="irVentas()">Ventas</button>
-    <button onclick="irContenedores()">Escanear Insumo</button>
+            <h5 class="fw-bold mb-3">Módulos</h5>
 
-    <br><br>
+            <div class="row g-3">
 
-    <button onclick="cerrarSesion()">Cerrar sesión</button>
+                <div class="col-md-6">
+                    <button class="btn btn-primary w-100 modulo" onclick="irVentas()">
+                        Nuevo Pedido
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-outline-primary w-100 modulo" onclick="irVentas()">
+                        Ventas
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-outline-primary w-100 modulo" onclick="irContenedores()">
+                        Escanear Insumo
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-success w-100 modulo" onclick="irCaja()">
+                        Control de Caja
+                    </button>
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <button class="btn btn-danger" onclick="cerrarSesion()">
+                Cerrar sesión
+            </button>
+
+        </div>
+    </div>
 
     <script>
 
         async function verificarSesion() {
-
             try {
-
                 const respuesta = await fetch("/login/actual", {
                     credentials: "same-origin"
                 });
@@ -54,12 +109,9 @@
                     "Bienvenido, " + usuario.nombre;
 
             } catch (error) {
-
                 console.error(error);
                 window.location.href = "/index.html";
-
             }
-
         }
 
         function irVentas() {
@@ -70,24 +122,22 @@
             window.location.href = "/contenedores.html";
         }
 
+        function irCaja() {
+            window.location.href = "/caja.html";
+        }
+
         async function cerrarSesion() {
-
             try {
-
                 await fetch("/login/logout", {
                     method: "POST",
                     credentials: "same-origin"
                 });
-
             } catch (error) {
-
                 console.error(error);
-
             }
 
             localStorage.removeItem("usuario");
             window.location.href = "/index.html";
-
         }
 
         verificarSesion();
