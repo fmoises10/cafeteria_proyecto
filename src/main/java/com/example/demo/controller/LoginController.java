@@ -1,22 +1,35 @@
-
 package com.example.demo.controller;
 
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.LoginResponse;
+import com.example.demo.model.Caja;
 import com.example.demo.model.Usuario;
+import com.example.demo.repository.CajaRepository;
 import com.example.demo.repository.UsuarioRepository;
+
 import jakarta.servlet.http.HttpSession;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/login")
 public class LoginController {
 
         private final UsuarioRepository usuarioRepository;
+        private final CajaRepository cajaRepository;
 
-        public LoginController(UsuarioRepository usuarioRepository) {
+        public LoginController(
+                        UsuarioRepository usuarioRepository,
+                        CajaRepository cajaRepository) {
+
                 this.usuarioRepository = usuarioRepository;
+                this.cajaRepository = cajaRepository;
         }
 
         @PostMapping
@@ -41,7 +54,6 @@ public class LoginController {
                                 .findByUsernameIgnoreCase(identificador)
                                 .orElse(null);
 
-                // Compatibilidad con las cuentas antiguas que ingresan por email.
                 if (usuario == null) {
                         usuario = usuarioRepository
                                         .findByEmailIgnoreCase(identificador)
@@ -86,7 +98,43 @@ public class LoginController {
         }
 
         @PostMapping("/logout")
-        public ResponseEntity<?> logout(HttpSession session) {
+        public ResponseEntity<?> logout(
+                        @RequestParam(required = false) String motivo,
+                        HttpSession session) {
+
+                Long usuarioId = (Long) session.getAttribute("usuarioId");
+
+                if (usuarioId == null) {
+                        session.invalidate();
+
+                        return ResponseEntity.ok("Sesión cerrada");
+                }
+
+                Caja caja = cajaRepository
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
+                                .orElse(null);
+
+                if (caja != null) {
+
+                        if (motivo == null || motivo.trim().isEmpty()) {
+
+                                Map<String, Object> respuesta = new LinkedHashMap<>();
+
+                                respuesta.put("requiereConfirmacion", true);
+                                respuesta.put("cajaId", caja.getId());
+                                respuesta.put(
+                                                "mensaje",
+                                                "Tienes una caja abierta. Puedes cerrarla antes de salir o indicar el motivo para dejarla abierta.");
+
+                                return ResponseEntity.status(HttpStatus.CONFLICT)
+                                                .body(respuesta);
+                        }
+
+                        caja.setFechaSalidaSinCierre(LocalDateTime.now());
+                        caja.setMotivoSalidaSinCierre(motivo.trim());
+
+                        cajaRepository.save(caja);
+                }
 
                 session.invalidate();
 

@@ -1,4 +1,3 @@
-
 package com.example.demo.model;
 
 import jakarta.persistence.Entity;
@@ -28,6 +27,14 @@ public class Caja {
 
     private Long usuarioAperturaId;
     private Long usuarioCierreId;
+
+    // Registro de salida sin cerrar la caja
+    private LocalDateTime fechaSalidaSinCierre;
+    private String motivoSalidaSinCierre;
+
+    // Registro de cierre excepcional realizado por administrador
+    private boolean cierreAdministrativo;
+    private String motivoCierre;
 
     @Transient
     private String usuarioAperturaNombre;
@@ -116,6 +123,38 @@ public class Caja {
 
     public void setUsuarioCierreId(Long usuarioCierreId) {
         this.usuarioCierreId = usuarioCierreId;
+    }
+
+    public LocalDateTime getFechaSalidaSinCierre() {
+        return fechaSalidaSinCierre;
+    }
+
+    public void setFechaSalidaSinCierre(LocalDateTime fechaSalidaSinCierre) {
+        this.fechaSalidaSinCierre = fechaSalidaSinCierre;
+    }
+
+    public String getMotivoSalidaSinCierre() {
+        return motivoSalidaSinCierre;
+    }
+
+    public void setMotivoSalidaSinCierre(String motivoSalidaSinCierre) {
+        this.motivoSalidaSinCierre = motivoSalidaSinCierre;
+    }
+
+    public boolean isCierreAdministrativo() {
+        return cierreAdministrativo;
+    }
+
+    public void setCierreAdministrativo(boolean cierreAdministrativo) {
+        this.cierreAdministrativo = cierreAdministrativo;
+    }
+
+    public String getMotivoCierre() {
+        return motivoCierre;
+    }
+
+    public void setMotivoCierre(String motivoCierre) {
+        this.motivoCierre = motivoCierre;
     }
 
     public String getUsuarioAperturaNombre() {

@@ -1,58 +1,264 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Caja</title>
+    <title>Gestión de caja</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5eaf1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f4f6f9;
-            color: #263238;
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
         }
 
-        .navbar {
+        .topbar {
             background: #172554;
+            color: white;
+            padding: 17px 0;
         }
 
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
         }
 
-        .stat-icon {
-            font-size: 28px;
-            opacity: .8;
+        .brand i {
+            margin-right: 9px;
+        }
+
+        .page-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px 22px 45px;
+        }
+
+        .page-title {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .user-label {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status-badge {
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .section-body {
+            padding: 23px;
+        }
+
+        .section-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 19px;
+            margin-right: 10px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 21px;
+            height: 100%;
+            position: relative;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
         }
 
         .stat-value {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .stat-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .stat-icon {
+            position: absolute;
+            right: 20px;
+            top: 20px;
             font-size: 25px;
+            opacity: .75;
+        }
+
+        .stat-blue .stat-icon {
+            color: #2563eb;
+        }
+
+        .stat-green .stat-icon {
+            color: #16a34a;
+        }
+
+        .stat-purple .stat-icon {
+            color: #7c3aed;
+        }
+
+        .form-label {
+            font-size: 13px;
             font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        .section-title {
-            font-weight: 700;
-            color: #172554;
+        .form-control {
+            min-height: 45px;
+            border-radius: 9px;
+            border-color: #dce3ed;
         }
 
-        .table thead th {
-            background: #eef2ff;
-            white-space: nowrap;
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
         }
 
-        .table td {
-            vertical-align: middle;
-            white-space: nowrap;
+        .btn {
+            border-radius: 9px;
+            font-weight: 600;
+            padding: 10px 17px;
         }
 
         .btn-primary {
-            background: #1e40af;
-            border-color: #1e40af;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            padding: 14px;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 14px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 28px 15px !important;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 8px;
+            opacity: .6;
+        }
+
+        .help-text {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .closing-panel {
+            background: #fffafa;
+            border-color: #fee2e2;
+        }
+
+        .closing-panel .section-icon {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .history-label {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .modal-content {
@@ -64,125 +270,226 @@
         .modal-footer {
             border: none;
         }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .other-box-card {
+            background: #fff;
+            border: 1px solid #f3d28b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .other-box-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-admin-close {
+            background: #fff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 7px 11px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .btn-admin-close:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #94a3b8;
+        }
+
+        .admin-modal-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 12px;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .page-container {
+                padding: 22px 14px 35px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .section-header,
+            .section-body {
+                padding: 17px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .status-badge {
+                margin-top: 12px;
+            }
+
+            .btn-mobile {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-dark px-3 py-3">
-        <div class="container-fluid">
-            <span class="navbar-brand fw-bold">
-                <i class="bi bi-cash-stack me-2"></i>
+    <header class="topbar">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="brand">
+                <i class="bi bi-cash-stack"></i>
                 Sistema de Cafetería
-            </span>
-            <span class="text-white">Control de Caja</span>
+            </div>
+            <div class="small">Administración de caja</div>
         </div>
-    </nav>
+    </header>
 
-    <div class="container-fluid px-3 px-md-4 py-4">
+    <main class="page-container">
 
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
             <div>
-                <h3 class="fw-bold mb-1">Control de Caja</h3>
-                <p class="text-secondary mb-0">
-                    Apertura, movimientos y cierre de tu caja
+                <h1 class="page-title">Control de caja</h1>
+                <p class="page-subtitle">
+                    Administra la apertura, el efectivo y el cierre de tu jornada.
                 </p>
-                <small id="usuarioActual" class="text-secondary"></small>
+                <small id="usuarioActual" class="user-label"></small>
             </div>
 
-            <span id="estado" class="badge text-bg-secondary fs-6 p-2">
+            <span id="estado" class="badge text-bg-secondary status-badge">
                 Consultando caja...
             </span>
         </div>
 
         <div id="mensaje" class="alert d-none" role="alert"></div>
 
-        <!-- APERTURA -->
-        <div id="apertura" class="card p-4 mb-4" style="display:none;">
-
-            <h5 class="section-title mb-3">
-                <i class="bi bi-unlock me-2"></i>Abrir caja
-            </h5>
-
-            <p class="text-secondary">
-                Registra el dinero inicial disponible para trabajar.
-            </p>
-
-            <div class="row align-items-end">
-                <div class="col-md-4">
-                    <label class="form-label">Monto inicial (Bs)</label>
-                    <input type="number" id="montoInicial" class="form-control" step="0.01" min="0"
-                        placeholder="Ej. 100.00">
-                </div>
-
-                <div class="col-md-3 mt-3 mt-md-0">
-                    <button id="btnAbrir" class="btn btn-primary w-100" onclick="abrirCaja()">
-                        <i class="bi bi-unlock me-1"></i> Abrir caja
-                    </button>
-                </div>
+        <!-- AVISO DE OTRAS CAJAS ABIERTAS -->
+        <section id="seccionOtrasCajas" class="section-card" style="display:none;">
+            <div class="section-header">
+                <h2>
+                    <span class="section-icon" style="background:#fff7ed;color:#c2410c;">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </span>
+                    Cajas pendientes de cierre
+                </h2>
+                <p>
+                    Existen cajas de otros usuarios que continúan abiertas.
+                    Comunícate con el administrador antes de realizar cualquier gestión relacionada con ellas.
+                </p>
             </div>
-        </div>
 
-        <!-- CAJA ABIERTA -->
+            <div class="section-body">
+                <div id="listaOtrasCajas"></div>
+            </div>
+        </section>
+
+        <!-- APERTURA DE CAJA -->
+        <section id="apertura" class="section-card" style="display:none;">
+            <div class="section-header">
+                <h2>
+                    <span class="section-icon"><i class="bi bi-unlock"></i></span>
+                    Apertura de caja
+                </h2>
+                <p>Registra el efectivo inicial antes de comenzar a trabajar.</p>
+            </div>
+
+            <div class="section-body">
+                <form id="formApertura" onsubmit="event.preventDefault(); abrirCaja();">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label" for="montoInicial">
+                                Efectivo inicial (Bs)
+                            </label>
+                            <input type="number" id="montoInicial" class="form-control" step="0.01" min="0"
+                                placeholder="Ej. 100.00" required>
+                            <div class="help-text">
+                                Dinero disponible al inicio de la jornada.
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button id="btnAbrir" type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-unlock me-1"></i>
+                                Abrir caja
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- CAJA ABIERTA DEL USUARIO ACTUAL -->
         <div id="cierre" style="display:none;">
 
-            <h5 class="section-title mb-3">Resumen de caja actual</h5>
+            <div class="mb-3">
+                <h2 class="h5 fw-bold mb-1">Resumen de caja actual</h2>
+                <p class="page-subtitle">
+                    Consulta los ingresos y el efectivo esperado de esta caja.
+                </p>
+            </div>
 
             <div class="row g-3 mb-4">
 
                 <div class="col-md-4">
-                    <div class="card p-3">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <p class="text-secondary mb-1">Monto inicial</p>
-                                <div class="stat-value">
-                                    Bs <span id="mostrarInicial">0.00</span>
-                                </div>
-                            </div>
-                            <i class="bi bi-wallet2 stat-icon text-primary"></i>
+                    <div class="stat-card stat-blue">
+                        <div class="stat-label">Monto inicial</div>
+                        <div class="stat-value">
+                            Bs <span id="mostrarInicial">0.00</span>
                         </div>
+                        <div class="stat-description">Efectivo registrado al abrir la caja.</div>
+                        <i class="bi bi-wallet2 stat-icon"></i>
                     </div>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="card p-3">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <p class="text-secondary mb-1">Ventas en efectivo</p>
-                                <div class="stat-value">
-                                    Bs <span id="totalEfectivo">0.00</span>
-                                </div>
-                                <small class="text-secondary">
-                                    <span id="cantidadEfectivo">0</span> ventas
-                                </small>
-                            </div>
-                            <i class="bi bi-cash stat-icon text-success"></i>
+                    <div class="stat-card stat-green">
+                        <div class="stat-label">Ventas en efectivo</div>
+                        <div class="stat-value">
+                            Bs <span id="totalEfectivo">0.00</span>
                         </div>
+                        <div class="stat-description">
+                            <span id="cantidadEfectivo">0</span> ventas en efectivo
+                        </div>
+                        <i class="bi bi-cash-stack stat-icon"></i>
                     </div>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="card p-3">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <p class="text-secondary mb-1">Efectivo esperado</p>
-                                <div class="stat-value text-success">
-                                    Bs <span id="mostrarEsperado">0.00</span>
-                                </div>
-                            </div>
-                            <i class="bi bi-calculator stat-icon text-success"></i>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-label">Efectivo esperado</div>
+                        <div class="stat-value text-success">
+                            Bs <span id="mostrarEsperado">0.00</span>
                         </div>
+                        <div class="stat-description">Monto inicial más ventas en efectivo.</div>
+                        <i class="bi bi-calculator stat-icon"></i>
                     </div>
                 </div>
 
             </div>
 
             <!-- MÉTODOS DE PAGO -->
-            <div class="card p-4 mb-4">
-                <h5 class="section-title mb-3">Ventas por método de pago</h5>
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon"><i class="bi bi-credit-card"></i></span>
+                        Ventas por método de pago
+                    </h2>
+                    <p>Resumen de los ingresos según la forma de pago.</p>
+                </div>
 
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="table table-hover">
                         <thead>
                             <tr>
                                 <th>Método de pago</th>
@@ -192,14 +499,20 @@
                         <tbody id="resumenMetodos"></tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <!-- MOVIMIENTOS -->
-            <div class="card p-4 mb-4">
-                <h5 class="section-title mb-3">Detalle de ventas en efectivo</h5>
+            <!-- MOVIMIENTOS EN EFECTIVO -->
+            <section class="section-card">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon"><i class="bi bi-receipt"></i></span>
+                        Detalle de ventas en efectivo
+                    </h2>
+                    <p>Movimientos que incrementan el efectivo físico de la caja.</p>
+                </div>
 
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="table table-hover">
                         <thead>
                             <tr>
                                 <th>ID venta</th>
@@ -211,44 +524,58 @@
                         <tbody id="movimientosEfectivo"></tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <!-- CIERRE -->
-            <div class="card p-4 mb-4">
-                <h5 class="section-title mb-2">
-                    <i class="bi bi-lock me-2"></i>Cerrar caja
-                </h5>
+            <!-- CIERRE NORMAL -->
+            <section class="section-card closing-panel">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon"><i class="bi bi-lock"></i></span>
+                        Cerrar caja
+                    </h2>
+                    <p>Cuenta el dinero físico disponible antes de registrar el cierre.</p>
+                </div>
 
-                <p class="text-secondary">
-                    Cuenta el dinero físico disponible e ingresa el total contado.
-                </p>
+                <div class="section-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label" for="montoFinal">
+                                Dinero contado (Bs)
+                            </label>
+                            <input type="number" id="montoFinal" class="form-control" step="0.01" min="0"
+                                placeholder="Ej. 120.00">
+                            <div class="help-text">
+                                Ingresa el total de efectivo que tienes físicamente.
+                            </div>
+                        </div>
 
-                <div class="row align-items-end">
-                    <div class="col-md-4">
-                        <label class="form-label">Dinero contado (Bs)</label>
-                        <input type="number" id="montoFinal" class="form-control" step="0.01" min="0"
-                            placeholder="Ej. 120.00">
-                    </div>
-
-                    <div class="col-md-3 mt-3 mt-md-0">
-                        <button class="btn btn-danger w-100" onclick="cerrarCaja()">
-                            <i class="bi bi-lock me-1"></i> Cerrar caja
-                        </button>
+                        <div class="col-md-3">
+                            <button class="btn btn-danger w-100" onclick="cerrarCaja()">
+                                <i class="bi bi-lock me-1"></i>
+                                Cerrar caja
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
         </div>
 
-        <!-- HISTORIAL: SOLO ADMINISTRADOR -->
-        <div id="seccionHistorial" class="card p-4 mb-4" style="display:none;">
-
-            <h5 class="section-title mb-3">
-                <i class="bi bi-clock-history me-2"></i>Historial de cajas
-            </h5>
+        <!-- HISTORIAL DE CAJAS -->
+        <section id="seccionHistorial" class="section-card" style="display:none;">
+            <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h2>
+                        <span class="section-icon"><i class="bi bi-clock-history"></i></span>
+                        Historial de cajas
+                    </h2>
+                    <p>Consulta las aperturas, cierres y salidas sin cierre.</p>
+                </div>
+                <span class="history-label">Solo administrador</span>
+            </div>
 
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -259,23 +586,29 @@
                             <th>Diferencia</th>
                             <th>Usuario apertura</th>
                             <th>Usuario cierre</th>
+                            <th>Salida sin cierre</th>
+                            <th>Motivo de salida</th>
+                            <th>Tipo de cierre</th>
+                            <th>Motivo de cierre</th>
                             <th>Estado</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="historial"></tbody>
                 </table>
             </div>
-        </div>
+        </section>
 
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="mt-4">
             <button class="btn btn-outline-secondary" onclick="volver()">
-                <i class="bi bi-arrow-left me-1"></i> Volver
+                <i class="bi bi-arrow-left me-1"></i>
+                Volver al panel
             </button>
         </div>
 
-    </div>
+    </main>
 
-    <!-- MODAL DE CONFIRMACIÓN -->
+    <!-- MODAL CONFIRMAR CIERRE NORMAL -->
     <div class="modal fade" id="modalConfirmarCierre" tabindex="-1" aria-labelledby="tituloModalCierre"
         aria-hidden="true">
 
@@ -287,12 +620,11 @@
                         <i class="bi bi-exclamation-circle text-warning me-2"></i>
                         Confirmar cierre de caja
                     </h5>
-
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
 
-                <div class="modal-body text-center py-4">
-                    <p class="text-secondary mb-2">
+                <div class="modal-body text-center">
+                    <p class="text-secondary">
                         Estás a punto de cerrar tu caja actual.
                     </p>
 
@@ -303,8 +635,7 @@
                         </h3>
                     </div>
 
-                    <p class="mb-0">¿Confirmas que deseas cerrar esta caja?</p>
-
+                    <p class="mb-1">¿Confirmas que deseas cerrar esta caja?</p>
                     <small class="text-danger">
                         Esta operación registrará el cierre de caja.
                     </small>
@@ -317,7 +648,70 @@
 
                     <button type="button" class="btn btn-danger px-4" id="btnConfirmarCierre"
                         onclick="confirmarCierreCaja()">
-                        <i class="bi bi-lock me-1"></i> Confirmar cierre
+                        <i class="bi bi-lock me-1"></i>
+                        Confirmar cierre
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CIERRE ADMINISTRATIVO -->
+    <div class="modal fade" id="modalCierreAdministrativo" tabindex="-1" aria-labelledby="tituloCierreAdministrativo"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="tituloCierreAdministrativo">
+                        Cierre administrativo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="admin-modal-icon">
+                        <i class="bi bi-lock"></i>
+                    </div>
+
+                    <p class="text-secondary small mb-4">
+                        Estás por cerrar administrativamente la caja
+                        <strong id="adminCajaId">#0</strong>.
+                        Registra el dinero contado físicamente y el motivo.
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="adminMonto">
+                            Dinero contado (Bs)
+                        </label>
+                        <input type="text" id="adminMonto" class="form-control" inputmode="decimal" autocomplete="off"
+                            placeholder="Ej. 150.00">
+                        <div class="help-text">
+                            Solo números y hasta dos decimales.
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label" for="adminMotivo">
+                            Motivo del cierre
+                        </label>
+                        <textarea id="adminMotivo" class="form-control" rows="3" maxlength="500"
+                            placeholder="Explica por qué se realiza este cierre..."></textarea>
+                    </div>
+
+                    <div id="adminError" class="text-danger small mt-3"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="button" class="btn btn-primary" id="btnEjecutarCierre"
+                        onclick="confirmarCierreAdministrativo()">
+                        Confirmar cierre
                     </button>
                 </div>
 
@@ -328,13 +722,18 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-
         let rolUsuario = "";
+        let usuarioActualId = null;
         let modalCierre = null;
+        let modalCierreAdmin = null;
+        let cajaAdminSeleccionada = null;
+
+        function esAdministrador() {
+            return rolUsuario === "ADMINISTRADOR";
+        }
 
         function mostrarMensaje(texto, tipo = "info") {
             const elemento = document.getElementById("mensaje");
-
             elemento.textContent = texto;
             elemento.className = "alert alert-" + tipo;
         }
@@ -361,6 +760,19 @@
             return fechaConvertida.toLocaleString();
         }
 
+        function mostrarFilaVacia(tablaId, columnas, mensaje, icono = "bi-inbox") {
+            const tabla = document.getElementById(tablaId);
+            const fila = document.createElement("tr");
+            const celda = document.createElement("td");
+
+            celda.colSpan = columnas;
+            celda.className = "empty-state";
+            celda.innerHTML = `<i class="bi ${icono}"></i>${mensaje}`;
+
+            fila.appendChild(celda);
+            tabla.appendChild(fila);
+        }
+
         async function verificarSesion() {
             try {
                 const respuesta = await fetch("/login/actual", {
@@ -375,13 +787,9 @@
                 const usuario = await respuesta.json();
 
                 rolUsuario = String(usuario.rol || "").toUpperCase();
+                usuarioActualId = usuario.id ?? usuario.usuarioId ?? null;
 
-                if (
-                    rolUsuario !== "CAJERO" &&
-                    rolUsuario !== "BARISTA" &&
-                    rolUsuario !== "ADMIN" &&
-                    rolUsuario !== "ADMINISTRADOR"
-                ) {
+                if (rolUsuario !== "CAJERO" && rolUsuario !== "ADMINISTRADOR") {
                     window.location.href = "/index.html";
                     return false;
                 }
@@ -389,12 +797,8 @@
                 document.getElementById("usuarioActual").textContent =
                     "Usuario: " + (usuario.nombre || "");
 
-                if (
-                    rolUsuario === "ADMIN" ||
-                    rolUsuario === "ADMINISTRADOR"
-                ) {
+                if (esAdministrador()) {
                     document.getElementById("seccionHistorial").style.display = "block";
-                    await cargarHistorial();
                 }
 
                 return true;
@@ -403,6 +807,78 @@
                 console.error(error);
                 window.location.href = "/index.html";
                 return false;
+            }
+        }
+
+        async function cargarOtrasCajas() {
+            const seccion = document.getElementById("seccionOtrasCajas");
+            const lista = document.getElementById("listaOtrasCajas");
+
+            try {
+                const respuesta = await fetch("/cajas/abiertas/otras", {
+                    credentials: "same-origin"
+                });
+
+                if (!respuesta.ok) {
+                    seccion.style.display = "none";
+                    return;
+                }
+
+                const cajas = await respuesta.json();
+
+                lista.innerHTML = "";
+
+                if (!Array.isArray(cajas) || cajas.length === 0) {
+                    seccion.style.display = "none";
+                    return;
+                }
+
+                seccion.style.display = "block";
+
+                cajas.forEach(caja => {
+                    const tarjeta = document.createElement("div");
+                    tarjeta.className = "other-box-card";
+
+                    const titulo = document.createElement("div");
+                    titulo.className = "fw-bold mb-2";
+                    titulo.textContent =
+                        "Caja #" + caja.id + " - " +
+                        (caja.usuarioAperturaNombre || "Usuario sin identificar");
+
+                    const apertura = document.createElement("div");
+                    apertura.className = "small text-secondary mb-1";
+                    apertura.textContent =
+                        "Abierta el: " + formatearFecha(caja.fechaApertura);
+
+                    const estadoSalida = document.createElement("div");
+                    estadoSalida.className = "small mb-1";
+
+                    if (caja.fechaSalidaSinCierre) {
+                        estadoSalida.textContent =
+                            "El usuario salió sin cerrar la caja el: " +
+                            formatearFecha(caja.fechaSalidaSinCierre);
+                    } else {
+                        estadoSalida.textContent =
+                            "Todavía no se ha registrado una salida sin cierre.";
+                    }
+
+                    const motivo = document.createElement("div");
+                    motivo.className = "small text-secondary";
+                    motivo.textContent =
+                        "Motivo informado: " +
+                        (caja.motivoSalidaSinCierre || "No se registró un motivo.");
+
+                    tarjeta.appendChild(titulo);
+                    tarjeta.appendChild(apertura);
+                    tarjeta.appendChild(estadoSalida);
+                    tarjeta.appendChild(motivo);
+
+                    lista.appendChild(tarjeta);
+                });
+
+            } catch (error) {
+                console.error(error);
+                seccion.style.display = "none";
             }
         }
 
@@ -433,19 +909,20 @@
                 if (!caja || !caja.id) {
                     document.getElementById("estado").textContent = "Caja cerrada";
                     document.getElementById("estado").className =
-                        "badge text-bg-secondary fs-6 p-2";
+                        "badge text-bg-secondary status-badge";
 
                     apertura.style.display = "block";
                     cierre.style.display = "none";
 
+                    await cargarOtrasCajas();
                     return;
                 }
 
                 document.getElementById("estado").textContent =
-                    "Caja abierta. ID: " + caja.id;
+                    "Caja abierta · ID: " + caja.id;
 
                 document.getElementById("estado").className =
-                    "badge text-bg-success fs-6 p-2";
+                    "badge text-bg-success status-badge";
 
                 apertura.style.display = "none";
                 cierre.style.display = "block";
@@ -457,6 +934,7 @@
                     dinero(caja.efectivoEsperado);
 
                 await cargarResumen();
+                await cargarOtrasCajas();
 
             } catch (error) {
                 console.error(error);
@@ -493,7 +971,6 @@
                 document.getElementById("mostrarEsperado").textContent =
                     dinero(resumen.efectivoEsperado);
 
-                // Ventas por método de pago
                 const tablaMetodos = document.getElementById("resumenMetodos");
                 tablaMetodos.innerHTML = "";
 
@@ -502,16 +979,11 @@
                 );
 
                 if (metodos.length === 0) {
-                    const fila = document.createElement("tr");
-                    const celda = document.createElement("td");
-
-                    celda.colSpan = 2;
-                    celda.className = "text-center text-secondary";
-                    celda.textContent = "Todavía no hay ventas.";
-
-                    fila.appendChild(celda);
-                    tablaMetodos.appendChild(fila);
-
+                    mostrarFilaVacia(
+                        "resumenMetodos",
+                        2,
+                        "Todavía no hay ventas registradas."
+                    );
                 } else {
                     metodos.forEach(([metodo, total]) => {
                         const fila = document.createElement("tr");
@@ -520,15 +992,14 @@
 
                         celdaMetodo.textContent = metodo;
                         celdaTotal.textContent = "Bs " + dinero(total);
+                        celdaTotal.className = "fw-bold";
 
                         fila.appendChild(celdaMetodo);
                         fila.appendChild(celdaTotal);
-
                         tablaMetodos.appendChild(fila);
                     });
                 }
 
-                // Movimientos en efectivo
                 const tablaMovimientos =
                     document.getElementById("movimientosEfectivo");
 
@@ -537,16 +1008,11 @@
                 const movimientos = resumen.movimientosEfectivo || [];
 
                 if (movimientos.length === 0) {
-                    const fila = document.createElement("tr");
-                    const celda = document.createElement("td");
-
-                    celda.colSpan = 4;
-                    celda.className = "text-center text-secondary";
-                    celda.textContent = "No hay ventas en efectivo.";
-
-                    fila.appendChild(celda);
-                    tablaMovimientos.appendChild(fila);
-
+                    mostrarFilaVacia(
+                        "movimientosEfectivo",
+                        4,
+                        "No hay ventas en efectivo."
+                    );
                 } else {
                     movimientos.forEach(venta => {
                         const fila = document.createElement("tr");
@@ -587,7 +1053,8 @@
             }
 
             boton.disabled = true;
-            boton.textContent = "Abriendo...";
+            boton.innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>Abriendo...';
 
             try {
                 const respuesta = await fetch(
@@ -605,15 +1072,11 @@
                 }
 
                 campo.value = "";
-
                 mostrarMensaje("Caja abierta correctamente.", "success");
 
                 await cargarCaja();
 
-                if (
-                    rolUsuario === "ADMIN" ||
-                    rolUsuario === "ADMINISTRADOR"
-                ) {
+                if (esAdministrador()) {
                     await cargarHistorial();
                 }
 
@@ -638,8 +1101,7 @@
                 return;
             }
 
-            document.getElementById("modalMontoFinal").textContent =
-                dinero(monto);
+            document.getElementById("modalMontoFinal").textContent = dinero(monto);
 
             modalCierre = bootstrap.Modal.getOrCreateInstance(
                 document.getElementById("modalConfirmarCierre")
@@ -692,10 +1154,7 @@
 
                 await cargarCaja();
 
-                if (
-                    rolUsuario === "ADMIN" ||
-                    rolUsuario === "ADMINISTRADOR"
-                ) {
+                if (esAdministrador()) {
                     await cargarHistorial();
                 }
 
@@ -710,7 +1169,143 @@
             }
         }
 
+        function limitarMontoAdministrativo() {
+            const campo = document.getElementById("adminMonto");
+
+            let valor = campo.value.replace(/,/g, ".");
+            valor = valor.replace(/[^0-9.]/g, "");
+
+            const primerPunto = valor.indexOf(".");
+
+            if (primerPunto !== -1) {
+                valor = valor.substring(0, primerPunto + 1) +
+                    valor.substring(primerPunto + 1).replace(/\./g, "");
+            }
+
+            const partes = valor.split(".");
+
+            if (partes.length > 1) {
+                valor = partes[0] + "." + partes[1].slice(0, 2);
+            }
+
+            campo.value = valor;
+        }
+
+        function cierreAdministrativo(idCaja) {
+            if (!esAdministrador()) {
+                mostrarMensaje(
+                    "No tienes autorización para realizar esta operación.",
+                    "danger"
+                );
+                return;
+            }
+
+            cajaAdminSeleccionada = idCaja;
+
+            document.getElementById("adminCajaId").textContent = "#" + idCaja;
+            document.getElementById("adminMonto").value = "";
+            document.getElementById("adminMotivo").value = "";
+            document.getElementById("adminError").textContent = "";
+
+            modalCierreAdmin = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("modalCierreAdministrativo")
+            );
+
+            modalCierreAdmin.show();
+        }
+
+        async function confirmarCierreAdministrativo() {
+            if (!esAdministrador() || !cajaAdminSeleccionada) {
+                return;
+            }
+
+            const campoMonto = document.getElementById("adminMonto");
+            const campoMotivo = document.getElementById("adminMotivo");
+            const error = document.getElementById("adminError");
+            const boton = document.getElementById("btnEjecutarCierre");
+
+            const textoMonto = campoMonto.value.trim();
+            const motivo = campoMotivo.value.trim();
+
+            error.textContent = "";
+
+            if (!/^\d+(\.\d{1,2})?$/.test(textoMonto)) {
+                error.textContent =
+                    "Ingresa un monto válido. Utiliza números y hasta dos decimales.";
+                campoMonto.focus();
+                return;
+            }
+
+            const monto = Number(textoMonto);
+
+            if (!Number.isFinite(monto) || monto < 0) {
+                error.textContent = "El monto contado no es válido.";
+                campoMonto.focus();
+                return;
+            }
+
+            if (!motivo) {
+                error.textContent = "Debes indicar el motivo del cierre administrativo.";
+                campoMotivo.focus();
+                return;
+            }
+
+            boton.disabled = true;
+            boton.innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>Procesando...';
+
+            try {
+                const parametros = new URLSearchParams({
+                    montoFinal: String(monto),
+                    motivo: motivo
+                });
+
+                const respuesta = await fetch(
+                    "/cajas/" + cajaAdminSeleccionada +
+                    "/cerrar-administrativamente?" + parametros.toString(),
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
+
+                if (!respuesta.ok) {
+                    const mensajeError = await respuesta.text();
+                    error.textContent =
+                        mensajeError || "No se pudo realizar el cierre administrativo.";
+                    return;
+                }
+
+                const idCerrado = cajaAdminSeleccionada;
+
+                if (modalCierreAdmin) {
+                    modalCierreAdmin.hide();
+                }
+
+                cajaAdminSeleccionada = null;
+
+                mostrarMensaje(
+                    "La caja #" + idCerrado +
+                    " fue cerrada administrativamente.",
+                    "success"
+                );
+
+                await cargarHistorial();
+                await cargarOtrasCajas();
+
+            } catch (errorInterno) {
+                console.error(errorInterno);
+                error.textContent = "Error al realizar el cierre administrativo.";
+
+            } finally {
+                boton.disabled = false;
+                boton.innerHTML = "Confirmar cierre";
+            }
+        }
+
         async function cargarHistorial() {
+            if (!esAdministrador()) return;
+
             try {
                 const respuesta = await fetch("/cajas", {
                     credentials: "same-origin"
@@ -726,15 +1321,11 @@
                 tabla.innerHTML = "";
 
                 if (!Array.isArray(cajas) || cajas.length === 0) {
-                    const fila = document.createElement("tr");
-                    const celda = document.createElement("td");
-
-                    celda.colSpan = 9;
-                    celda.className = "text-center text-secondary";
-                    celda.textContent = "No hay registros de cajas.";
-
-                    fila.appendChild(celda);
-                    tabla.appendChild(fila);
+                    mostrarFilaVacia(
+                        "historial",
+                        14,
+                        "No hay registros de cajas."
+                    );
                     return;
                 }
 
@@ -759,7 +1350,13 @@
                         montoContado,
                         diferencia,
                         caja.usuarioAperturaNombre ?? "-",
-                        caja.usuarioCierreNombre ?? "-"
+                        caja.usuarioCierreNombre ?? "-",
+                        formatearFecha(caja.fechaSalidaSinCierre),
+                        caja.motivoSalidaSinCierre || "-",
+                        caja.abierta
+                            ? "Pendiente"
+                            : (caja.cierreAdministrativo ? "Administrativo" : "Normal"),
+                        caja.motivoCierre || "-"
                     ];
 
                     valores.forEach(valor => {
@@ -772,7 +1369,7 @@
                     const badge = document.createElement("span");
 
                     badge.className = caja.abierta
-                        ? "badge text-bg-success"
+                        ? "badge text-bg-warning"
                         : "badge text-bg-secondary";
 
                     badge.textContent = caja.abierta ? "ABIERTA" : "CERRADA";
@@ -780,6 +1377,25 @@
                     celdaEstado.appendChild(badge);
                     fila.appendChild(celdaEstado);
 
+                    const celdaAcciones = document.createElement("td");
+
+                    if (caja.abierta) {
+                        const boton = document.createElement("button");
+                        boton.type = "button";
+                        boton.className = "btn btn-sm btn-admin-close";
+                        boton.innerHTML =
+                            '<i class="bi bi-lock me-1"></i>Cerrar caja';
+                        boton.addEventListener(
+                            "click",
+                            () => cierreAdministrativo(caja.id)
+                        );
+
+                        celdaAcciones.appendChild(boton);
+                    } else {
+                        celdaAcciones.textContent = "-";
+                    }
+
+                    fila.appendChild(celdaAcciones);
                     tabla.appendChild(fila);
                 });
 
@@ -789,10 +1405,7 @@
         }
 
         function volver() {
-            if (
-                rolUsuario === "CAJERO" ||
-                rolUsuario === "BARISTA"
-            ) {
+            if (rolUsuario === "CAJERO") {
                 window.location.href = "/panel-cajero.html";
             } else {
                 window.location.href = "/panel-admin.html";
@@ -800,6 +1413,11 @@
         }
 
         async function iniciarPagina() {
+            document.getElementById("adminMonto").addEventListener(
+                "input",
+                limitarMontoAdministrativo
+            );
+
             const sesionValida = await verificarSesion();
 
             if (!sesionValida) {
@@ -807,10 +1425,13 @@
             }
 
             await cargarCaja();
+
+            if (esAdministrador()) {
+                await cargarHistorial();
+            }
         }
 
         iniciarPagina();
-
     </script>
 
 </body>

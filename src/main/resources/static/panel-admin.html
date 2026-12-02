@@ -5,36 +5,368 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Administrador</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 24px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #d6deeb;
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .bienvenida {
+            margin-bottom: 32px;
+        }
+
+        .bienvenida h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .bienvenida p {
+            color: #687789;
+            font-size: 15px;
+        }
+
+        .grupo {
+            margin-bottom: 32px;
+        }
+
+        .grupo h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 17px;
+        }
+
+        .modulo {
+            background: white;
+            border: 1px solid #e1e6ed;
+            border-radius: 10px;
+            padding: 23px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 125px;
+        }
+
+        .modulo:hover {
+            transform: translateY(-3px);
+            border-color: #3b6db3;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, .07);
+        }
+
+        .modulo h4 {
+            font-size: 17px;
+            margin-bottom: 9px;
+            color: #1c3558;
+        }
+
+        .modulo p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #718096;
+        }
+
+        .cerrar {
+            background: #b83232;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cerrar:hover {
+            background: #922727;
+        }
+
+        .cerrar:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #8491a2;
+            font-size: 12px;
+        }
+
+        /* Ventana de cierre de sesión */
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 27, 45, .58);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .modal-fondo.visible {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 13px;
+            padding: 28px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+        }
+
+        .modal h3 {
+            color: #1c3558;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .modal p {
+            color: #657386;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .aviso {
+            background: #fff6e5;
+            border: 1px solid #f0d9a8;
+            color: #79591d;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .modal label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .modal textarea {
+            width: 100%;
+            min-height: 90px;
+            resize: vertical;
+            padding: 11px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .modal textarea:focus {
+            border-color: #3b6db3;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-modal {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-cancelar {
+            background: #edf0f4;
+            color: #344256;
+        }
+
+        .btn-salir {
+            background: #b83232;
+            color: white;
+        }
+
+        .btn-modal:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #errorModal {
+            color: #b83232;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .contenedor {
+                margin-top: 25px;
+                padding: 0 16px;
+            }
+
+            .modulos {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones {
+                flex-direction: column-reverse;
+            }
+
+            .acciones button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <header>
+        <div>
+            <h1>Panel de Administrador</h1>
+            <p>Sistema de Gestión de Cafetería</p>
+        </div>
+        <button id="btnCerrarSesion" class="cerrar" onclick="cerrarSesion()">
+            Cerrar sesión
+        </button>
+    </header>
 
-    <h1>Panel de Administrador</h1>
+    <main class="contenedor">
+        <section class="bienvenida">
+            <h2 id="bienvenida">Verificando sesión...</h2>
+            <p>Administra y supervisa las operaciones del sistema desde este panel.</p>
+        </section>
 
-    <p id="bienvenida">Verificando sesión...</p>
+        <section class="grupo">
+            <h3>Gestión</h3>
+            <div class="modulos">
+                <button class="modulo" onclick="irPersonal()">
+                    <h4>Personal</h4>
+                    <p>Administración del personal y usuarios del sistema.</p>
+                </button>
+                <button class="modulo" onclick="irProductos()">
+                    <h4>Productos</h4>
+                    <p>Gestión de productos, precios y disponibilidad.</p>
+                </button>
+            </div>
+        </section>
 
-    <hr>
+        <section class="grupo">
+            <h3>Operaciones</h3>
+            <div class="modulos">
+                <button class="modulo" onclick="irInventario()">
+                    <h4>Inventario</h4>
+                    <p>Control de insumos y existencias disponibles.</p>
+                </button>
+                <button class="modulo" onclick="irContenedores()">
+                    <h4>Contenedores</h4>
+                    <p>Administración y control de contenedores de insumos.</p>
+                </button>
+                <button class="modulo" onclick="irVentas()">
+                    <h4>Ventas</h4>
+                    <p>Registro de nuevas ventas y pedidos.</p>
+                </button>
+                <button class="modulo" onclick="irCaja()">
+                    <h4>Caja</h4>
+                    <p>Control de apertura, cierre y movimientos de caja.</p>
+                </button>
+            </div>
+        </section>
 
-    <h2>Módulos</h2>
+        <section class="grupo">
+            <h3>Consultas</h3>
+            <div class="modulos">
+                <button class="modulo" onclick="irReportes()">
+                    <h4>Reportes</h4>
+                    <p>Consulta de ventas, cajas y consumos del sistema.</p>
+                </button>
+            </div>
+        </section>
+    </main>
 
-    <button onclick="irPersonal()">Personal</button>
-    <button onclick="irInventario()">Inventario</button>
-    <button onclick="irContenedores()">Contenedores</button>
-    <button onclick="irProductos()">Productos</button>
-    <button onclick="irVentas()">Ventas</button>
-    <button onclick="irCaja()">Caja</button>
-    <button onclick="irReportes()">Reportes</button>
+    <footer>Sistema de Gestión de Cafetería</footer>
 
-    <br><br>
+    <div id="modalSalida" class="modal-fondo">
+        <div class="modal">
+            <h3>Hay una caja abierta</h3>
+            <p>
+                Estás intentando cerrar sesión mientras tienes una caja abierta.
+                Puedes salir, pero la caja permanecerá abierta y deberá ser revisada
+                por el administrador.
+            </p>
 
-    <button onclick="cerrarSesion()">Cerrar sesión</button>
+            <div class="aviso">
+                Esta acción no cierra la caja ni modifica sus ventas.
+                Se registrará tu salida y el motivo indicado.
+            </div>
+
+            <label for="motivoSalida">Motivo de salida</label>
+            <textarea id="motivoSalida" placeholder="Escribe el motivo..."></textarea>
+
+            <div id="errorModal"></div>
+
+            <div class="acciones">
+                <button class="btn-modal btn-cancelar" onclick="cancelarSalida()">
+                    Permanecer en el sistema
+                </button>
+                <button id="btnConfirmarSalida" class="btn-modal btn-salir" onclick="confirmarSalida()">
+                    Salir sin cerrar caja
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
+        let cerrandoSesion = false;
 
         async function verificarSesion() {
-
             try {
-
                 const respuesta = await fetch("/login/actual", {
                     credentials: "same-origin"
                 });
@@ -46,7 +378,7 @@
 
                 const usuario = await respuesta.json();
 
-                if (usuario.rol !== "ADMINISTRADOR") {
+                if (String(usuario.rol || "").toUpperCase() !== "ADMINISTRADOR") {
                     window.location.href = "/index.html";
                     return;
                 }
@@ -55,66 +387,105 @@
                     "Bienvenido, " + usuario.nombre;
 
             } catch (error) {
-
                 console.error(error);
                 window.location.href = "/index.html";
-
             }
-
         }
 
-        function irPersonal() {
-            window.location.href = "/personal.html";
+        function irPersonal() { window.location.href = "/personal.html"; }
+        function irInventario() { window.location.href = "/inventario.html"; }
+        function irContenedores() { window.location.href = "/contenedores.html"; }
+        function irProductos() { window.location.href = "/productos.html"; }
+        function irVentas() { window.location.href = "/ventas.html"; }
+        function irCaja() { window.location.href = "/caja.html"; }
+        function irReportes() { window.location.href = "/reportes.html"; }
+
+        function mostrarModal() {
+            document.getElementById("motivoSalida").value = "";
+            document.getElementById("errorModal").textContent = "";
+            document.getElementById("modalSalida").classList.add("visible");
+            document.getElementById("motivoSalida").focus();
         }
 
-        function irInventario() {
-            window.location.href = "/inventario.html";
-        }
-
-        function irContenedores() {
-            window.location.href = "/contenedores.html";
-        }
-
-        function irProductos() {
-            window.location.href = "/productos.html";
-        }
-
-        function irVentas() {
-            window.location.href = "/ventas.html";
-        }
-
-        function irCaja() {
-            window.location.href = "/caja.html";
-        }
-
-        function irReportes() {
-            window.location.href = "/reportes.html";
+        function cancelarSalida() {
+            document.getElementById("modalSalida").classList.remove("visible");
+            document.getElementById("btnCerrarSesion").disabled = false;
         }
 
         async function cerrarSesion() {
+            if (cerrandoSesion) return;
+
+            const boton = document.getElementById("btnCerrarSesion");
+            boton.disabled = true;
 
             try {
-
-                await fetch("/login/logout", {
+                const respuesta = await fetch("/login/logout", {
                     method: "POST",
                     credentials: "same-origin"
                 });
 
+                if (respuesta.status === 409) {
+                    mostrarModal();
+                    boton.disabled = false;
+                    return;
+                }
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo cerrar la sesión.");
+                }
+
+                finalizarSesion();
+
             } catch (error) {
-
                 console.error(error);
+                alert("No se pudo conectar con el servidor. Tu sesión continúa activa.");
+                boton.disabled = false;
+            }
+        }
 
+        async function confirmarSalida() {
+            const motivo = document.getElementById("motivoSalida").value.trim();
+            const error = document.getElementById("errorModal");
+            const boton = document.getElementById("btnConfirmarSalida");
+
+            if (!motivo) {
+                error.textContent = "Debes escribir el motivo de salida.";
+                return;
             }
 
+            boton.disabled = true;
+            boton.textContent = "Procesando...";
+
+            try {
+                const respuesta = await fetch(
+                    "/login/logout?motivo=" + encodeURIComponent(motivo),
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo registrar la salida. Intenta nuevamente.");
+                }
+
+                finalizarSesion();
+
+            } catch (e) {
+                error.textContent = e.message;
+                boton.disabled = false;
+                boton.textContent = "Salir sin cerrar caja";
+            }
+        }
+
+        function finalizarSesion() {
+            cerrandoSesion = true;
             localStorage.removeItem("usuario");
             window.location.href = "/index.html";
-
         }
 
         verificarSesion();
-
     </script>
-
 </body>
 
 </html>

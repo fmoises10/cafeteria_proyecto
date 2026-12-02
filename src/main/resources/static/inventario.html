@@ -4,74 +4,428 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gestión de Inventario</title>
+    <title>Inventario | Cafetería</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #263238;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #183b32;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        .header-content,
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header small {
+            color: #b9d5c9;
+            font-size: 13px;
+        }
+
+        .header h1 {
+            margin-top: 8px;
+            font-size: 27px;
+        }
+
+        .header p {
+            margin-top: 7px;
+            color: #d2e2dc;
+            font-size: 14px;
+        }
+
+        .container {
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card,
+        .section {
+            background: white;
+            border: 1px solid #e6e9eb;
+            border-radius: 12px;
+        }
+
+        .stat-card {
+            padding: 22px;
+        }
+
+        .stat-card span {
+            color: #718078;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            margin-top: 10px;
+            font-size: 27px;
+            color: #183b32;
+        }
+
+        .section {
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 19px;
+            color: #263c34;
+        }
+
+        .section-title p {
+            color: #7b8781;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 18px;
+            align-items: end;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #43534b;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d9e0dc;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #28785a;
+            box-shadow: 0 0 0 3px #28785a18;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary,
+        .btn-save {
+            background: #247451;
+            color: white;
+        }
+
+        .btn-secondary,
+        .btn-cancel {
+            background: #edf2ef;
+            color: #355448;
+        }
+
+        .btn-edit {
+            background: #edf3ff;
+            color: #315d9c;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            background: #f5f8f6;
+            color: #64736b;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #edf0ee;
+            font-size: 14px;
+        }
+
+        .stock {
+            font-weight: bold;
+            color: #247451;
+        }
+
+        .unit {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #edf4ef;
+            color: #426a54;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .actions button {
+            padding: 8px 11px;
+        }
+
+        .actions input {
+            min-width: 90px;
+        }
+
+        .actions select {
+            min-width: 115px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            display: block;
+            background: #e7f5ec;
+            color: #247044;
+        }
+
+        .message.error {
+            display: block;
+            background: #fdecec;
+            color: #a52e2e;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #89948e;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer a {
+            color: #247451;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+
+            .stats,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Gestión de Inventario</h1>
+    <header class="header">
+        <div class="header-content">
+            <small>ADMINISTRACIÓN / INVENTARIO</small>
+            <h1>Gestión de Inventario</h1>
+            <p>Controla los insumos disponibles en el almacén de tu cafetería.</p>
+        </div>
+    </header>
 
-    <h2>Registrar insumo</h2>
+    <main class="container">
 
-    <form id="formularioInsumo">
+        <section class="stats">
+            <div class="stat-card">
+                <span>Insumos registrados</span>
+                <h2 id="totalInsumos">0</h2>
+            </div>
 
-        <label>Nombre:</label>
-        <input type="text" id="nombre" required>
+            <div class="stat-card">
+                <span>Existencias registradas (suma de cantidades)</span>
+                <h2 id="totalStock">0</h2>
+            </div>
+        </section>
 
-        <br><br>
+        <section class="section">
+            <div class="section-title">
+                <h2>Registrar nuevo insumo</h2>
+                <p>Agrega los productos e ingredientes que ingresan al almacén.</p>
+            </div>
 
-        <label>Unidad:</label>
-        <select id="unidad" required>
-            <option value="GRAMOS">Gramos</option>
-            <option value="ML">Mililitros</option>
-            <option value="UNIDADES">Unidades</option>
-        </select>
+            <div id="mensaje" class="message"></div>
 
-        <br><br>
+            <form id="formularioInsumo">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nombre">Nombre del insumo</label>
+                        <input type="text" id="nombre" placeholder="Ej. Leche, café en grano..." required>
+                    </div>
 
-        <label>Stock:</label>
-        <input type="number" id="stock" min="0" step="any" required>
+                    <div class="field">
+                        <label for="unidad">Unidad de medida</label>
+                        <select id="unidad" required>
+                            <option value="GRAMOS">Gramos (g)</option>
+                            <option value="ML">Mililitros (ml)</option>
+                            <option value="UNIDADES">Unidades</option>
+                        </select>
+                    </div>
 
-        <br><br>
+                    <div class="field">
+                        <label for="stock">Cantidad inicial</label>
+                        <input type="number" id="stock" min="0" step="any" placeholder="Ej. 1000" required>
+                    </div>
+                </div>
 
-        <button type="submit">Registrar insumo</button>
+                <div style="margin-top:20px">
+                    <button type="submit" class="btn-primary" id="btnRegistrar">
+                        + Registrar insumo
+                    </button>
+                </div>
+            </form>
+        </section>
 
-    </form>
+        <section class="section">
+            <div class="table-header">
+                <div class="section-title" style="margin:0">
+                    <h2>Insumos del almacén</h2>
+                    <p>Consulta y edita el nombre, unidad y existencias.</p>
+                </div>
 
-    <hr>
+                <button class="btn-secondary" onclick="cargarInsumos()">
+                    Actualizar lista
+                </button>
+            </div>
 
-    <h2>Insumos registrados</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Insumo</th>
+                            <th>Unidad</th>
+                            <th>Stock disponible</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
 
-    <button onclick="cargarInsumos()">Actualizar lista</button>
+                    <tbody id="tablaInsumos">
+                        <tr>
+                            <td colspan="5" class="empty">Cargando inventario...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-    <p id="mensaje"></p>
+        <div class="footer">
+            <a href="/panel-admin.html">← Volver al panel de administración</a>
+        </div>
 
-    <table border="1">
-
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Unidad</th>
-                <th>Stock</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody id="tablaInsumos"></tbody>
-
-    </table>
-
-    <br>
-
-    <a href="/panel-admin.html">Volver al panel</a>
+    </main>
 
     <script>
-
         function mostrarMensaje(texto, error = false) {
             const mensaje = document.getElementById("mensaje");
             mensaje.textContent = texto;
-            mensaje.style.color = error ? "red" : "green";
+            mensaje.className = "message " + (error ? "error" : "success");
+        }
+
+        function limpiarMensaje() {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.textContent = "";
+            mensaje.className = "message";
+        }
+
+        function formatoNumero(numero) {
+            return Number(numero).toLocaleString("es-BO", {
+                maximumFractionDigits: 2
+            });
+        }
+
+        function nombreUnidad(unidad) {
+            const unidades = {
+                GRAMOS: "Gramos",
+                ML: "Mililitros",
+                UNIDADES: "Unidades"
+            };
+            return unidades[unidad] || unidad;
+        }
+
+        function crearCelda(texto, clase = "") {
+            const celda = document.createElement("td");
+            celda.textContent = texto;
+            if (clase) celda.className = clase;
+            return celda;
         }
 
         // REGISTRAR INSUMO
@@ -80,167 +434,239 @@
             .addEventListener("submit", async function (event) {
 
                 event.preventDefault();
+                limpiarMensaje();
 
-                const nombre = document.getElementById("nombre").value;
+                const nombre = document.getElementById("nombre").value.trim();
                 const unidad = document.getElementById("unidad").value;
                 const stock = Number(document.getElementById("stock").value);
 
-                try {
+                if (!nombre || !Number.isFinite(stock) || stock < 0) {
+                    mostrarMensaje("Verifica los datos ingresados.", true);
+                    return;
+                }
 
+                const boton = document.getElementById("btnRegistrar");
+                boton.disabled = true;
+                boton.textContent = "Registrando...";
+
+                try {
                     const respuesta = await fetch("/insumos", {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            nombre,
-                            unidad,
-                            stock
-                        })
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ nombre, unidad, stock })
                     });
 
-                    if (!respuesta.ok) {
-                        throw new Error();
-                    }
+                    if (!respuesta.ok) throw new Error();
 
                     this.reset();
                     mostrarMensaje("Insumo registrado correctamente.");
-                    cargarInsumos();
+                    await cargarInsumos();
 
                 } catch (error) {
-                    mostrarMensaje("Error al registrar el insumo.", true);
+                    mostrarMensaje("No se pudo registrar el insumo.", true);
+                } finally {
+                    boton.disabled = false;
+                    boton.textContent = "+ Registrar insumo";
                 }
-
             });
 
 
         // LISTAR INSUMOS
 
         async function cargarInsumos() {
+            const tabla = document.getElementById("tablaInsumos");
 
             try {
-
                 const respuesta = await fetch("/insumos");
-
-                if (!respuesta.ok) {
-                    throw new Error();
-                }
+                if (!respuesta.ok) throw new Error();
 
                 const insumos = await respuesta.json();
-                const tabla = document.getElementById("tablaInsumos");
 
                 tabla.innerHTML = "";
+                document.getElementById("totalInsumos").textContent = insumos.length;
+
+                const stockTotal = insumos.reduce(
+                    (total, insumo) => total + Number(insumo.stock || 0), 0
+                );
+
+                document.getElementById("totalStock").textContent =
+                    formatoNumero(stockTotal);
+
+                if (insumos.length === 0) {
+                    const fila = document.createElement("tr");
+                    const celda = crearCelda(
+                        "Todavía no hay insumos registrados.", "empty"
+                    );
+                    celda.colSpan = 5;
+                    fila.appendChild(celda);
+                    tabla.appendChild(fila);
+                    return;
+                }
 
                 insumos.forEach(insumo => {
-
                     const fila = document.createElement("tr");
 
-                    fila.innerHTML = `
-                        <td>${insumo.id}</td>
-                        <td>${insumo.nombre}</td>
-                        <td>${insumo.unidad}</td>
-                        <td>${insumo.stock}</td>
-                        <td>
-                            <button onclick="actualizarStock(${insumo.id}, ${insumo.stock})">
-                                Actualizar stock
-                            </button>
-                        </td>
-                    `;
+                    fila.appendChild(crearCelda(insumo.id));
+                    fila.appendChild(crearCelda(insumo.nombre));
+
+                    const unidad = document.createElement("td");
+                    const etiqueta = document.createElement("span");
+                    etiqueta.className = "unit";
+                    etiqueta.textContent = nombreUnidad(insumo.unidad);
+                    unidad.appendChild(etiqueta);
+                    fila.appendChild(unidad);
+
+                    fila.appendChild(
+                        crearCelda(formatoNumero(insumo.stock), "stock")
+                    );
+
+                    const acciones = document.createElement("td");
+                    const contenedor = document.createElement("div");
+                    contenedor.className = "actions";
+
+                    const botonEditar = document.createElement("button");
+                    botonEditar.className = "btn-edit";
+                    botonEditar.textContent = "Editar insumo";
+                    botonEditar.addEventListener("click", () => {
+                        editarInsumo(insumo, fila);
+                    });
+
+                    contenedor.appendChild(botonEditar);
+                    acciones.appendChild(contenedor);
+                    fila.appendChild(acciones);
 
                     tabla.appendChild(fila);
-
                 });
 
             } catch (error) {
-                mostrarMensaje("No se pudieron cargar los insumos.", true);
-            }
+                tabla.innerHTML = "";
+                const fila = document.createElement("tr");
+                const celda = crearCelda(
+                    "No se pudo cargar el inventario.", "empty"
+                );
+                celda.colSpan = 5;
+                fila.appendChild(celda);
+                tabla.appendChild(fila);
 
+                mostrarMensaje("Error al consultar los insumos.", true);
+            }
         }
 
 
-        // MOSTRAR CAMPO PARA ACTUALIZAR STOCK
+        // EDITAR INSUMO COMPLETO
 
-        function actualizarStock(id, stockActual) {
+        function editarInsumo(insumo, fila) {
+            limpiarMensaje();
 
-            const filas = document.getElementById("tablaInsumos").rows;
+            fila.innerHTML = "";
 
-            for (const fila of filas) {
+            fila.appendChild(crearCelda(insumo.id));
 
-                if (Number(fila.cells[0].textContent) === id) {
+            const celdaNombre = document.createElement("td");
+            const campoNombre = document.createElement("input");
+            campoNombre.type = "text";
+            campoNombre.value = insumo.nombre;
+            campoNombre.required = true;
+            celdaNombre.appendChild(campoNombre);
+            fila.appendChild(celdaNombre);
 
-                    fila.cells[4].innerHTML = `
-                        <input
-                            type="number"
-                            id="nuevoStock${id}"
-                            min="0"
-                            step="any"
-                            value="${stockActual}"
-                            style="width: 90px;"
-                        >
+            const celdaUnidad = document.createElement("td");
+            const campoUnidad = document.createElement("select");
 
-                        <button onclick="guardarStock(${id})">
-                            Guardar
-                        </button>
+            const opciones = [
+                { valor: "GRAMOS", texto: "Gramos" },
+                { valor: "ML", texto: "Mililitros" },
+                { valor: "UNIDADES", texto: "Unidades" }
+            ];
 
-                        <button onclick="cargarInsumos()">
-                            Cancelar
-                        </button>
-                    `;
+            opciones.forEach(opcion => {
+                const elemento = document.createElement("option");
+                elemento.value = opcion.valor;
+                elemento.textContent = opcion.texto;
+                campoUnidad.appendChild(elemento);
+            });
 
-                    break;
-                }
+            campoUnidad.value = insumo.unidad;
+            celdaUnidad.appendChild(campoUnidad);
+            fila.appendChild(celdaUnidad);
 
-            }
+            const celdaStock = document.createElement("td");
+            const campoStock = document.createElement("input");
+            campoStock.type = "number";
+            campoStock.min = "0";
+            campoStock.step = "any";
+            campoStock.value = insumo.stock;
+            campoStock.required = true;
+            celdaStock.appendChild(campoStock);
+            fila.appendChild(celdaStock);
 
+            const celdaAcciones = document.createElement("td");
+            const botones = document.createElement("div");
+            botones.className = "actions";
+
+            const guardar = document.createElement("button");
+            guardar.className = "btn-save";
+            guardar.textContent = "Guardar";
+            guardar.addEventListener("click", () => {
+                guardarInsumo(insumo.id, campoNombre, campoUnidad, campoStock, guardar);
+            });
+
+            const cancelar = document.createElement("button");
+            cancelar.className = "btn-cancel";
+            cancelar.textContent = "Cancelar";
+            cancelar.addEventListener("click", cargarInsumos);
+
+            botones.append(guardar, cancelar);
+            celdaAcciones.appendChild(botones);
+            fila.appendChild(celdaAcciones);
         }
 
 
-        // GUARDAR NUEVO STOCK
+        // GUARDAR CAMBIOS DEL INSUMO
 
-        async function guardarStock(id) {
+        async function guardarInsumo(id, campoNombre, campoUnidad, campoStock, boton) {
+            const nombre = campoNombre.value.trim();
+            const unidad = campoUnidad.value;
+            const valorStock = campoStock.value.trim();
+            const stock = Number(valorStock);
 
-            const campo = document.getElementById(`nuevoStock${id}`);
-            const stock = Number(campo.value);
-
-            if (campo.value.trim() === "" || !Number.isFinite(stock) || stock < 0) {
-                mostrarMensaje("Ingresa una cantidad válida.", true);
+            if (!nombre) {
+                mostrarMensaje("El nombre es obligatorio.", true);
+                campoNombre.focus();
                 return;
             }
 
+            if (valorStock === "" || !Number.isFinite(stock) || stock < 0) {
+                mostrarMensaje("Ingresa un stock válido.", true);
+                campoStock.focus();
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = "Guardando...";
+
             try {
-
-                const respuesta = await fetch(`/insumos/${id}/stock`, {
-
-                    method: "PATCH",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        stock: stock
-                    })
-
+                const respuesta = await fetch(`/insumos/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nombre, unidad, stock })
                 });
 
                 if (!respuesta.ok) {
                     throw new Error();
                 }
 
-                mostrarMensaje("Stock actualizado correctamente.");
-                cargarInsumos();
+                mostrarMensaje("Insumo actualizado correctamente.");
+                await cargarInsumos();
 
             } catch (error) {
-                mostrarMensaje("Error al actualizar el stock.", true);
+                mostrarMensaje("No se pudieron guardar los cambios.", true);
+                boton.disabled = false;
+                boton.textContent = "Guardar";
             }
-
         }
 
-
-
-
         cargarInsumos();
-
     </script>
 
 </body>

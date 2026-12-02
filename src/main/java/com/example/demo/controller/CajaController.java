@@ -1,4 +1,3 @@
-
 package com.example.demo.controller;
 
 import com.example.demo.model.Caja;
@@ -35,6 +34,22 @@ public class CajaController {
                 this.cajaRepository = cajaRepository;
                 this.ventaRepository = ventaRepository;
                 this.usuarioRepository = usuarioRepository;
+        }
+
+        private Usuario obtenerUsuario(HttpSession session) {
+
+                Long usuarioId = (Long) session.getAttribute("usuarioId");
+
+                if (usuarioId == null) {
+                        return null;
+                }
+
+                return usuarioRepository.findById(usuarioId).orElse(null);
+        }
+
+        private boolean esAdministrador(Usuario usuario) {
+                return usuario != null
+                                && "ADMINISTRADOR".equalsIgnoreCase(usuario.getRol());
         }
 
         private List<Venta> obtenerVentasCaja(Caja caja) {
@@ -75,15 +90,15 @@ public class CajaController {
         @GetMapping("/actual")
         public ResponseEntity<?> cajaActual(HttpSession session) {
 
-                Long usuarioId = (Long) session.getAttribute("usuarioId");
+                Usuario usuario = obtenerUsuario(session);
 
-                if (usuarioId == null) {
+                if (usuario == null) {
                         return ResponseEntity.status(401)
                                         .body(Map.of("error", "Debe iniciar sesión"));
                 }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuario.getId())
                                 .orElse(null);
 
                 if (caja == null) {
@@ -99,15 +114,15 @@ public class CajaController {
         @GetMapping("/actual/resumen")
         public ResponseEntity<?> resumenCajaActual(HttpSession session) {
 
-                Long usuarioId = (Long) session.getAttribute("usuarioId");
+                Usuario usuario = obtenerUsuario(session);
 
-                if (usuarioId == null) {
+                if (usuario == null) {
                         return ResponseEntity.status(401)
                                         .body("Debe iniciar sesión");
                 }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuario.getId())
                                 .orElse(null);
 
                 if (caja == null) {
@@ -146,14 +161,39 @@ public class CajaController {
                 return ResponseEntity.ok(resumen);
         }
 
+        // Cajas abiertas de otros usuarios para informar al siguiente cajero.
+        @GetMapping("/abiertas/otras")
+        public ResponseEntity<?> cajasAbiertasDeOtrosUsuarios(HttpSession session) {
+
+                Usuario usuario = obtenerUsuario(session);
+
+                if (usuario == null) {
+                        return ResponseEntity.status(401)
+                                        .body("Debe iniciar sesión");
+                }
+
+                List<Caja> cajas = cajaRepository
+                                .findByAbiertaTrueOrderByFechaAperturaAsc()
+                                .stream()
+                                .filter(c -> !c.getUsuarioAperturaId().equals(usuario.getId()))
+                                .toList();
+
+                for (Caja caja : cajas) {
+                        caja.setEfectivoEsperado(calcularEfectivoEsperado(caja));
+                        completarNombres(caja);
+                }
+
+                return ResponseEntity.ok(cajas);
+        }
+
         @PostMapping("/abrir")
         public ResponseEntity<?> abrirCaja(
                         @RequestParam double montoInicial,
                         HttpSession session) {
 
-                Long usuarioId = (Long) session.getAttribute("usuarioId");
+                Usuario usuario = obtenerUsuario(session);
 
-                if (usuarioId == null) {
+                if (usuario == null) {
                         return ResponseEntity.status(401)
                                         .body("Debe iniciar sesión para abrir la caja.");
                 }
@@ -164,7 +204,7 @@ public class CajaController {
                 }
 
                 Caja cajaAbierta = cajaRepository
-                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuario.getId())
                                 .orElse(null);
 
                 if (cajaAbierta != null) {
@@ -179,7 +219,7 @@ public class CajaController {
                 caja.setEfectivoEsperado(montoInicial);
                 caja.setDiferencia(0);
                 caja.setFechaApertura(LocalDateTime.now());
-                caja.setUsuarioAperturaId(usuarioId);
+                caja.setUsuarioAperturaId(usuario.getId());
                 caja.setAbierta(true);
 
                 return ResponseEntity.ok(cajaRepository.save(caja));
@@ -190,9 +230,9 @@ public class CajaController {
                         @RequestParam double montoFinal,
                         HttpSession session) {
 
-                Long usuarioId = (Long) session.getAttribute("usuarioId");
+                Usuario usuario = obtenerUsuario(session);
 
-                if (usuarioId == null) {
+                if (usuario == null) {
                         return ResponseEntity.status(401)
                                         .body("Debe iniciar sesión para cerrar la caja.");
                 }
@@ -203,7 +243,7 @@ public class CajaController {
                 }
 
                 Caja caja = cajaRepository
-                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
+                                .findFirstByAbiertaTrueAndUsuarioAperturaId(usuario.getId())
                                 .orElse(null);
 
                 if (caja == null) {
@@ -218,14 +258,83 @@ public class CajaController {
                 caja.setEfectivoEsperado(efectivoEsperado);
                 caja.setMontoFinal(montoFinal);
                 caja.setDiferencia(diferencia);
-                caja.setUsuarioCierreId(usuarioId);
+                caja.setUsuarioCierreId(usuario.getId());
                 caja.setAbierta(false);
 
                 return ResponseEntity.ok(cajaRepository.save(caja));
         }
 
+        // Cierre excepcional: únicamente puede realizarlo un administrador.
+        @PostMapping("/{id}/cerrar-administrativamente")
+        public ResponseEntity<?> cerrarAdministrativamente(
+                        @PathVariable Long id,
+                        @RequestParam double montoFinal,
+                        @RequestParam String motivo,
+                        HttpSession session) {
+
+                Usuario administrador = obtenerUsuario(session);
+
+                if (administrador == null) {
+                        return ResponseEntity.status(401)
+                                        .body("Debe iniciar sesión.");
+                }
+
+                if (!esAdministrador(administrador)) {
+                        return ResponseEntity.status(403)
+                                        .body("Solo un administrador puede realizar este cierre.");
+                }
+
+                if (!Double.isFinite(montoFinal) || montoFinal < 0) {
+                        return ResponseEntity.badRequest()
+                                        .body("El monto final no puede ser negativo ni inválido.");
+                }
+
+                if (motivo == null || motivo.trim().isEmpty()) {
+                        return ResponseEntity.badRequest()
+                                        .body("Debe indicar el motivo del cierre administrativo.");
+                }
+
+                Caja caja = cajaRepository.findById(id).orElse(null);
+
+                if (caja == null) {
+                        return ResponseEntity.notFound().build();
+                }
+
+                if (!caja.isAbierta()) {
+                        return ResponseEntity.badRequest()
+                                        .body("Esta caja ya está cerrada.");
+                }
+
+                double efectivoEsperado = calcularEfectivoEsperado(caja);
+
+                caja.setFechaCierre(LocalDateTime.now());
+                caja.setEfectivoEsperado(efectivoEsperado);
+                caja.setMontoFinal(montoFinal);
+                caja.setDiferencia(montoFinal - efectivoEsperado);
+                caja.setUsuarioCierreId(administrador.getId());
+                caja.setCierreAdministrativo(true);
+                caja.setMotivoCierre(motivo.trim());
+                caja.setAbierta(false);
+
+                completarNombres(caja);
+
+                return ResponseEntity.ok(cajaRepository.save(caja));
+        }
+
         @GetMapping
-        public List<Caja> listar() {
+        public ResponseEntity<?> listar(HttpSession session) {
+
+                Usuario usuario = obtenerUsuario(session);
+
+                if (usuario == null) {
+                        return ResponseEntity.status(401)
+                                        .body("Debe iniciar sesión.");
+                }
+
+                if (!esAdministrador(usuario)) {
+                        return ResponseEntity.status(403)
+                                        .body("No tiene permiso para consultar el historial completo de cajas.");
+                }
 
                 List<Caja> cajas = cajaRepository.findAll();
 
@@ -234,6 +343,6 @@ public class CajaController {
                         completarNombres(caja);
                 }
 
-                return cajas;
+                return ResponseEntity.ok(cajas);
         }
 }

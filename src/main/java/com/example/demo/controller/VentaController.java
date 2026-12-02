@@ -1,4 +1,3 @@
-
 package com.example.demo.controller;
 
 import com.example.demo.model.*;
@@ -22,6 +21,7 @@ public class VentaController {
     private final ProductoRepository productoRepository;
     private final RecetaRepository recetaRepository;
     private final InsumoRepository insumoRepository;
+    private final ContenedorRepository contenedorRepository;
     private final ConsumoRepository consumoRepository;
     private final CajaRepository cajaRepository;
 
@@ -31,6 +31,7 @@ public class VentaController {
             ProductoRepository productoRepository,
             RecetaRepository recetaRepository,
             InsumoRepository insumoRepository,
+            ContenedorRepository contenedorRepository,
             ConsumoRepository consumoRepository,
             CajaRepository cajaRepository) {
 
@@ -39,6 +40,7 @@ public class VentaController {
         this.productoRepository = productoRepository;
         this.recetaRepository = recetaRepository;
         this.insumoRepository = insumoRepository;
+        this.contenedorRepository = contenedorRepository;
         this.consumoRepository = consumoRepository;
         this.cajaRepository = cajaRepository;
     }
@@ -66,15 +68,13 @@ public class VentaController {
                     .body(Map.of("error", "Debe iniciar sesión"));
         }
 
-        // Verificar que el cajero tenga su propia caja abierta.
         Caja caja = cajaRepository
                 .findFirstByAbiertaTrueAndUsuarioAperturaId(usuarioId)
                 .orElse(null);
 
         if (caja == null) {
             return ResponseEntity.badRequest()
-                    .body(Map.of(
-                            "error",
+                    .body(Map.of("error",
                             "No tienes una caja abierta. Debes abrir caja antes de registrar una venta."));
         }
 
@@ -101,7 +101,7 @@ public class VentaController {
         List<DetalleVenta> detallesGuardar = new ArrayList<>();
         double total = 0;
 
-        // Validar productos y calcular los insumos necesarios.
+        // Validar productos y calcular insumos necesarios.
         for (DetalleRequest item : request.detalles) {
 
             if (item.productoId == null
@@ -124,8 +124,7 @@ public class VentaController {
 
             if (recetas.isEmpty()) {
                 return ResponseEntity.badRequest()
-                        .body(Map.of(
-                                "error",
+                        .body(Map.of("error",
                                 "El producto " + producto.getNombre()
                                         + " no tiene una receta configurada"));
             }
@@ -152,8 +151,8 @@ public class VentaController {
             }
         }
 
-        // Comprobar todo el inventario antes de modificarlo.
-        Map<Long, Insumo> insumosActualizar = new LinkedHashMap<>();
+        // Preparar los contenedores disponibles para cada insumo.
+        Map<Long, List<Contenedor>> contenedoresPorInsumo = new LinkedHashMap<>();
 
         for (Map.Entry<Long, Double> entrada : cantidadesInsumos.entrySet()) {
 
@@ -165,24 +164,28 @@ public class VentaController {
                         .body(Map.of("error", "Un insumo de la receta no existe"));
             }
 
+            List<Contenedor> contenedores = contenedorRepository.findByInsumoIdOrderByIdAsc(insumo.getId());
+
+            double disponible = contenedores.stream()
+                    .mapToDouble(Contenedor::getSaldo)
+                    .sum();
+
             double necesario = entrada.getValue();
 
-            if (insumo.getStock() + 0.000001 < necesario) {
+            if (disponible + 0.000001 < necesario) {
                 return ResponseEntity.badRequest()
                         .body(Map.of(
                                 "error",
-                                "Inventario insuficiente de "
+                                "Cantidad insuficiente en los contenedores de "
                                         + insumo.getNombre()
-                                        + ". Disponible: "
-                                        + insumo.getStock()
-                                        + ", necesario: "
-                                        + necesario));
+                                        + ". Disponible: " + disponible
+                                        + ", necesario: " + necesario));
             }
 
-            insumosActualizar.put(insumo.getId(), insumo);
+            contenedoresPorInsumo.put(insumo.getId(), contenedores);
         }
 
-        // Registrar venta asociada a la caja del cajero.
+        // Registrar venta asociada a la caja.
         Venta venta = new Venta();
         venta.setUsuarioId(usuarioId);
         venta.setCajaId(caja.getId());
@@ -199,35 +202,54 @@ public class VentaController {
 
         detalleVentaRepository.saveAll(detallesGuardar);
 
-        // Descontar inventario y registrar consumos.
+        // Descontar cantidades de los contenedores y registrar cada consumo.
+        List<Contenedor> contenedoresActualizar = new ArrayList<>();
         List<Consumo> consumos = new ArrayList<>();
         LocalDateTime fechaConsumo = LocalDateTime.now();
 
         for (Map.Entry<Long, Double> entrada : cantidadesInsumos.entrySet()) {
 
-            Insumo insumo = insumosActualizar.get(entrada.getKey());
-            double cantidad = entrada.getValue();
+            Long insumoId = entrada.getKey();
+            double pendiente = entrada.getValue();
 
-            insumo.setStock(insumo.getStock() - cantidad);
+            for (Contenedor contenedor : contenedoresPorInsumo.get(insumoId)) {
 
-            Consumo consumo = new Consumo();
-            consumo.setContenedorId(null);
-            consumo.setInsumoId(insumo.getId());
-            consumo.setUsuarioId(usuarioId);
-            consumo.setVentaId(ventaGuardada.getId());
-            consumo.setCantidad(cantidad);
-            consumo.setFecha(fechaConsumo);
+                if (pendiente <= 0.000001) {
+                    break;
+                }
 
-            consumos.add(consumo);
+                if (contenedor.getSaldo() <= 0) {
+                    continue;
+                }
+
+                double cantidadDescontar = Math.min(contenedor.getSaldo(), pendiente);
+
+                contenedor.setSaldo(
+                        contenedor.getSaldo() - cantidadDescontar);
+
+                pendiente -= cantidadDescontar;
+
+                contenedoresActualizar.add(contenedor);
+
+                Consumo consumo = new Consumo();
+                consumo.setContenedorId(contenedor.getId());
+                consumo.setInsumoId(insumoId);
+                consumo.setUsuarioId(usuarioId);
+                consumo.setVentaId(ventaGuardada.getId());
+                consumo.setCantidad(cantidadDescontar);
+                consumo.setFecha(fechaConsumo);
+
+                consumos.add(consumo);
+            }
         }
 
-        insumoRepository.saveAll(insumosActualizar.values());
+        contenedorRepository.saveAll(contenedoresActualizar);
         consumoRepository.saveAll(consumos);
 
         return ResponseEntity.ok(ventaGuardada);
     }
 
-    // Se conserva el registro anterior, pero también exige caja abierta.
+    // Se conserva el registro anterior.
     @PostMapping
     public ResponseEntity<?> guardar(
             @RequestBody Venta venta,
