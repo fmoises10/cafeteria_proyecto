@@ -14,37 +14,75 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --coffee: #49372c;
+            --coffee-dark: #35271f;
+            --gold: #b58a52;
+            --gold-light: #f5ead9;
+            --background: #f8f6f2;
+            --text: #403b35;
+            --muted: #8a837a;
+            --border: #eee8df;
+            --green: #66836b;
+            --green-light: #edf4ed;
+        }
+
         body {
-            background: #f4f6f8;
-            color: #263238;
+            background: var(--background);
+            color: var(--text);
             min-height: 100vh;
         }
 
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
         .header {
-            background: #183b32;
+            background: linear-gradient(120deg, #49372c, #66503d);
             color: white;
-            padding: 25px 5%;
+            padding: 28px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid #ffffff15;
+            border-radius: 50%;
+            right: 8%;
+            top: -170px;
+            box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff05;
         }
 
         .header-content,
         .container {
             max-width: 1200px;
             margin: auto;
+            position: relative;
+            z-index: 1;
         }
 
         .header small {
-            color: #b9d5c9;
-            font-size: 13px;
+            color: #e0c9a8;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
         }
 
         .header h1 {
-            margin-top: 8px;
-            font-size: 27px;
+            margin-top: 10px;
+            font-size: 28px;
+            font-weight: 700;
         }
 
         .header p {
-            margin-top: 7px;
-            color: #d2e2dc;
+            margin-top: 8px;
+            color: #e8ded3;
             font-size: 14px;
         }
 
@@ -57,49 +95,97 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 18px;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .stat-card,
         .section {
             background: white;
-            border: 1px solid #e6e9eb;
-            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #49372c08;
         }
 
         .stat-card {
             padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #49372c12;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: var(--gold-light);
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
         }
 
         .stat-card span {
-            color: #718078;
+            color: var(--muted);
             font-size: 13px;
         }
 
         .stat-card h2 {
-            margin-top: 10px;
-            font-size: 27px;
-            color: #183b32;
+            margin-top: 7px;
+            font-size: 26px;
+            color: var(--coffee);
         }
 
         .section {
             padding: 25px;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .section-title {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .heading-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            background: var(--gold-light);
+            flex-shrink: 0;
+        }
+
+        .heading-icon svg {
+            width: 20px;
+            height: 20px;
         }
 
         .section-title h2 {
-            font-size: 19px;
-            color: #263c34;
+            font-size: 18px;
+            color: var(--coffee);
         }
 
         .section-title p {
-            color: #7b8781;
+            color: var(--muted);
             font-size: 13px;
-            margin-top: 6px;
+            margin-top: 5px;
         }
 
         .form-grid {
@@ -114,33 +200,40 @@
             font-size: 13px;
             font-weight: bold;
             margin-bottom: 8px;
-            color: #43534b;
+            color: #62564b;
         }
 
         input,
         select {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #d9e0dc;
-            border-radius: 8px;
-            background: white;
+            padding: 12px 13px;
+            border: 1px solid #e6dfd5;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--text);
             font-size: 14px;
             outline: none;
+            transition: border .2s, box-shadow .2s;
         }
 
         input:focus,
         select:focus {
-            border-color: #28785a;
-            box-shadow: 0 0 0 3px #28785a18;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px #b58a521c;
         }
 
         button {
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             padding: 11px 15px;
             cursor: pointer;
             font-size: 13px;
             font-weight: bold;
+            transition: transform .2s, background .2s, opacity .2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-1px);
         }
 
         button:disabled {
@@ -148,21 +241,34 @@
             cursor: not-allowed;
         }
 
-        .btn-primary,
-        .btn-save {
-            background: #247451;
+        .btn-primary {
+            background: var(--coffee);
             color: white;
+            padding: 12px 18px;
         }
 
-        .btn-secondary,
-        .btn-cancel {
-            background: #edf2ef;
-            color: #355448;
+        .btn-primary:hover:not(:disabled) {
+            background: var(--coffee-dark);
+        }
+
+        .btn-secondary {
+            background: #f3eee7;
+            color: #685541;
         }
 
         .btn-edit {
-            background: #edf3ff;
-            color: #315d9c;
+            background: #f1eee8;
+            color: #80613e;
+        }
+
+        .btn-save {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f1efec;
+            color: #716a61;
         }
 
         .table-header {
@@ -186,29 +292,39 @@
         th {
             text-align: left;
             padding: 14px;
-            background: #f5f8f6;
-            color: #64736b;
-            font-size: 12px;
+            background: #faf8f5;
+            color: #82796e;
+            font-size: 11px;
             text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid var(--border);
         }
 
         td {
-            padding: 14px;
-            border-bottom: 1px solid #edf0ee;
+            padding: 15px 14px;
+            border-bottom: 1px solid #f1ede7;
             font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background .2s;
+        }
+
+        tbody tr:hover {
+            background: #fdfbf8;
         }
 
         .stock {
             font-weight: bold;
-            color: #247451;
+            color: var(--green);
         }
 
         .unit {
             display: inline-block;
-            padding: 5px 9px;
+            padding: 6px 10px;
             border-radius: 20px;
-            background: #edf4ef;
-            color: #426a54;
+            background: var(--green-light);
+            color: #58745d;
             font-size: 11px;
             font-weight: bold;
         }
@@ -220,11 +336,12 @@
         }
 
         .actions button {
-            padding: 8px 11px;
+            padding: 8px 12px;
+            white-space: nowrap;
         }
 
         .actions input {
-            min-width: 90px;
+            min-width: 100px;
         }
 
         .actions select {
@@ -233,40 +350,182 @@
 
         .message {
             display: none;
-            padding: 12px 15px;
+            padding: 13px 15px;
             margin-bottom: 18px;
-            border-radius: 8px;
+            border-radius: 9px;
             font-size: 13px;
+            animation: appear .25s ease;
         }
 
         .message.success {
             display: block;
-            background: #e7f5ec;
-            color: #247044;
+            background: #edf5ed;
+            color: #527456;
+            border: 1px solid #dcebdd;
         }
 
         .message.error {
             display: block;
-            background: #fdecec;
-            color: #a52e2e;
+            background: #fbefed;
+            color: #a34e43;
+            border: 1px solid #f1dcd8;
         }
 
         .empty {
             text-align: center;
             padding: 35px;
-            color: #89948e;
+            color: #a39b91;
         }
 
         .footer {
             text-align: center;
-            padding: 20px;
+            padding: 15px 20px 30px;
         }
 
         .footer a {
-            color: #247451;
+            color: #80613e;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color .2s;
+        }
+
+        .footer a:hover {
+            color: var(--coffee);
+        }
+
+        .footer svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* Notificaciones */
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--green);
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 260px;
+            max-width: 360px;
+            box-shadow: 0 8px 30px #35271f18;
+            font-size: 13px;
+            animation: slideIn .25s ease;
+        }
+
+        .toast.error {
+            border-left-color: #b85d50;
+        }
+
+        /* Modal */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #29221dcc;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: appear .2s ease;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 20px 60px #0003;
+            animation: modalIn .25s ease;
+        }
+
+        .modal-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--gold-light);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .modal h3 {
+            color: var(--coffee);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .modal p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         @media (max-width: 700px) {
@@ -288,6 +547,20 @@
             .section {
                 padding: 18px;
             }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .toast-container {
+                left: 15px;
+                right: 15px;
+                top: 15px;
+            }
+
+            .toast {
+                max-width: none;
+            }
         }
     </style>
 </head>
@@ -298,7 +571,7 @@
         <div class="header-content">
             <small>ADMINISTRACIÓN / INVENTARIO</small>
             <h1>Gestión de Inventario</h1>
-            <p>Controla los insumos disponibles en el almacén de tu cafetería.</p>
+            <p>Controla los insumos y las existencias disponibles en el almacén.</p>
         </div>
     </header>
 
@@ -306,20 +579,47 @@
 
         <section class="stats">
             <div class="stat-card">
-                <span>Insumos registrados</span>
-                <h2 id="totalInsumos">0</h2>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+                        <circle cx="2.5" cy="7" r=".5" fill="currentColor" />
+                        <circle cx="2.5" cy="12" r=".5" fill="currentColor" />
+                        <circle cx="2.5" cy="17" r=".5" fill="currentColor" />
+                    </svg>
+                </div>
+                <div>
+                    <span>Insumos registrados</span>
+                    <h2 id="totalInsumos">0</h2>
+                </div>
             </div>
 
             <div class="stat-card">
-                <span>Existencias registradas (suma de cantidades)</span>
-                <h2 id="totalStock">0</h2>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z" stroke-linejoin="round" />
+                        <path d="m4.5 7.5 7.5 4.2 7.5-4.2M12 12v8.5" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <span>Existencias registradas</span>
+                    <h2 id="totalStock">0</h2>
+                </div>
             </div>
         </section>
 
         <section class="section">
             <div class="section-title">
-                <h2>Registrar nuevo insumo</h2>
-                <p>Agrega los productos e ingredientes que ingresan al almacén.</p>
+                <div class="section-heading">
+                    <div class="heading-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Registrar nuevo insumo</h2>
+                        <p>Agrega ingredientes y materiales que ingresan al almacén.</p>
+                    </div>
+                </div>
             </div>
 
             <div id="mensaje" class="message"></div>
@@ -348,7 +648,7 @@
 
                 <div style="margin-top:20px">
                     <button type="submit" class="btn-primary" id="btnRegistrar">
-                        + Registrar insumo
+                        Registrar insumo
                     </button>
                 </div>
             </form>
@@ -357,8 +657,18 @@
         <section class="section">
             <div class="table-header">
                 <div class="section-title" style="margin:0">
-                    <h2>Insumos del almacén</h2>
-                    <p>Consulta y edita el nombre, unidad y existencias.</p>
+                    <div class="section-heading">
+                        <div class="heading-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 5h16v14H4z" stroke-linejoin="round" />
+                                <path d="M4 10h16M9 5v14" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Insumos del almacén</h2>
+                            <p>Consulta y edita el nombre, unidad y existencias.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <button class="btn-secondary" onclick="cargarInsumos()">
@@ -388,22 +698,61 @@
         </section>
 
         <div class="footer">
-            <a href="/panel-admin.html">← Volver al panel de administración</a>
+            <a href="/panel-admin.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 12h12" stroke-linecap="round" />
+                </svg>
+                Volver al panel de administración
+            </a>
         </div>
 
     </main>
 
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="modal-overlay" id="modalConfirmacion">
+        <div class="modal">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path
+                        d="M12 9v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3 id="modalTitulo">Confirmar acción</h3>
+            <p id="modalTexto">¿Deseas continuar?</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-primary" id="btnConfirmar">Continuar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         function mostrarMensaje(texto, error = false) {
-            const mensaje = document.getElementById("mensaje");
-            mensaje.textContent = texto;
-            mensaje.className = "message " + (error ? "error" : "success");
+            mostrarToast(texto, error);
         }
 
         function limpiarMensaje() {
-            const mensaje = document.getElementById("mensaje");
-            mensaje.textContent = "";
-            mensaje.className = "message";
+            // Las notificaciones desaparecen automáticamente.
+        }
+
+        function mostrarToast(texto, error = false) {
+            const contenedor = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+
+            toast.className = "toast" + (error ? " error" : "");
+            toast.textContent = texto;
+
+            contenedor.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(15px)";
+                toast.style.transition = ".25s";
+                setTimeout(() => toast.remove(), 250);
+            }, 3500);
         }
 
         function formatoNumero(numero) {
@@ -428,13 +777,35 @@
             return celda;
         }
 
+        function mostrarConfirmacion(titulo, texto, accion) {
+            document.getElementById("modalTitulo").textContent = titulo;
+            document.getElementById("modalTexto").textContent = texto;
+
+            const modal = document.getElementById("modalConfirmacion");
+            const boton = document.getElementById("btnConfirmar");
+
+            modal.classList.add("active");
+
+            boton.onclick = async () => {
+                cerrarModal();
+                await accion();
+            };
+        }
+
+        function cerrarModal() {
+            document.getElementById("modalConfirmacion").classList.remove("active");
+        }
+
+        document.getElementById("modalConfirmacion").addEventListener("click", function (event) {
+            if (event.target === this) cerrarModal();
+        });
+
         // REGISTRAR INSUMO
 
         document.getElementById("formularioInsumo")
             .addEventListener("submit", async function (event) {
 
                 event.preventDefault();
-                limpiarMensaje();
 
                 const nombre = document.getElementById("nombre").value.trim();
                 const unidad = document.getElementById("unidad").value;
@@ -456,17 +827,20 @@
                         body: JSON.stringify({ nombre, unidad, stock })
                     });
 
-                    if (!respuesta.ok) throw new Error();
+                    if (!respuesta.ok) {
+                        const detalle = await respuesta.text();
+                        throw new Error(detalle || "No se pudo registrar el insumo.");
+                    }
 
                     this.reset();
                     mostrarMensaje("Insumo registrado correctamente.");
                     await cargarInsumos();
 
                 } catch (error) {
-                    mostrarMensaje("No se pudo registrar el insumo.", true);
+                    mostrarMensaje(error.message || "No se pudo registrar el insumo.", true);
                 } finally {
                     boton.disabled = false;
-                    boton.textContent = "+ Registrar insumo";
+                    boton.textContent = "Registrar insumo";
                 }
             });
 
@@ -526,7 +900,7 @@
 
                     const botonEditar = document.createElement("button");
                     botonEditar.className = "btn-edit";
-                    botonEditar.textContent = "Editar insumo";
+                    botonEditar.textContent = "Editar";
                     botonEditar.addEventListener("click", () => {
                         editarInsumo(insumo, fila);
                     });
@@ -553,7 +927,7 @@
         }
 
 
-        // EDITAR INSUMO COMPLETO
+        // EDITAR INSUMO
 
         function editarInsumo(insumo, fila) {
             limpiarMensaje();
@@ -622,7 +996,7 @@
         }
 
 
-        // GUARDAR CAMBIOS DEL INSUMO
+        // GUARDAR CAMBIOS
 
         async function guardarInsumo(id, campoNombre, campoUnidad, campoStock, boton) {
             const nombre = campoNombre.value.trim();
@@ -653,14 +1027,15 @@
                 });
 
                 if (!respuesta.ok) {
-                    throw new Error();
+                    const detalle = await respuesta.text();
+                    throw new Error(detalle || "No se pudieron guardar los cambios.");
                 }
 
                 mostrarMensaje("Insumo actualizado correctamente.");
                 await cargarInsumos();
 
             } catch (error) {
-                mostrarMensaje("No se pudieron guardar los cambios.", true);
+                mostrarMensaje(error.message || "No se pudieron guardar los cambios.", true);
                 boton.disabled = false;
                 boton.textContent = "Guardar";
             }

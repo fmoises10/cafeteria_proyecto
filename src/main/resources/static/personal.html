@@ -7,39 +7,223 @@
     <title>Gestión de personal</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <style>
+        :root {
+            --cafe: #68452f;
+            --cafe-oscuro: #493020;
+            --dorado: #bd9255;
+            --fondo: #f7f2eb;
+            --texto: #382b23;
+            --secundario: #82766c;
+            --borde: #e9dfd3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f4f6f9;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 10% 5%, rgba(205, 169, 119, .13), transparent 28%),
+                radial-gradient(circle at 90% 35%, rgba(205, 169, 119, .10), transparent 30%),
+                var(--fondo);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        .barra-superior {
+            background: rgba(255, 253, 249, .96);
+            border-bottom: 1px solid var(--borde);
+            padding: 17px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(75, 51, 32, .04);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icono {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #f3e6d4;
+            color: var(--cafe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marca-icono svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .marca h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--cafe-oscuro);
+            margin: 0 0 3px;
+        }
+
+        .marca p {
+            font-size: 12px;
+            color: var(--secundario);
+            margin: 0;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: #f5eadb;
+            color: var(--cafe);
+            border: 1px solid #e8d7c0;
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .btn-volver:hover {
+            background: #ead8bf;
+            color: var(--cafe-oscuro);
+            transform: translateY(-1px);
+        }
+
+        .btn-volver svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .contenedor {
+            max-width: 1250px;
+            margin: 32px auto;
+            padding: 0 22px;
+        }
+
+        .encabezado-pagina {
+            margin-bottom: 25px;
+            animation: aparecer .4s ease both;
+        }
+
+        .encabezado-pagina h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--cafe-oscuro);
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .encabezado-pagina p {
+            color: var(--secundario);
+            font-size: 14px;
+            margin: 0;
         }
 
         .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            background: rgba(255, 253, 249, .96);
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(75, 51, 32, .045);
+            overflow: hidden;
+            margin-bottom: 25px;
+            animation: aparecer .5s ease both;
         }
 
         .card-header {
-            background: white;
-            font-weight: 600;
-            padding: 16px 20px;
-            border-bottom: 1px solid #eee;
+            background: #fffdf9;
+            color: var(--cafe-oscuro);
+            font-weight: 800;
+            font-size: 15px;
+            padding: 17px 21px;
+            border-bottom: 1px solid var(--borde);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icono-seccion {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #f5eadb;
+            color: var(--cafe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icono-seccion svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-body {
+            padding: 23px;
+        }
+
+        .form-label {
+            color: #514237;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
         }
 
         .form-control,
         .form-select {
+            border: 1px solid #e3d8cb;
             border-radius: 8px;
             padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--texto);
+            background-color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #b0a59b;
         }
 
         .form-control:focus,
         .form-select:focus {
-            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+            border-color: var(--dorado);
+            box-shadow: 0 0 0 3px rgba(189, 146, 85, .13);
         }
 
         .mensaje-error {
-            color: #dc3545;
-            font-size: 12px;
+            color: #c04438;
+            font-size: 11px;
             margin-top: 5px;
             display: none;
         }
@@ -48,62 +232,371 @@
             border-color: #dc3545 !important;
         }
 
-        .btn-registrar {
-            border-radius: 8px;
-            padding: 10px 22px;
-            font-weight: 500;
-        }
-
-        .tabla-personal th {
-            white-space: nowrap;
-            font-size: 13px;
-        }
-
-        .tabla-personal td {
-            font-size: 13px;
-            vertical-align: middle;
-        }
-
         .aviso {
             font-size: 12px;
-            color: #6c757d;
+            color: var(--secundario);
+        }
+
+        .btn-registrar {
+            background: var(--cafe);
+            color: white;
+            border: 1px solid var(--cafe);
+            border-radius: 8px;
+            padding: 10px 21px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-registrar:hover {
+            background: var(--cafe-oscuro);
+            border-color: var(--cafe-oscuro);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-registrar:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        #mensajeGeneral {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .tabla-personal {
+            margin-bottom: 0;
+            border-color: #eee5da;
+        }
+
+        .tabla-personal thead th {
+            background: #f7f0e7;
+            color: var(--cafe-oscuro);
+            white-space: nowrap;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 13px 11px;
+            border-bottom: 1px solid #e8ddcf;
+        }
+
+        .tabla-personal tbody td {
+            font-size: 12px;
+            color: #55483e;
+            vertical-align: middle;
+            padding: 11px;
+            background: #fffdf9;
+        }
+
+        .tabla-personal tbody tr:hover td {
+            background: #fcf7f0;
+        }
+
+        .tabla-personal .btn {
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 5px 9px;
+        }
+
+        .tabla-personal .btn-warning {
+            background: #f2dfbd;
+            color: #694b24;
+            border-color: #ead2a9;
+        }
+
+        .tabla-personal .btn-warning:hover {
+            background: #e9d0a5;
+        }
+
+        .tabla-personal .btn-danger {
+            background: #f7e5e1;
+            color: #a34235;
+            border-color: #efd0c9;
+        }
+
+        .tabla-personal .btn-danger:hover {
+            background: #f0d3cc;
+        }
+
+        .tabla-personal .btn-success {
+            background: #e2eee3;
+            color: #397147;
+            border-color: #cce1ce;
+        }
+
+        .tabla-personal .btn-success:hover {
+            background: #d1e5d3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #a09285;
+            font-size: 11px;
+        }
+
+        /* Ventanas integradas */
+        .modal-personal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(44, 32, 24, .48);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-personal.visible {
+            display: flex;
+            animation: aparecer .18s ease both;
+        }
+
+        .modal-contenido {
+            width: min(100%, 620px);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fffdf9;
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            box-shadow: 0 22px 70px rgba(44, 32, 24, .22);
+        }
+
+        .modal-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 19px 22px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .modal-cabecera h3 {
+            margin: 0;
+            color: var(--cafe-oscuro);
+            font: 700 20px 'Playfair Display', serif;
+        }
+
+        .modal-cerrar {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 8px;
+            background: #f5eadb;
+            color: var(--cafe);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .modal-cuerpo {
+            padding: 21px 22px;
+        }
+
+        .modal-pie {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 15px 22px 20px;
+            border-top: 1px solid var(--borde);
+        }
+
+        .btn-secundario,
+        .btn-confirmar {
+            border-radius: 8px;
+            padding: 9px 17px;
+            font: 700 13px 'DM Sans', sans-serif;
+        }
+
+        .btn-secundario {
+            border: 1px solid #e3d8cb;
+            background: #fff;
+            color: #65574c;
+        }
+
+        .btn-confirmar {
+            border: 1px solid var(--cafe);
+            background: var(--cafe);
+            color: #fff;
+        }
+
+        .btn-confirmar:hover {
+            background: var(--cafe-oscuro);
+        }
+
+        .notificaciones {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(calc(100% - 40px), 360px);
+            pointer-events: none;
+        }
+
+        .notificacion {
+            padding: 13px 16px;
+            border: 1px solid #d9e8d8;
+            border-left: 4px solid #579267;
+            border-radius: 10px;
+            background: #fffdf9;
+            color: #365d3e;
+            box-shadow: 0 10px 30px rgba(44, 32, 24, .12);
+            font-size: 13px;
+            font-weight: 600;
+            animation: aparecer .2s ease both;
+        }
+
+        .notificacion.error {
+            border-color: #efd4cf;
+            border-left-color: #c65b4e;
+            color: #934238;
+        }
+
+        .campo-modal {
+            margin-bottom: 14px;
+        }
+
+        .campo-modal:last-child {
+            margin-bottom: 0;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .barra-superior {
+                padding: 14px 17px;
+            }
+
+            .marca h1 {
+                font-size: 18px;
+            }
+
+            .btn-volver {
+                width: 100%;
+            }
+
+            .contenedor {
+                margin-top: 23px;
+                padding: 0 14px;
+            }
+
+            .encabezado-pagina h2 {
+                font-size: 24px;
+            }
+
+            .card-body {
+                padding: 17px;
+            }
+
+            #mensajeGeneral {
+                display: block;
+                margin-left: 0 !important;
+            }
+
+            .modal-cabecera,
+            .modal-cuerpo {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .modal-pie {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .notificaciones {
+                top: 12px;
+                right: 12px;
+                width: calc(100% - 24px);
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container py-4">
+    <header class="barra-superior">
+        <div class="marca">
+            <div class="marca-icono">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+            <div>
+                <h1>Gestión de personal</h1>
+                <p>Sistema de Gestión de Cafetería</p>
+            </div>
+        </div>
 
-        <h2 class="mb-4">Gestión de personal</h2>
+        <a href="/panel-admin.html" class="btn-volver">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+            </svg>
+            Volver al panel principal
+        </a>
+    </header>
 
-        <div class="card mb-4">
+    <main class="contenedor">
+
+        <section class="encabezado-pagina">
+            <h2>Administración del personal</h2>
+            <p>Registra, consulta y administra los usuarios del sistema.</p>
+        </section>
+
+        <div class="card">
             <div class="card-header">
+                <span class="icono-seccion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M19 8v6"></path>
+                        <path d="M22 11h-6"></path>
+                    </svg>
+                </span>
                 Registrar personal
             </div>
 
             <div class="card-body">
-
                 <form id="formPersonal" novalidate>
-
                     <div class="row">
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Nombre(s) *</label>
+                            <label class="form-label" for="nombre">Nombre(s) *</label>
                             <input type="text" id="nombre" class="form-control" placeholder="Ej. Félix Moisés"
                                 autocomplete="off" required>
                             <div class="mensaje-error" id="errorNombre"></div>
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Apellidos *</label>
+                            <label class="form-label" for="apellidos">Apellidos *</label>
                             <input type="text" id="apellidos" class="form-control" placeholder="Ej. Castellón Pérez"
                                 autocomplete="off" required>
                             <div class="mensaje-error" id="errorApellidos"></div>
                         </div>
 
                         <div class="col-md-4 mb-3">
-                            <label class="form-label">Cédula de identidad (CI) *</label>
+                            <label class="form-label" for="ci">Cédula de identidad (CI) *</label>
                             <input type="text" id="ci" class="form-control" placeholder="Ej. 1234567-1A"
                                 autocomplete="off" required>
                             <div class="mensaje-error" id="errorCi"></div>
@@ -111,27 +604,27 @@
                         </div>
 
                         <div class="col-md-4 mb-3">
-                            <label class="form-label">Nombre de usuario *</label>
+                            <label class="form-label" for="username">Nombre de usuario *</label>
                             <input type="text" id="username" class="form-control" placeholder="Ej. felix123"
                                 autocomplete="off" required>
                             <div class="mensaje-error" id="errorUsername"></div>
                         </div>
 
                         <div class="col-md-4 mb-3">
-                            <label class="form-label">Correo electrónico</label>
+                            <label class="form-label" for="email">Correo electrónico</label>
                             <input type="email" id="email" class="form-control" placeholder="Opcional">
                             <div class="mensaje-error" id="errorEmail"></div>
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Contraseña *</label>
+                            <label class="form-label" for="password">Contraseña *</label>
                             <input type="password" id="password" class="form-control" placeholder="Mínimo 8 caracteres"
                                 required>
                             <div class="mensaje-error" id="errorPassword"></div>
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Rol *</label>
+                            <label class="form-label" for="rol">Rol *</label>
                             <select id="rol" class="form-select" required>
                                 <option value="">Seleccione un rol</option>
                                 <option value="ADMINISTRADOR">Administrador</option>
@@ -142,28 +635,33 @@
 
                     </div>
 
-                    <p class="aviso">* Campos obligatorios.</p>
+                    <p class="aviso mb-3">* Campos obligatorios.</p>
 
-                    <button type="submit" class="btn btn-primary btn-registrar" id="btnRegistrar">
+                    <button type="submit" class="btn btn-registrar" id="btnRegistrar">
                         Registrar personal
                     </button>
 
                     <span id="mensajeGeneral" class="ms-3 small"></span>
-
                 </form>
             </div>
         </div>
 
         <div class="card">
             <div class="card-header">
+                <span class="icono-seccion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M16 11h6"></path>
+                        <path d="M19 8v6"></path>
+                    </svg>
+                </span>
                 Personal registrado
             </div>
 
             <div class="card-body">
                 <div class="table-responsive">
-
-                    <table class="table table-bordered table-striped tabla-personal align-middle">
-
+                    <table class="table table-bordered tabla-personal align-middle">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -177,16 +675,102 @@
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-
                         <tbody id="tablaPersonal"></tbody>
-
                     </table>
-
                 </div>
             </div>
         </div>
 
+    </main>
+
+    <!-- MODAL PARA EDITAR PERSONAL -->
+    <div id="modalEdicion" class="modal-personal" aria-hidden="true">
+        <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="tituloEdicion">
+            <form id="formEdicion">
+                <div class="modal-cabecera">
+                    <h3 id="tituloEdicion">Editar datos del usuario</h3>
+                    <button type="button" class="modal-cerrar" id="cerrarModalEdicion"
+                        aria-label="Cerrar">&times;</button>
+                </div>
+
+                <div class="modal-cuerpo">
+                    <div class="row">
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarNombre">Nombre(s) *</label>
+                            <input class="form-control" id="editarNombre" required>
+                        </div>
+
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarApellidos">Apellidos *</label>
+                            <input class="form-control" id="editarApellidos" required>
+                        </div>
+
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarCi">Cédula de identidad *</label>
+                            <input class="form-control" id="editarCi" required>
+                        </div>
+
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarUsername">Nombre de usuario *</label>
+                            <input class="form-control" id="editarUsername" required>
+                        </div>
+
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarEmail">Correo electrónico</label>
+                            <input class="form-control" id="editarEmail" type="email" placeholder="Opcional">
+                        </div>
+
+                        <div class="col-md-6 campo-modal">
+                            <label class="form-label" for="editarRol">Rol *</label>
+                            <select class="form-select" id="editarRol" required>
+                                <option value="ADMINISTRADOR">Administrador</option>
+                                <option value="CAJERO">Cajero</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 campo-modal">
+                            <label class="form-label" for="editarPassword">Nueva contraseña</label>
+                            <input class="form-control" id="editarPassword" type="password"
+                                placeholder="Dejar vacío para conservar la actual">
+                            <small class="aviso">Solo complete este campo si desea cambiar la contraseña.</small>
+                        </div>
+                    </div>
+
+                    <div id="errorEdicion" class="small text-danger mt-2" role="alert"></div>
+                </div>
+
+                <div class="modal-pie">
+                    <button type="button" class="btn-secundario" id="cancelarEdicion">Cancelar</button>
+                    <button type="submit" class="btn-confirmar" id="guardarEdicion">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
     </div>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="modalConfirmacion" class="modal-personal" aria-hidden="true">
+        <div class="modal-contenido" style="max-width:430px" role="dialog" aria-modal="true"
+            aria-labelledby="tituloConfirmacion">
+            <div class="modal-cabecera">
+                <h3 id="tituloConfirmacion">Confirmar acción</h3>
+                <button type="button" class="modal-cerrar" id="cerrarConfirmacion" aria-label="Cerrar">&times;</button>
+            </div>
+
+            <div class="modal-cuerpo">
+                <p id="textoConfirmacion" class="mb-0" style="font-size:14px;color:#65574c"></p>
+            </div>
+
+            <div class="modal-pie">
+                <button type="button" class="btn-secundario" id="cancelarConfirmacion">Cancelar</button>
+                <button type="button" class="btn-confirmar" id="aceptarConfirmacion">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div id="notificaciones" class="notificaciones" aria-live="polite"></div>
+
+    <footer>Sistema de Gestión de Cafetería</footer>
 
     <script>
         const formulario = document.getElementById("formPersonal");
@@ -196,7 +780,6 @@
             document.getElementById("apellidos")
         ];
 
-        // Permite letras Unicode, tildes, espacios y guiones.
         const patronNombre = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
 
         camposNombre.forEach(campo => {
@@ -217,21 +800,13 @@
             });
         });
 
-        // CI: permite letras, números, espacios, puntos, guiones y barras.
         document.getElementById("ci").addEventListener("input", function () {
-            this.value = this.value
-                .replace(/[^\p{L}0-9 .\/-]/gu, "")
-                .toUpperCase();
-
+            this.value = this.value.replace(/[^\p{L}0-9 .\/-]/gu, "").toUpperCase();
             validarCI();
         });
 
-        // Usuario: letras, números, puntos, guiones y guion bajo.
         document.getElementById("username").addEventListener("input", function () {
-            this.value = this.value
-                .replace(/[^a-zA-Z0-9._-]/g, "")
-                .toLowerCase();
-
+            this.value = this.value.replace(/[^a-zA-Z0-9._-]/g, "").toLowerCase();
             validarUsername();
         });
 
@@ -263,11 +838,7 @@
             }
 
             if (!patronNombre.test(campo.value.trim())) {
-                return mostrarError(
-                    campo,
-                    error,
-                    "Utilice solamente letras, espacios o guiones."
-                );
+                return mostrarError(campo, error, "Utilice solamente letras, espacios o guiones.");
             }
 
             return limpiarError(campo, error);
@@ -299,11 +870,7 @@
             }
 
             if (!/^[a-zA-Z0-9._-]{3,30}$/.test(campo.value)) {
-                return mostrarError(
-                    campo,
-                    error,
-                    "Utilice entre 3 y 30 caracteres válidos."
-                );
+                return mostrarError(campo, error, "Utilice entre 3 y 30 caracteres válidos.");
             }
 
             return limpiarError(campo, error);
@@ -318,11 +885,7 @@
             }
 
             if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(campo.value.trim())) {
-                return mostrarError(
-                    campo,
-                    error,
-                    "Introduzca un correo electrónico válido."
-                );
+                return mostrarError(campo, error, "Introduzca un correo electrónico válido.");
             }
 
             return limpiarError(campo, error);
@@ -337,11 +900,7 @@
             }
 
             if (campo.value.length < 8) {
-                return mostrarError(
-                    campo,
-                    error,
-                    "La contraseña debe tener al menos 8 caracteres."
-                );
+                return mostrarError(campo, error, "La contraseña debe tener al menos 8 caracteres.");
             }
 
             return limpiarError(campo, error);
@@ -358,6 +917,7 @@
             return limpiarError(campo, error);
         }
 
+        // REGISTRAR PERSONAL
         formulario.addEventListener("submit", async function (e) {
             e.preventDefault();
 
@@ -390,24 +950,20 @@
             };
 
             const boton = document.getElementById("btnRegistrar");
-
             boton.disabled = true;
             boton.textContent = "Registrando...";
 
             try {
                 const respuesta = await fetch("/usuarios", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(usuario)
                 });
 
-                const resultado = await respuesta.json();
+                const resultado = await respuesta.json().catch(() => ({}));
 
                 if (!respuesta.ok) {
-                    mensaje.textContent =
-                        resultado.mensaje || "No se pudo registrar el usuario.";
+                    mensaje.textContent = resultado.mensaje || "No se pudo registrar el usuario.";
                     mensaje.className = "ms-3 small text-danger";
                     return;
                 }
@@ -426,32 +982,111 @@
                     error.style.display = "none";
                 });
 
-                cargarPersonal();
+                await cargarPersonal();
 
             } catch (error) {
                 mensaje.textContent = "Error al conectar con el servidor.";
                 mensaje.className = "ms-3 small text-danger";
-
             } finally {
                 boton.disabled = false;
                 boton.textContent = "Registrar personal";
             }
         });
 
-        document.addEventListener("DOMContentLoaded", cargarPersonal);
+        let usuarioEnEdicion = null;
+        let resolverConfirmacion = null;
 
+        function notificar(mensaje, tipo = "exito") {
+            const contenedor = document.getElementById("notificaciones");
+            const aviso = document.createElement("div");
+
+            aviso.className = `notificacion${tipo === "error" ? " error" : ""}`;
+            aviso.textContent = mensaje;
+            contenedor.appendChild(aviso);
+
+            setTimeout(() => aviso.remove(), 4200);
+        }
+
+        function abrirModal(modal) {
+            modal.classList.add("visible");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function cerrarModal(modal) {
+            modal.classList.remove("visible");
+            modal.setAttribute("aria-hidden", "true");
+
+            if (!document.querySelector(".modal-personal.visible")) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        const modalEdicion = document.getElementById("modalEdicion");
+        const modalConfirmacion = document.getElementById("modalConfirmacion");
+
+        function cerrarEdicion() {
+            cerrarModal(modalEdicion);
+            usuarioEnEdicion = null;
+            document.getElementById("errorEdicion").textContent = "";
+        }
+
+        document.getElementById("cerrarModalEdicion").addEventListener("click", cerrarEdicion);
+        document.getElementById("cancelarEdicion").addEventListener("click", cerrarEdicion);
+
+        modalEdicion.addEventListener("click", e => {
+            if (e.target === modalEdicion) cerrarEdicion();
+        });
+
+        function confirmarAccion(titulo, mensaje, textoBoton = "Continuar") {
+            document.getElementById("tituloConfirmacion").textContent = titulo;
+            document.getElementById("textoConfirmacion").textContent = mensaje;
+            document.getElementById("aceptarConfirmacion").textContent = textoBoton;
+
+            abrirModal(modalConfirmacion);
+
+            return new Promise(resolve => {
+                resolverConfirmacion = resolve;
+            });
+        }
+
+        function finalizarConfirmacion(resultado) {
+            cerrarModal(modalConfirmacion);
+
+            if (resolverConfirmacion) {
+                resolverConfirmacion(resultado);
+                resolverConfirmacion = null;
+            }
+        }
+
+        document.getElementById("cerrarConfirmacion").addEventListener("click", () => finalizarConfirmacion(false));
+        document.getElementById("cancelarConfirmacion").addEventListener("click", () => finalizarConfirmacion(false));
+        document.getElementById("aceptarConfirmacion").addEventListener("click", () => finalizarConfirmacion(true));
+
+        modalConfirmacion.addEventListener("click", e => {
+            if (e.target === modalConfirmacion) finalizarConfirmacion(false);
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                if (modalEdicion.classList.contains("visible")) cerrarEdicion();
+                if (modalConfirmacion.classList.contains("visible")) finalizarConfirmacion(false);
+            }
+        });
+
+        // CARGAR PERSONAL
         async function cargarPersonal() {
+            const tabla = document.getElementById("tablaPersonal");
+
             try {
                 const respuesta = await fetch("/usuarios");
 
                 if (!respuesta.ok) {
-                    alert("No se pudo cargar el personal.");
+                    notificar("No se pudo cargar el personal.", "error");
                     return;
                 }
 
                 const usuarios = await respuesta.json();
-                const tabla = document.getElementById("tablaPersonal");
-
                 tabla.innerHTML = "";
 
                 usuarios.forEach(u => {
@@ -486,87 +1121,134 @@
                     estado.className = u.activo
                         ? "btn btn-danger btn-sm"
                         : "btn btn-success btn-sm";
-
                     estado.onclick = () => cambiarEstado(u);
 
                     acciones.appendChild(editar);
                     acciones.appendChild(estado);
-
                     fila.appendChild(acciones);
                     tabla.appendChild(fila);
                 });
 
             } catch (error) {
-                alert("Error al cargar el personal.");
+                notificar("Error al conectar con el servidor al cargar el personal.", "error");
             }
         }
 
-        async function editarPersonal(u) {
-            const nombre = prompt("Nombre(s):", u.nombre || "");
-            if (nombre === null) return;
+        // ABRIR EDICIÓN
+        function editarPersonal(u) {
+            usuarioEnEdicion = u;
 
-            const apellidos = prompt("Apellidos:", u.apellidos || "");
-            if (apellidos === null) return;
+            document.getElementById("formEdicion").reset();
+            document.getElementById("editarNombre").value = u.nombre || "";
+            document.getElementById("editarApellidos").value = u.apellidos || "";
+            document.getElementById("editarCi").value = u.ci || "";
+            document.getElementById("editarUsername").value = u.username || "";
+            document.getElementById("editarEmail").value = u.email || "";
+            document.getElementById("editarRol").value = u.rol || "CAJERO";
+            document.getElementById("editarPassword").value = "";
+            document.getElementById("errorEdicion").textContent = "";
 
-            const ci = prompt("Cédula de identidad (puede incluir letras y complemento):", u.ci || "");
-            if (ci === null) return;
+            abrirModal(modalEdicion);
+            document.getElementById("editarNombre").focus();
+        }
 
-            const username = prompt("Nombre de usuario:", u.username || "");
-            if (username === null) return;
+        // GUARDAR EDICIÓN
+        document.getElementById("formEdicion").addEventListener("submit", async function (e) {
+            e.preventDefault();
 
-            const email = prompt("Correo electrónico (opcional):", u.email || "");
-            if (email === null) return;
+            if (!usuarioEnEdicion) return;
 
-            const rol = prompt("Rol (ADMINISTRADOR o CAJERO):", u.rol || "CAJERO");
-            if (rol === null) return;
+            const nombre = document.getElementById("editarNombre").value.trim();
+            const apellidos = document.getElementById("editarApellidos").value.trim();
+            const ci = document.getElementById("editarCi").value.trim();
+            const username = document.getElementById("editarUsername").value.trim();
+            const email = document.getElementById("editarEmail").value.trim();
+            const rol = document.getElementById("editarRol").value;
+            const password = document.getElementById("editarPassword").value;
+            const error = document.getElementById("errorEdicion");
 
-            const password = prompt(
-                "Nueva contraseña (dejar vacío para conservar la actual):",
-                ""
-            );
+            if (!nombre || !apellidos || !ci || !username || !rol) {
+                error.textContent = "Complete todos los campos obligatorios.";
+                return;
+            }
 
-            if (password === null) return;
+            if (!patronNombre.test(nombre) || !patronNombre.test(apellidos)) {
+                error.textContent = "Revise los nombres y apellidos. Solo se permiten letras, espacios o guiones.";
+                return;
+            }
+
+            if (!/^[\p{L}0-9]+(?:[ .\/-][\p{L}0-9]+)*$/u.test(ci)) {
+                error.textContent = "La cédula contiene caracteres no válidos.";
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9._-]{3,30}$/.test(username)) {
+                error.textContent = "El usuario debe tener entre 3 y 30 caracteres válidos.";
+                return;
+            }
+
+            if (email && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+                error.textContent = "Introduzca un correo electrónico válido.";
+                return;
+            }
+
+            if (password && password.length < 8) {
+                error.textContent = "La nueva contraseña debe tener al menos 8 caracteres.";
+                return;
+            }
 
             const datos = {
-                nombre: nombre.trim(),
-                apellidos: apellidos.trim(),
-                ci: ci.trim().toUpperCase(),
-                username: username.trim(),
-                email: email.trim(),
-                rol: rol.trim().toUpperCase(),
-                password: password
+                nombre,
+                apellidos,
+                ci: ci.toUpperCase(),
+                username: username.toLowerCase(),
+                email,
+                rol,
+                password
             };
 
+            const boton = document.getElementById("guardarEdicion");
+            boton.disabled = true;
+            boton.textContent = "Guardando...";
+
             try {
-                const respuesta = await fetch(`/usuarios/${u.id}`, {
+                const respuesta = await fetch(`/usuarios/${usuarioEnEdicion.id}`, {
                     method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(datos)
                 });
 
-                const resultado = await respuesta.json();
+                const resultado = await respuesta.json().catch(() => ({}));
 
                 if (!respuesta.ok) {
-                    alert(resultado.mensaje || "No se pudo actualizar.");
+                    error.textContent = resultado.mensaje || "No se pudieron actualizar los datos.";
                     return;
                 }
 
-                alert("Datos actualizados correctamente.");
-                cargarPersonal();
+                cerrarEdicion();
+                notificar("Los datos del usuario se actualizaron correctamente.");
+                await cargarPersonal();
 
-            } catch (error) {
-                alert("Error al conectar con el servidor.");
+            } catch (errorRed) {
+                error.textContent = "No se pudo conectar con el servidor. Intente nuevamente.";
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Guardar cambios";
             }
-        }
+        });
 
+        // ACTIVAR O DESACTIVAR USUARIO
         async function cambiarEstado(u) {
             const accion = u.activo ? "desactivar" : "activar";
+            const nombreCompleto = `${u.nombre || ""} ${u.apellidos || ""}`.trim();
 
-            if (!confirm(`¿Desea ${accion} a ${u.nombre} ${u.apellidos || ""}?`)) {
-                return;
-            }
+            const aceptado = await confirmarAccion(
+                `${u.activo ? "Desactivar" : "Activar"} usuario`,
+                `¿Está seguro de que desea ${accion} a ${nombreCompleto}?`,
+                u.activo ? "Sí, desactivar" : "Sí, activar"
+            );
+
+            if (!aceptado) return;
 
             try {
                 const respuesta = await fetch(`/usuarios/${u.id}/${accion}`, {
@@ -574,16 +1256,20 @@
                 });
 
                 if (!respuesta.ok) {
-                    alert("No se pudo cambiar el estado.");
+                    const resultado = await respuesta.json().catch(() => ({}));
+                    notificar(resultado.mensaje || "No se pudo cambiar el estado del usuario.", "error");
                     return;
                 }
 
-                cargarPersonal();
+                notificar(`El usuario fue ${accion === "activar" ? "activado" : "desactivado"} correctamente.`);
+                await cargarPersonal();
 
             } catch (error) {
-                alert("Error al conectar con el servidor.");
+                notificar("Error al conectar con el servidor.", "error");
             }
         }
+
+        document.addEventListener("DOMContentLoaded", cargarPersonal);
     </script>
 
 </body>

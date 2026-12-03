@@ -8,20 +8,20 @@
 
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --bg: #f4f7fb;
-            --card: #ffffff;
-            --text: #172033;
-            --muted: #718096;
-            --border: #e5eaf2;
-            --green: #16a34a;
-            --red: #dc2626;
-            --orange: #ea580c;
+            --bg: #f7f5f0;
+            --card: #fff;
+            --text: #382d26;
+            --muted: #887d73;
+            --border: #ebe5dc;
+            --coffee: #76513b;
+            --gold: #c49a55;
+            --green: #299b68;
+            --yellow: #e5a52e;
+            --red: #d9534f;
         }
 
         * {
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
@@ -29,12 +29,12 @@
             padding: 28px;
             background: var(--bg);
             color: var(--text);
-            font-family: Arial, sans-serif;
+            font-family: Arial, sans-serif
         }
 
         .container {
             max-width: 1450px;
-            margin: auto;
+            margin: auto
         }
 
         .header {
@@ -42,228 +42,249 @@
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            margin-bottom: 25px;
+            margin-bottom: 25px
         }
 
-        .header h1 {
-            margin: 0;
+        h1 {
             font-size: 27px;
+            margin: 0
         }
 
         .header p {
             color: var(--muted);
-            margin: 7px 0 0;
+            margin: 7px 0 0
         }
 
         .section-title {
             font-size: 19px;
-            margin: 0 0 18px;
+            margin: 0 0 18px
         }
 
         .card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 15px;
+            border-radius: 16px;
             padding: 23px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, .025);
+            box-shadow: 0 3px 12px rgba(55, 40, 25, .035)
         }
 
         .top-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 22px
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 15px
         }
 
-        .form-group label {
+        label {
             display: block;
             font-weight: bold;
             font-size: 13px;
-            margin-bottom: 7px;
+            margin-bottom: 7px
         }
 
         input,
         select {
             width: 100%;
             padding: 12px 13px;
-            border: 1px solid #dce3ed;
+            border: 1px solid #ded7ce;
             border-radius: 9px;
             font-size: 14px;
             outline: none;
-            background: white;
+            background: white
         }
 
         input:focus,
         select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px #c49a5520
         }
 
         input[readonly] {
-            background: #f1f5f9;
-            color: #475569;
+            background: #f5f2ed;
+            color: #74685d
         }
 
         .help {
             font-size: 12px;
             color: var(--muted);
-            margin-top: 6px;
-        }
-
-        .stock-info {
-            padding: 12px;
-            background: #eff6ff;
-            color: #1e40af;
-            border-radius: 9px;
-            font-size: 13px;
-            margin-bottom: 15px;
+            margin-top: 6px
         }
 
         .btn {
-            border: none;
+            border: 0;
             padding: 12px 17px;
             border-radius: 9px;
             cursor: pointer;
             font-weight: bold;
             font-size: 13px;
-            transition: .2s;
+            transition: .2s
         }
 
         .btn:hover {
             filter: brightness(.95);
+            transform: translateY(-1px)
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
+            background: var(--coffee);
+            color: white
         }
 
         .btn-light {
-            background: #eff6ff;
-            color: var(--primary);
+            background: #f1ece5;
+            color: var(--coffee)
         }
 
         .btn-green {
-            background: #dcfce7;
-            color: #166534;
+            background: #e3f3e9;
+            color: #26794e
         }
 
         .btn-block {
-            width: 100%;
+            width: 100%
+        }
+
+        .stock-info {
+            padding: 12px;
+            background: #f6f0e6;
+            color: #765638;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 15px
         }
 
         .code-box {
             display: flex;
             align-items: center;
             gap: 15px;
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
+            background: #faf8f4;
+            border: 1px dashed #d9cbb8;
             padding: 15px;
             border-radius: 12px;
-            margin-bottom: 17px;
+            margin-bottom: 17px
         }
 
         .code-box svg {
             width: 55px;
-            min-width: 55px;
+            min-width: 55px
         }
 
         .code-box strong {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 5px
         }
 
         .code-box span {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 12px
+        }
+
+        .steps {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 22px
+        }
+
+        .step-icon {
+            background: #f4eee5;
+            padding: 12px;
+            border-radius: 12px;
+            min-width: 62px;
+            text-align: center
+        }
+
+        .step-icon svg {
+            width: 38px;
+            height: 38px
         }
 
         .scanner-card {
             display: grid;
-            grid-template-columns: 190px 1fr;
+            grid-template-columns: 170px 1fr;
             align-items: center;
             gap: 25px;
-            background: linear-gradient(110deg, #eff6ff, #ffffff);
-            border: 1px solid #dbeafe;
-            margin-bottom: 22px;
+            margin-bottom: 25px;
+            background: linear-gradient(110deg, #f4eee5, #fff)
         }
 
         .scanner-illustration {
-            text-align: center;
+            text-align: center
         }
 
         .scanner-illustration svg {
-            width: 170px;
-            max-width: 100%;
-            height: auto;
+            width: 150px;
+            max-width: 100%
         }
 
         .scanner-content h2 {
             margin: 0 0 8px;
-            font-size: 21px;
+            font-size: 20px
         }
 
         .scanner-content p {
             color: var(--muted);
             font-size: 13px;
-            line-height: 1.6;
-            margin: 0 0 17px;
+            line-height: 1.6
         }
 
         .scan-input {
             display: flex;
-            gap: 10px;
+            gap: 10px
         }
 
         .scan-input input {
-            font-size: 17px;
-            padding: 15px;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: bold
         }
 
         .scan-result {
-            margin-top: 12px;
+            margin-top: 10px;
             font-size: 13px;
             font-weight: bold;
-            min-height: 18px;
+            min-height: 18px
         }
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-            gap: 17px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px
         }
 
         .container-card {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 19px;
+            overflow: hidden;
+            transition: .2s
+        }
+
+        .container-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px #44301b10
         }
 
         .container-card-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 10px;
+            gap: 10px
         }
 
         .container-card h3 {
             margin: 0 0 5px;
-            font-size: 17px;
+            font-size: 17px
         }
 
-        .container-card .code {
-            font-size: 12px;
+        .code {
+            font-size: 11px;
             color: var(--muted);
+            word-break: break-all
         }
 
         .status {
@@ -271,97 +292,129 @@
             font-weight: bold;
             padding: 6px 9px;
             border-radius: 20px;
-            white-space: nowrap;
+            white-space: nowrap
         }
 
         .status-normal {
-            background: #dcfce7;
-            color: #166534;
+            background: #e3f3e9;
+            color: #26794e
         }
 
         .status-low {
-            background: #ffedd5;
-            color: #9a3412;
+            background: #fff1d6;
+            color: #9a6815
         }
 
         .status-empty {
-            background: #fee2e2;
-            color: #991b1b;
+            background: #fde8e6;
+            color: #b83e39
         }
 
-        .level-label {
+        /* Indicador visual tipo tanque */
+        .tank-area {
             display: flex;
-            justify-content: space-between;
-            margin: 22px 0 8px;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 18px 8px 12px;
+            margin: 8px 0;
+            background: #faf9f6;
+            border-radius: 13px
+        }
+
+        .tank-svg {
+            width: 105px;
+            height: 150px;
+            overflow: visible
+        }
+
+        .tank-outline {
+            fill: #f0ede7;
+            stroke: #cfc5b8;
+            stroke-width: 3
+        }
+
+        .tank-liquid {
+            transition: all .7s ease
+        }
+
+        .tank-level-info {
+            text-align: left
+        }
+
+        .tank-percent {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1
+        }
+
+        .tank-caption {
             font-size: 12px;
             color: var(--muted);
+            margin-top: 7px
         }
 
-        .progress {
-            height: 10px;
-            background: #e9eef5;
-            border-radius: 20px;
-            overflow: hidden;
+        .tank-amount {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 12px
         }
 
-        .progress-bar {
-            height: 100%;
-            border-radius: 20px;
-            transition: width .3s;
+        .tank-scale {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+            font-size: 11px;
+            color: var(--muted)
         }
 
-        .progress-normal {
-            background: var(--green);
-        }
-
-        .progress-low {
-            background: var(--orange);
-        }
-
-        .progress-empty {
-            background: var(--red);
+        .tank-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%
         }
 
         .details {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin: 18px 0;
+            margin: 15px 0
         }
 
         .detail {
-            background: #f8fafc;
+            background: #f8f6f2;
             padding: 11px;
-            border-radius: 9px;
+            border-radius: 9px
         }
 
         .detail span {
             display: block;
             color: var(--muted);
             font-size: 11px;
-            margin-bottom: 5px;
+            margin-bottom: 5px
         }
 
         .detail strong {
-            font-size: 14px;
+            font-size: 14px
         }
 
         .warehouse {
             font-size: 12px;
-            color: #475569;
-            background: #f8fafc;
+            color: #6f6256;
+            background: #f8f6f2;
             padding: 10px;
             border-radius: 8px;
-            margin-bottom: 13px;
+            margin-bottom: 13px
         }
 
         .card-actions {
             display: flex;
-            gap: 8px;
+            gap: 8px
         }
 
         .card-actions button {
-            flex: 1;
+            flex: 1
         }
 
         .empty-state {
@@ -369,8 +422,9 @@
             padding: 40px 15px;
             color: var(--muted);
             background: white;
-            border: 1px dashed #cbd5e1;
+            border: 1px dashed #d9cfc2;
             border-radius: 12px;
+            grid-column: 1/-1
         }
 
         .message {
@@ -378,36 +432,34 @@
             border-radius: 9px;
             margin-bottom: 15px;
             font-size: 13px;
-            display: none;
+            display: none
         }
 
         .message.success {
             display: block;
-            background: #dcfce7;
-            color: #166534;
+            background: #e3f3e9;
+            color: #26794e
         }
 
         .message.error {
             display: block;
-            background: #fee2e2;
-            color: #991b1b;
+            background: #fde8e6;
+            color: #b83e39
         }
-
-        /* Ventana de recarga */
 
         .modal {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, .55);
+            background: #21170f88;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            z-index: 100;
+            z-index: 100
         }
 
         .modal.show {
-            display: flex;
+            display: flex
         }
 
         .modal-content {
@@ -415,74 +467,68 @@
             width: 100%;
             max-width: 420px;
             padding: 25px;
-            border-radius: 16px;
+            border-radius: 16px
         }
 
         .modal-content h2 {
-            margin: 0 0 8px;
+            margin: 0 0 8px
         }
 
         .modal-content p {
             color: var(--muted);
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.5
         }
 
         .modal-actions {
             display: flex;
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 20px
         }
 
         .modal-actions button {
-            flex: 1;
+            flex: 1
         }
 
-        @media(max-width: 850px) {
+        @media(max-width:850px) {
             body {
-                padding: 15px;
+                padding: 15px
             }
 
             .top-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr
             }
 
             .scanner-card {
                 grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .scanner-illustration svg {
-                width: 130px;
+                text-align: center
             }
 
             .scan-input {
-                flex-direction: column;
+                flex-direction: column
             }
 
             .header {
                 align-items: flex-start;
-                flex-direction: column;
+                flex-direction: column
             }
         }
     </style>
 </head>
 
 <body>
-
     <div class="container">
 
         <header class="header">
             <div>
                 <h1>Gestión de contenedores</h1>
-                <p>Controla las cargas, consumos y existencias de cada envase.</p>
+                <p>Control visual de cargas, consumos y existencias.</p>
             </div>
             <button class="btn btn-light" onclick="cargarDatos()">Actualizar información</button>
         </header>
 
         <div id="mensaje" class="message"></div>
 
-        <!-- REGISTRO Y GUÍA -->
         <div class="top-grid">
 
             <section class="card">
@@ -490,20 +536,18 @@
 
                 <div class="code-box">
                     <svg viewBox="0 0 70 70" fill="none">
-                        <rect x="20" y="8" width="30" height="12" rx="4" fill="#93c5fd" />
-                        <path d="M16 23 Q16 19 21 19 H49 Q54 19 54 24 V59 Q54 63 50 63 H20 Q16 63 16 59Z" fill="#dbeafe"
-                            stroke="#2563eb" stroke-width="2" />
-                        <path d="M22 42 H48 V57 H22Z" fill="#60a5fa" opacity=".65" />
-                        <path d="M25 30 H45" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+                        <rect x="20" y="8" width="30" height="12" rx="4" fill="#c49a55" />
+                        <path d="M16 23Q16 19 21 19H49Q54 19 54 24V59Q54 63 50 63H20Q16 63 16 59Z" fill="#eee4d5"
+                            stroke="#76513b" stroke-width="2" />
+                        <path d="M22 42H48V57H22Z" fill="#c49a55" opacity=".7" />
                     </svg>
                     <div>
                         <strong>Nuevo envase</strong>
-                        <span>Se asignará un código único para identificarlo.</span>
+                        <span>Se asignará un código único automáticamente.</span>
                     </div>
                 </div>
 
                 <form id="formContenedor">
-
                     <div class="form-group">
                         <label>Insumo</label>
                         <select id="insumoId" required>
@@ -523,37 +567,33 @@
 
                     <div class="form-group">
                         <label>Capacidad máxima</label>
-                        <input type="number" id="capacidadMaxima" min="0.01" step="any" required placeholder="Ej. 100">
+                        <input type="number" id="capacidadMaxima" min="0.01" step="any" required placeholder="Ej. 1000">
                     </div>
 
                     <div class="form-group">
                         <label>Carga inicial</label>
-                        <input type="number" id="saldo" min="0.01" step="any" required placeholder="Ej. 50">
+                        <input type="number" id="saldo" min="0.01" step="any" required placeholder="Ej. 500">
                         <div class="help">Esta cantidad se descontará del almacén.</div>
                     </div>
 
                     <div class="form-group">
                         <label>Dosis por consumo</label>
-                        <input type="number" id="dosis" min="0.01" step="any" required placeholder="Ej. 2">
-                        <div class="help">Cantidad que se descontará cada vez que se consuma.</div>
+                        <input type="number" id="dosis" min="0.01" step="any" required placeholder="Ej. 18">
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-block">
-                        Registrar contenedor
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-block">Registrar contenedor</button>
                 </form>
             </section>
 
             <section class="card">
                 <h2 class="section-title">¿Cómo funciona?</h2>
 
-                <div style="display:flex;gap:15px;align-items:center;margin-bottom:23px">
-                    <div style="background:#eff6ff;padding:12px;border-radius:12px">
-                        <svg width="42" height="42" viewBox="0 0 50 50" fill="none">
-                            <rect x="13" y="4" width="24" height="42" rx="6" fill="#bfdbfe" stroke="#2563eb"
+                <div class="steps">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 50 50" fill="none">
+                            <rect x="13" y="4" width="24" height="42" rx="6" fill="#e5d4bd" stroke="#76513b"
                                 stroke-width="2" />
-                            <rect x="19" y="10" width="12" height="5" rx="2" fill="#2563eb" />
-                            <path d="M18 27 H32 M18 32 H32 M18 37 H32" stroke="#2563eb" stroke-width="2" />
+                            <path d="M18 30H32M18 36H32" stroke="#76513b" stroke-width="2" />
                         </svg>
                     </div>
                     <div>
@@ -562,12 +602,11 @@
                     </div>
                 </div>
 
-                <div style="display:flex;gap:15px;align-items:center;margin-bottom:23px">
-                    <div style="background:#eff6ff;padding:12px;border-radius:12px">
-                        <svg width="42" height="42" viewBox="0 0 50 50" fill="none">
-                            <path d="M8 13 H42 M8 19 H42 M8 25 H42 M8 31 H42 M8 37 H42" stroke="#2563eb"
-                                stroke-width="2" />
-                            <path d="M14 8 V42 M19 8 V42 M28 8 V42 M36 8 V42" stroke="#1d4ed8" stroke-width="2" />
+                <div class="steps">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 50 50" fill="none">
+                            <path d="M8 13H42M8 19H42M8 25H42M8 31H42M8 37H42" stroke="#76513b" stroke-width="2" />
+                            <path d="M14 8V42M22 8V42M30 8V42M38 8V42" stroke="#c49a55" stroke-width="2" />
                         </svg>
                     </div>
                     <div>
@@ -576,74 +615,60 @@
                     </div>
                 </div>
 
-                <div style="display:flex;gap:15px;align-items:center;margin-bottom:23px">
-                    <div style="background:#eff6ff;padding:12px;border-radius:12px">
-                        <svg width="42" height="42" viewBox="0 0 50 50" fill="none">
-                            <path d="M25 5 L43 13 V25 C43 36 35 43 25 46 C15 43 7 36 7 25 V13Z" fill="#bfdbfe"
-                                stroke="#2563eb" stroke-width="2" />
-                            <path d="M16 25 L22 31 L34 18" stroke="#2563eb" stroke-width="3" stroke-linecap="round"
-                                stroke-linejoin="round" />
+                <div class="steps">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 50 50" fill="none">
+                            <path d="M25 5L43 13V25C43 36 35 43 25 46C15 43 7 36 7 25V13Z" fill="#e5d4bd"
+                                stroke="#76513b" stroke-width="2" />
+                            <path d="M16 25L22 31L34 18" stroke="#76513b" stroke-width="3" stroke-linecap="round" />
                         </svg>
                     </div>
                     <div>
                         <strong>3. Controla las existencias</strong>
-                        <div class="help">Las ventas descuentan del contenedor. Las recargas descuentan del almacén.
-                        </div>
+                        <div class="help">Las ventas y recargas deben actualizar los niveles correspondientes.</div>
                     </div>
                 </div>
 
                 <div class="stock-info">
-                    <strong>Importante:</strong> no necesitas una pistola lectora para utilizar el sistema. Puedes
-                    escribir el código y presionar Enter.
+                    <strong>Indicador de nivel:</strong> verde significa suficiente, amarillo significa nivel bajo y
+                    rojo significa que necesita recarga.
                 </div>
             </section>
         </div>
 
-        <!-- ESCANEO -->
         <section class="card scanner-card">
-
             <div class="scanner-illustration">
                 <svg viewBox="0 0 220 190" fill="none">
-                    <!-- pistola -->
                     <path
-                        d="M45 45 Q45 35 57 35 H150 Q166 35 166 50 V88 Q166 101 153 101 H112 L94 151 Q90 163 78 159 L62 153 Q52 149 57 137 L71 100 H58 Q45 100 45 87Z"
-                        fill="#334155" />
-                    <path d="M58 45 H149 Q155 45 155 52 V79 H58Z" fill="#60a5fa" />
-                    <path d="M75 100 L100 111 L83 151 L65 144Z" fill="#64748b" />
-                    <rect x="85" y="54" width="48" height="13" rx="3" fill="#dbeafe" />
-                    <path d="M148 58 L202 34" stroke="#2563eb" stroke-width="3" stroke-dasharray="5 5" />
-                    <path d="M148 80 L202 103" stroke="#2563eb" stroke-width="3" stroke-dasharray="5 5" />
-                    <!-- codigo -->
-                    <rect x="151" y="117" width="60" height="49" rx="5" fill="white" stroke="#94a3b8"
+                        d="M45 45Q45 35 57 35H150Q166 35 166 50V88Q166 101 153 101H112L94 151Q90 163 78 159L62 153Q52 149 57 137L71 100H58Q45 100 45 87Z"
+                        fill="#55483e" />
+                    <path d="M58 45H149Q155 45 155 52V79H58Z" fill="#c49a55" />
+                    <path d="M75 100L100 111L83 151L65 144Z" fill="#887d73" />
+                    <rect x="85" y="54" width="48" height="13" rx="3" fill="#fff" />
+                    <path d="M148 58L202 34M148 80L202 103" stroke="#c49a55" stroke-width="3" stroke-dasharray="5 5" />
+                    <rect x="151" y="117" width="60" height="49" rx="5" fill="white" stroke="#887d73"
                         stroke-width="2" />
                     <path
-                        d="M160 126 V151 M165 126 V151 M170 126 V151 M178 126 V151 M182 126 V151 M190 126 V151 M195 126 V151 M201 126 V151"
-                        stroke="#172033" stroke-width="2" />
-                    <path d="M160 157 H202" stroke="#94a3b8" stroke-width="1" />
+                        d="M160 126V151M165 126V151M170 126V151M178 126V151M182 126V151M190 126V151M195 126V151M201 126V151"
+                        stroke="#382d26" stroke-width="2" />
                 </svg>
             </div>
 
             <div class="scanner-content">
                 <h2>Registrar consumo de un contenedor</h2>
-                <p>
-                    Introduce el código del envase o escanéalo con una pistola lectora.
-                    El sistema identificará el contenedor y descontará una dosis.
-                </p>
-
+                <p>Introduce el código del envase o escanéalo con una pistola lectora. El sistema identificará el
+                    contenedor y descontará una dosis.</p>
                 <div class="scan-input">
                     <input type="text" id="codigoEscaneo" placeholder="Escribe o escanea el código..."
                         autocomplete="off">
                     <button class="btn btn-primary" onclick="consumirContenedor()">Registrar consumo</button>
                 </div>
-
                 <div class="scan-result" id="resultadoEscaneo"></div>
             </div>
-
         </section>
 
-        <!-- CONTENEDORES -->
         <section>
-            <h2 class="section-title">Contenedores registrados</h2>
+            <h2 class="section-title">Estado de los contenedores</h2>
             <div id="listaContenedores" class="cards-grid">
                 <div class="empty-state">Cargando contenedores...</div>
             </div>
@@ -651,7 +676,6 @@
 
     </div>
 
-    <!-- MODAL DE RECARGA -->
     <div class="modal" id="modalRecarga">
         <div class="modal-content">
             <h2>Recargar contenedor</h2>
@@ -680,12 +704,11 @@
             const elemento = document.getElementById("mensaje");
             elemento.textContent = texto;
             elemento.className = "message " + tipo;
-
             window.scrollTo({ top: 0, behavior: "smooth" });
 
             setTimeout(() => {
                 elemento.className = "message";
-            }, 5000);
+            }, 4500);
         }
 
         function generarCodigo() {
@@ -722,7 +745,7 @@
 
         function cargarSelectInsumos() {
             const select = document.getElementById("insumoId");
-            const valorAnterior = select.value;
+            const anterior = select.value;
 
             select.innerHTML = '<option value="">Seleccionar insumo</option>';
 
@@ -733,7 +756,7 @@
                 select.appendChild(option);
             });
 
-            if (valorAnterior) select.value = valorAnterior;
+            if (anterior) select.value = anterior;
         }
 
         function obtenerInsumo(id) {
@@ -751,7 +774,7 @@
             }
 
             caja.innerHTML = "<strong>Stock disponible en almacén:</strong> " +
-                Number(insumo.stock || 0) + " " + (insumo.unidad || "");
+                Number(insumo.stock || 0) + " " + escapar(insumo.unidad || "");
         }
 
         document.getElementById("insumoId").addEventListener("change", actualizarStockSeleccionado);
@@ -764,27 +787,20 @@
             const saldo = Number(document.getElementById("saldo").value);
             const dosis = Number(document.getElementById("dosis").value);
             const codigoBarras = document.getElementById("codigoBarras").value;
-
             const insumo = obtenerInsumo(insumoId);
 
-            if (!insumo) {
-                mostrarMensaje("Selecciona un insumo.", "error");
-                return;
-            }
+            if (!insumo) return mostrarMensaje("Selecciona un insumo.", "error");
 
             if (capacidadMaxima <= 0 || saldo <= 0 || dosis <= 0) {
-                mostrarMensaje("Todos los valores deben ser mayores a cero.", "error");
-                return;
+                return mostrarMensaje("Todos los valores deben ser mayores a cero.", "error");
             }
 
             if (saldo > capacidadMaxima) {
-                mostrarMensaje("La carga inicial no puede superar la capacidad máxima.", "error");
-                return;
+                return mostrarMensaje("La carga inicial no puede superar la capacidad máxima.", "error");
             }
 
             if (saldo > Number(insumo.stock || 0)) {
-                mostrarMensaje("No existe suficiente stock en almacén.", "error");
-                return;
+                return mostrarMensaje("No existe suficiente stock en almacén.", "error");
             }
 
             const datos = {
@@ -840,72 +856,103 @@
                     ? Math.min(100, Math.max(0, (saldo / capacidad) * 100))
                     : 0;
 
-                let estado = "Normal";
+                let estado = "Nivel suficiente";
                 let clase = "normal";
+                let color = "#299b68";
 
-                if (saldo <= 0) {
-                    estado = "Vacío";
-                    clase = "empty";
-                } else if (porcentaje <= 25) {
-                    estado = "Nivel bajo";
-                    clase = "low";
+                if (porcentaje <= 25) {
+                    estado = saldo <= 0 ? "Vacío" : "Nivel bajo";
+                    clase = saldo <= 0 ? "empty" : "low";
+                    color = saldo <= 0 ? "#d9534f" : "#e5a52e";
                 }
 
                 const stock = insumo ? Number(insumo.stock || 0) : 0;
+                const alto = 90 * porcentaje / 100;
+                const y = 125 - alto;
+                const porcentajeTexto = Math.round(porcentaje);
 
                 return `
-            <article class="container-card">
-                <div class="container-card-top">
-                    <div>
-                        <h3>${escapar(nombre)}</h3>
-                        <div class="code">Código: ${escapar(c.codigoBarras)}</div>
+        <article class="container-card">
+            <div class="container-card-top">
+                <div>
+                    <h3>${escapar(nombre)}</h3>
+                    <div class="code">Código: ${escapar(c.codigoBarras)}</div>
+                </div>
+                <span class="status status-${clase}">${estado}</span>
+            </div>
+
+            <div class="tank-area">
+                <svg class="tank-svg" viewBox="0 0 100 145" role="img" aria-label="Nivel del contenedor ${porcentajeTexto}%">
+                    <defs>
+                        <clipPath id="tankClip${Number(c.id)}">
+                            <rect x="17" y="29" width="66" height="105" rx="13"/>
+                        </clipPath>
+                        <linearGradient id="tankColor${Number(c.id)}" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="${color}"/>
+                            <stop offset="100%" stop-color="${color}" stop-opacity=".72"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect x="34" y="9" width="32" height="23" rx="5" fill="#d7cec2" stroke="#b9ad9e" stroke-width="2"/>
+                    <rect x="17" y="27" width="66" height="108" rx="15" class="tank-outline"/>
+
+                    <g clip-path="url(#tankClip${Number(c.id)})">
+                        <rect class="tank-liquid"
+                            x="17" y="${y}" width="66" height="${alto}"
+                            fill="url(#tankColor${Number(c.id)})"/>
+                        <path d="M17 ${y} Q33 ${y - 4} 50 ${y} T83 ${y}"
+                            fill="none" stroke="white" stroke-opacity=".4" stroke-width="2"/>
+                    </g>
+
+                    <rect x="17" y="27" width="66" height="108" rx="15"
+                        fill="none" stroke="#b9ad9e" stroke-width="2.5"/>
+                    <path d="M28 43V119" stroke="white" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M72 50H78M72 70H78M72 90H78M72 110H78"
+                        stroke="#a99b89" stroke-width="1.5"/>
+                </svg>
+
+                <div class="tank-level-info">
+                    <div class="tank-percent" style="color:${color}">${porcentajeTexto}%</div>
+                    <div class="tank-caption">Nivel de contenido</div>
+                    <div class="tank-amount">${formatear(saldo)} ${escapar(unidad)}</div>
+                    <div class="tank-caption">Disponible actualmente</div>
+                    <div class="tank-scale">
+                        <span class="tank-dot" style="background:${color}"></span>
+                        ${estado}
                     </div>
-                    <span class="status status-${clase}">${estado}</span>
                 </div>
+            </div>
 
-                <div class="level-label">
-                    <span>Contenido actual</span>
-                    <strong>${saldo} ${escapar(unidad)}</strong>
+            <div class="details">
+                <div class="detail">
+                    <span>Capacidad máxima</span>
+                    <strong>${formatear(capacidad)} ${escapar(unidad)}</strong>
                 </div>
+                <div class="detail">
+                    <span>Dosis por consumo</span>
+                    <strong>${formatear(Number(c.dosis || 0))} ${escapar(unidad)}</strong>
+                </div>
+            </div>
 
-                <div class="progress">
-                    <div class="progress-bar progress-${clase}" style="width:${porcentaje}%"></div>
-                </div>
+            <div class="warehouse">
+                Stock en almacén: <strong>${formatear(stock)} ${escapar(unidad)}</strong>
+            </div>
 
-                <div class="details">
-                    <div class="detail">
-                        <span>Capacidad máxima</span>
-                        <strong>${capacidad} ${escapar(unidad)}</strong>
-                    </div>
-                    <div class="detail">
-                        <span>Dosis por consumo</span>
-                        <strong>${Number(c.dosis || 0)} ${escapar(unidad)}</strong>
-                    </div>
-                </div>
-
-                <div class="warehouse">
-                    Stock en almacén: <strong>${stock} ${escapar(unidad)}</strong>
-                </div>
-
-                <div class="card-actions">
-                    <button class="btn btn-green" onclick="abrirModal(${Number(c.id)})">
-                        Recargar
-                    </button>
-                    <button class="btn btn-light" onclick="copiarCodigo('${escaparAtributo(c.codigoBarras)}')">
-                        Copiar código
-                    </button>
-                </div>
-            </article>`;
+            <div class="card-actions">
+                <button class="btn btn-green" onclick="abrirModal(${Number(c.id)})">Recargar</button>
+                <button class="btn btn-light" onclick="copiarCodigo('${escaparAtributo(c.codigoBarras)}')">Copiar código</button>
+            </div>
+        </article>`;
             }).join("");
+        }
+
+        function formatear(valor) {
+            return Number(valor).toLocaleString("es-BO", { maximumFractionDigits: 2 });
         }
 
         function escapar(valor) {
             return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
             })[caracter]);
         }
 
@@ -919,7 +966,7 @@
             const codigo = input.value.trim();
 
             if (!codigo) {
-                resultado.style.color = "#dc2626";
+                resultado.style.color = "#d9534f";
                 resultado.textContent = "Introduce o escanea un código.";
                 input.focus();
                 return;
@@ -936,14 +983,13 @@
                     throw new Error(texto || "No se pudo registrar el consumo.");
                 }
 
-                resultado.style.color = "#16a34a";
+                resultado.style.color = "#299b68";
                 resultado.textContent = "Consumo registrado correctamente.";
-
                 input.value = "";
                 await cargarDatos();
 
             } catch (error) {
-                resultado.style.color = "#dc2626";
+                resultado.style.color = "#d9534f";
                 resultado.textContent = error.message || "Error al registrar el consumo.";
             }
 
@@ -972,11 +1018,12 @@
                 "Contenedor: " + c.codigoBarras;
 
             document.getElementById("cantidadRecarga").value = "";
-            document.getElementById("cantidadRecarga").max = Math.max(0, Math.min(espacio, stock));
+            document.getElementById("cantidadRecarga").max =
+                Math.max(0, Math.min(espacio, stock));
 
             document.getElementById("infoRecarga").textContent =
-                "Espacio disponible: " + Math.max(0, espacio) + " " + unidad +
-                " | Stock en almacén: " + stock + " " + unidad;
+                "Espacio disponible: " + formatear(Math.max(0, espacio)) + " " + unidad +
+                " | Stock en almacén: " + formatear(stock) + " " + unidad;
 
             document.getElementById("modalRecarga").classList.add("show");
         }
@@ -992,7 +1039,7 @@
             const cantidad = Number(document.getElementById("cantidadRecarga").value);
 
             if (cantidad <= 0 || !Number.isFinite(cantidad)) {
-                alert("Introduce una cantidad válida.");
+                mostrarMensaje("Introduce una cantidad válida.", "error");
                 return;
             }
 
@@ -1002,12 +1049,12 @@
             const espacio = Number(c.capacidadMaxima) - Number(c.saldo);
 
             if (cantidad > espacio) {
-                alert("La cantidad supera el espacio disponible del contenedor.");
+                mostrarMensaje("La cantidad supera el espacio disponible del contenedor.", "error");
                 return;
             }
 
             if (cantidad > stock) {
-                alert("No existe suficiente stock en almacén.");
+                mostrarMensaje("No existe suficiente stock en almacén.", "error");
                 return;
             }
 
@@ -1028,14 +1075,14 @@
                 await cargarDatos();
 
             } catch (error) {
-                alert(error.message || "Error al recargar el contenedor.");
+                mostrarMensaje(error.message || "Error al recargar el contenedor.", "error");
             }
         }
 
         async function copiarCodigo(codigo) {
             try {
                 await navigator.clipboard.writeText(codigo);
-                mostrarMensaje("Código copiado: " + codigo);
+                mostrarMensaje("Código copiado correctamente.");
             } catch {
                 mostrarMensaje("No se pudo copiar el código.", "error");
             }
@@ -1044,7 +1091,6 @@
         actualizarCodigo();
         cargarDatos();
     </script>
-
 </body>
 
 </html>

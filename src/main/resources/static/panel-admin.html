@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Administrador</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -13,110 +19,66 @@
             padding: 0;
         }
 
+        :root {
+            --cafe: #68452f;
+            --cafe-oscuro: #493020;
+            --dorado: #bd9255;
+            --fondo: #f7f2eb;
+            --texto: #382b23;
+            --secundario: #82766c;
+            --borde: #e9dfd3;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #263445;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 10% 5%, rgba(205, 169, 119, .13), transparent 28%),
+                radial-gradient(circle at 90% 35%, rgba(205, 169, 119, .10), transparent 30%),
+                var(--fondo);
+            color: var(--texto);
             min-height: 100vh;
         }
 
         header {
-            background: #172b4d;
-            color: white;
-            padding: 24px 6%;
+            background: rgba(255, 253, 249, .94);
+            border-bottom: 1px solid var(--borde);
+            padding: 23px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 4px 20px rgba(75, 51, 32, .04);
         }
 
         header h1 {
-            font-size: 24px;
-            margin-bottom: 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: var(--cafe-oscuro);
+            margin-bottom: 5px;
         }
 
         header p {
-            color: #d6deeb;
-            font-size: 14px;
-        }
-
-        .contenedor {
-            max-width: 1150px;
-            margin: 35px auto;
-            padding: 0 22px;
-        }
-
-        .bienvenida {
-            margin-bottom: 32px;
-        }
-
-        .bienvenida h2 {
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .bienvenida p {
-            color: #687789;
-            font-size: 15px;
-        }
-
-        .grupo {
-            margin-bottom: 32px;
-        }
-
-        .grupo h3 {
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-
-        .modulos {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 17px;
-        }
-
-        .modulo {
-            background: white;
-            border: 1px solid #e1e6ed;
-            border-radius: 10px;
-            padding: 23px;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.2s;
-            min-height: 125px;
-        }
-
-        .modulo:hover {
-            transform: translateY(-3px);
-            border-color: #3b6db3;
-            box-shadow: 0 5px 16px rgba(0, 0, 0, .07);
-        }
-
-        .modulo h4 {
-            font-size: 17px;
-            margin-bottom: 9px;
-            color: #1c3558;
-        }
-
-        .modulo p {
+            color: var(--secundario);
             font-size: 13px;
-            line-height: 1.5;
-            color: #718096;
         }
 
         .cerrar {
-            background: #b83232;
-            color: white;
-            border: none;
+            background: #fff4ef;
+            color: #a34c39;
+            border: 1px solid #efd5ca;
             padding: 11px 18px;
-            border-radius: 6px;
+            border-radius: 9px;
             cursor: pointer;
-            font-size: 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .cerrar:hover {
-            background: #922727;
+            background: #f8e5dc;
+            transform: translateY(-1px);
         }
 
         .cerrar:disabled {
@@ -124,19 +86,170 @@
             cursor: wait;
         }
 
+        .contenedor {
+            max-width: 1150px;
+            margin: 38px auto;
+            padding: 0 22px;
+        }
+
+        .bienvenida {
+            background: linear-gradient(115deg, #fffdf9, #f3e8d9);
+            border: 1px solid #eadcc9;
+            border-radius: 17px;
+            padding: 30px 32px;
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+            animation: aparecer .5s ease both;
+        }
+
+        .bienvenida::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(189, 146, 85, .10);
+            right: -35px;
+            top: -65px;
+        }
+
+        .bienvenida h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: var(--cafe-oscuro);
+            margin-bottom: 9px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bienvenida p {
+            color: var(--secundario);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grupo {
+            margin-bottom: 34px;
+            animation: aparecer .55s ease both;
+        }
+
+        .grupo h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--cafe);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grupo h3::after {
+            content: "";
+            height: 1px;
+            background: #e5d9ca;
+            flex: 1;
+        }
+
+        .modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 17px;
+        }
+
+        .modulo {
+            background: rgba(255, 253, 249, .95);
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            padding: 21px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+            min-height: 160px;
+            font-family: inherit;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modulo::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 0;
+            background: var(--dorado);
+            transition: height .25s;
+        }
+
+        .modulo:hover {
+            transform: translateY(-4px);
+            border-color: #d9bd96;
+            box-shadow: 0 10px 25px rgba(91, 62, 38, .09);
+        }
+
+        .modulo:hover::before {
+            height: 100%;
+        }
+
+        .modulo-icono {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5eadb;
+            color: var(--cafe);
+            border-radius: 11px;
+            margin-bottom: 15px;
+            transition: .25s;
+        }
+
+        .modulo:hover .modulo-icono {
+            background: #ead5b8;
+            transform: scale(1.05);
+        }
+
+        .modulo-icono svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .modulo h4 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 7px;
+            color: var(--cafe-oscuro);
+        }
+
+        .modulo p {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--secundario);
+        }
+
         footer {
             text-align: center;
-            padding: 22px;
-            color: #8491a2;
+            padding: 25px;
+            color: #a09285;
             font-size: 12px;
         }
 
-        /* Ventana de cierre de sesión */
+        /* Modal de cierre de sesión */
+
         .modal-fondo {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 27, 45, .58);
+            background: rgba(48, 34, 24, .48);
+            backdrop-filter: blur(4px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -148,59 +261,66 @@
         }
 
         .modal {
-            background: white;
+            background: #fffdf9;
             width: 100%;
             max-width: 440px;
-            border-radius: 13px;
+            border: 1px solid var(--borde);
+            border-radius: 16px;
             padding: 28px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+            box-shadow: 0 20px 55px rgba(45, 29, 17, .18);
+            animation: modalAparecer .25s ease;
         }
 
         .modal h3 {
-            color: #1c3558;
-            font-size: 21px;
+            font-family: 'Playfair Display', serif;
+            color: var(--cafe-oscuro);
+            font-size: 22px;
             margin-bottom: 12px;
         }
 
         .modal p {
-            color: #657386;
-            font-size: 14px;
-            line-height: 1.6;
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.7;
             margin-bottom: 17px;
         }
 
         .aviso {
-            background: #fff6e5;
-            border: 1px solid #f0d9a8;
-            color: #79591d;
+            background: #fbf2e3;
+            border: 1px solid #ead7b6;
+            color: #795a30;
             padding: 13px;
-            border-radius: 8px;
-            font-size: 13px;
-            line-height: 1.5;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
             margin-bottom: 18px;
         }
 
         .modal label {
             display: block;
             font-size: 13px;
-            font-weight: bold;
+            font-weight: 700;
             margin-bottom: 7px;
+            color: var(--texto);
         }
 
         .modal textarea {
             width: 100%;
             min-height: 90px;
             resize: vertical;
-            padding: 11px;
-            border: 1px solid #d5dce5;
-            border-radius: 7px;
-            font: inherit;
-            font-size: 14px;
+            padding: 12px;
+            border: 1px solid #e3d8cb;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
             outline: none;
+            background: #fff;
+            color: var(--texto);
         }
 
         .modal textarea:focus {
-            border-color: #3b6db3;
+            border-color: var(--dorado);
+            box-shadow: 0 0 0 3px rgba(189, 146, 85, .12);
         }
 
         .acciones {
@@ -213,21 +333,31 @@
 
         .btn-modal {
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             padding: 11px 16px;
             cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .btn-cancelar {
-            background: #edf0f4;
-            color: #344256;
+            background: #f0eae3;
+            color: #625448;
+        }
+
+        .btn-cancelar:hover {
+            background: #e6dcd0;
         }
 
         .btn-salir {
-            background: #b83232;
+            background: #a94e3c;
             color: white;
+        }
+
+        .btn-salir:hover {
+            background: #8f3d2e;
         }
 
         .btn-modal:disabled {
@@ -237,13 +367,41 @@
 
         #errorModal {
             color: #b83232;
-            font-size: 13px;
+            font-size: 12px;
             margin-top: 10px;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalAparecer {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         @media (max-width: 600px) {
             header {
-                padding: 20px;
+                padding: 19px;
+            }
+
+            header h1 {
+                font-size: 23px;
             }
 
             .contenedor {
@@ -251,8 +409,20 @@
                 padding: 0 16px;
             }
 
+            .bienvenida {
+                padding: 24px 21px;
+            }
+
+            .bienvenida h2 {
+                font-size: 23px;
+            }
+
             .modulos {
                 grid-template-columns: 1fr;
+            }
+
+            .modulo {
+                min-height: 145px;
             }
 
             .acciones {
@@ -267,74 +437,162 @@
 </head>
 
 <body>
+
     <header>
         <div>
             <h1>Panel de Administrador</h1>
             <p>Sistema de Gestión de Cafetería</p>
         </div>
+
         <button id="btnCerrarSesion" class="cerrar" onclick="cerrarSesion()">
             Cerrar sesión
         </button>
     </header>
 
     <main class="contenedor">
+
         <section class="bienvenida">
             <h2 id="bienvenida">Verificando sesión...</h2>
             <p>Administra y supervisa las operaciones del sistema desde este panel.</p>
         </section>
 
+        <!-- GESTIÓN -->
+
         <section class="grupo">
             <h3>Gestión</h3>
+
             <div class="modulos">
+
                 <button class="modulo" onclick="irPersonal()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
                     <h4>Personal</h4>
                     <p>Administración del personal y usuarios del sistema.</p>
                 </button>
+
                 <button class="modulo" onclick="irProductos()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"></path>
+                            <path d="m3 12 9 5 9-5"></path>
+                            <path d="m3 16 9 5 9-5"></path>
+                            <path d="M12 13v8"></path>
+                        </svg>
+                    </div>
                     <h4>Productos</h4>
                     <p>Gestión de productos, precios y disponibilidad.</p>
                 </button>
+
             </div>
         </section>
+
+        <!-- OPERACIONES -->
 
         <section class="grupo">
             <h3>Operaciones</h3>
+
             <div class="modulos">
+
                 <button class="modulo" onclick="irInventario()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 21h18"></path>
+                            <path d="M5 21V7l8-4v18"></path>
+                            <path d="M19 21V11l-6-4"></path>
+                            <path d="M8 9v.01"></path>
+                            <path d="M8 12v.01"></path>
+                            <path d="M8 15v.01"></path>
+                            <path d="M16 14v.01"></path>
+                            <path d="M16 17v.01"></path>
+                        </svg>
+                    </div>
                     <h4>Inventario</h4>
                     <p>Control de insumos y existencias disponibles.</p>
                 </button>
+
                 <button class="modulo" onclick="irContenedores()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16"></path>
+                            <path d="M5 7l1 14h12l1-14"></path>
+                            <path d="M9 7V4h6v3"></path>
+                            <path d="M9 11v6"></path>
+                            <path d="M15 11v6"></path>
+                        </svg>
+                    </div>
                     <h4>Contenedores</h4>
                     <p>Administración y control de contenedores de insumos.</p>
                 </button>
+
                 <button class="modulo" onclick="irVentas()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+                        </svg>
+                    </div>
                     <h4>Ventas</h4>
                     <p>Registro de nuevas ventas y pedidos.</p>
                 </button>
+
                 <button class="modulo" onclick="irCaja()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="8" width="20" height="13" rx="2"></rect>
+                            <path d="M6 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path>
+                            <path d="M2 13h20"></path>
+                            <path d="M11 17h2"></path>
+                        </svg>
+                    </div>
                     <h4>Caja</h4>
                     <p>Control de apertura, cierre y movimientos de caja.</p>
                 </button>
+
             </div>
         </section>
+
+        <!-- CONSULTAS -->
 
         <section class="grupo">
             <h3>Consultas</h3>
+
             <div class="modulos">
+
                 <button class="modulo" onclick="irReportes()">
+                    <div class="modulo-icono">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m18 9-5 5-4-4-5 5"></path>
+                            <path d="M15 9h3v3"></path>
+                        </svg>
+                    </div>
                     <h4>Reportes</h4>
                     <p>Consulta de ventas, cajas y consumos del sistema.</p>
                 </button>
+
             </div>
         </section>
+
     </main>
 
-    <footer>Sistema de Gestión de Cafetería</footer>
+    <footer>
+        Sistema de Gestión de Cafetería
+    </footer>
+
+    <!-- MODAL DE CIERRE DE SESIÓN -->
 
     <div id="modalSalida" class="modal-fondo">
         <div class="modal">
+
             <h3>Hay una caja abierta</h3>
+
             <p>
                 Estás intentando cerrar sesión mientras tienes una caja abierta.
                 Puedes salir, pero la caja permanecerá abierta y deberá ser revisada
@@ -347,6 +605,7 @@
             </div>
 
             <label for="motivoSalida">Motivo de salida</label>
+
             <textarea id="motivoSalida" placeholder="Escribe el motivo..."></textarea>
 
             <div id="errorModal"></div>
@@ -355,10 +614,12 @@
                 <button class="btn-modal btn-cancelar" onclick="cancelarSalida()">
                     Permanecer en el sistema
                 </button>
+
                 <button id="btnConfirmarSalida" class="btn-modal btn-salir" onclick="confirmarSalida()">
                     Salir sin cerrar caja
                 </button>
             </div>
+
         </div>
     </div>
 
@@ -392,13 +653,33 @@
             }
         }
 
-        function irPersonal() { window.location.href = "/personal.html"; }
-        function irInventario() { window.location.href = "/inventario.html"; }
-        function irContenedores() { window.location.href = "/contenedores.html"; }
-        function irProductos() { window.location.href = "/productos.html"; }
-        function irVentas() { window.location.href = "/ventas.html"; }
-        function irCaja() { window.location.href = "/caja.html"; }
-        function irReportes() { window.location.href = "/reportes.html"; }
+        function irPersonal() {
+            window.location.href = "/personal.html";
+        }
+
+        function irInventario() {
+            window.location.href = "/inventario.html";
+        }
+
+        function irContenedores() {
+            window.location.href = "/contenedores.html";
+        }
+
+        function irProductos() {
+            window.location.href = "/productos.html";
+        }
+
+        function irVentas() {
+            window.location.href = "/ventas.html";
+        }
+
+        function irCaja() {
+            window.location.href = "/caja.html";
+        }
+
+        function irReportes() {
+            window.location.href = "/reportes.html";
+        }
 
         function mostrarModal() {
             document.getElementById("motivoSalida").value = "";
@@ -486,6 +767,7 @@
 
         verificarSesion();
     </script>
+
 </body>
 
 </html>

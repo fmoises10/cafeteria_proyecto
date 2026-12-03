@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 
@@ -12,13 +11,21 @@
 
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --background: #f5f7fb;
+            --primary: #79543b;
+            --primary-dark: #593a28;
+            --primary-light: #f3e9df;
+            --background: #f7f5f0;
             --surface: #ffffff;
-            --text: #172033;
-            --muted: #64748b;
-            --border: #e5eaf1;
+            --text: #302820;
+            --muted: #81776c;
+            --border: #e9e3da;
+            --gold: #c59a55;
+            --success: #287b50;
+            --success-light: #eaf5ee;
+            --danger: #bd4545;
+            --danger-light: #fff0ee;
+            --warning: #a87525;
+            --warning-light: #fff6e7;
         }
 
         * {
@@ -33,18 +40,26 @@
         }
 
         .topbar {
-            background: #172554;
-            color: white;
+            background: var(--surface);
+            color: var(--text);
             padding: 17px 0;
+            border-bottom: 1px solid var(--border);
         }
 
         .brand {
             font-size: 18px;
             font-weight: 700;
+            color: var(--primary-dark);
         }
 
         .brand i {
             margin-right: 9px;
+            color: var(--gold);
+        }
+
+        .topbar .small {
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .page-container {
@@ -57,6 +72,7 @@
             font-size: 27px;
             font-weight: 700;
             margin-bottom: 6px;
+            color: var(--text);
         }
 
         .page-subtitle {
@@ -79,12 +95,23 @@
             font-weight: 700;
         }
 
+        .status-badge.text-bg-secondary {
+            background: #eeeae4 !important;
+            color: #71675c !important;
+        }
+
+        .status-badge.text-bg-success {
+            background: var(--success-light) !important;
+            color: var(--success) !important;
+        }
+
         .section-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 15px;
             margin-bottom: 22px;
             overflow: hidden;
+            box-shadow: 0 3px 12px rgba(57, 42, 27, .035);
         }
 
         .section-header {
@@ -96,6 +123,7 @@
             font-size: 17px;
             font-weight: 700;
             margin: 0 0 5px;
+            color: var(--text);
         }
 
         .section-header p {
@@ -115,10 +143,11 @@
             align-items: center;
             justify-content: center;
             border-radius: 10px;
-            background: #eff6ff;
+            background: var(--primary-light);
             color: var(--primary);
             font-size: 19px;
             margin-right: 10px;
+            vertical-align: middle;
         }
 
         .stat-card {
@@ -128,6 +157,12 @@
             padding: 21px;
             height: 100%;
             position: relative;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(57, 42, 27, .07);
         }
 
         .stat-label {
@@ -140,6 +175,7 @@
             font-size: 27px;
             font-weight: 700;
             letter-spacing: -.5px;
+            color: var(--text);
         }
 
         .stat-description {
@@ -157,58 +193,109 @@
         }
 
         .stat-blue .stat-icon {
-            color: #2563eb;
+            color: var(--primary);
         }
 
         .stat-green .stat-icon {
-            color: #16a34a;
+            color: var(--success);
         }
 
         .stat-purple .stat-icon {
-            color: #7c3aed;
+            color: var(--gold);
+        }
+
+        .stat-purple .stat-value {
+            color: var(--success) !important;
         }
 
         .form-label {
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 8px;
+            color: var(--text);
         }
 
         .form-control {
             min-height: 45px;
             border-radius: 9px;
-            border-color: #dce3ed;
+            border-color: var(--border);
+            color: var(--text);
+            background-color: #fff;
+        }
+
+        textarea.form-control {
+            min-height: auto;
         }
 
         .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 154, 85, .15);
+        }
+
+        .form-control::placeholder {
+            color: #aaa198;
         }
 
         .btn {
             border-radius: 9px;
             font-weight: 600;
             padding: 10px 17px;
+            transition: all .2s ease;
         }
 
         .btn-primary {
             background: var(--primary);
             border-color: var(--primary);
+            color: #fff;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover,
+        .btn-primary:focus {
             background: var(--primary-dark);
             border-color: var(--primary-dark);
+            color: #fff;
+        }
+
+        .btn-primary:disabled {
+            background: #a58d7a;
+            border-color: #a58d7a;
+        }
+
+        .btn-outline-secondary {
+            color: #71675c;
+            border-color: #d8d0c6;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #eee9e2;
+            color: var(--primary-dark);
+            border-color: #d8d0c6;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #a53737;
+            border-color: #a53737;
+        }
+
+        .btn-success {
+            background: var(--success);
+            border-color: var(--success);
         }
 
         .table {
             margin-bottom: 0;
             vertical-align: middle;
+            color: var(--text);
         }
 
         .table thead th {
-            background: #f8fafc;
-            color: #475569;
+            background: #f8f6f2;
+            color: #71675c;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: .3px;
@@ -221,12 +308,18 @@
             padding: 14px;
             font-size: 13px;
             white-space: nowrap;
+            border-color: #f0ece6;
+        }
+
+        .table-hover tbody tr:hover td {
+            background: #fcfaf7;
         }
 
         .empty-state {
             text-align: center;
             color: var(--muted);
             padding: 28px 15px !important;
+            white-space: normal !important;
         }
 
         .empty-state i {
@@ -243,41 +336,55 @@
         }
 
         .closing-panel {
-            background: #fffafa;
-            border-color: #fee2e2;
+            background: #fffdfb;
+            border-color: #ecd9d3;
+        }
+
+        .closing-panel .section-header {
+            background: #fff9f7;
         }
 
         .closing-panel .section-icon {
-            background: #fef2f2;
-            color: #dc2626;
+            background: var(--danger-light);
+            color: var(--danger);
         }
 
         .history-label {
-            background: #eff6ff;
-            color: #1d4ed8;
+            background: var(--primary-light);
+            color: var(--primary-dark);
             border-radius: 20px;
-            padding: 6px 11px;
+            padding: 7px 12px;
             font-size: 12px;
             font-weight: 700;
         }
 
         .modal-content {
-            border: none;
+            border: 1px solid var(--border);
             border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(35, 25, 15, .15);
         }
 
-        .modal-header,
+        .modal-header {
+            border-bottom: 1px solid var(--border);
+            padding: 19px 22px;
+        }
+
         .modal-footer {
-            border: none;
+            border-top: 1px solid var(--border);
+            padding: 16px 22px;
         }
 
         .modal-body {
             padding: 25px;
         }
 
+        .modal-title {
+            color: var(--text);
+        }
+
         .other-box-card {
-            background: #fff;
-            border: 1px solid #f3d28b;
+            background: #fffaf1;
+            border: 1px solid #ead8b7;
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 12px;
@@ -287,19 +394,23 @@
             margin-bottom: 0;
         }
 
+        .other-box-card .fw-bold {
+            color: var(--primary-dark);
+        }
+
         .btn-admin-close {
             background: #fff;
-            color: #475569;
-            border: 1px solid #cbd5e1;
+            color: var(--primary);
+            border: 1px solid #d7c5b5;
             padding: 7px 11px;
             font-size: 12px;
             white-space: nowrap;
         }
 
         .btn-admin-close:hover {
-            background: #f1f5f9;
-            color: #1e293b;
-            border-color: #94a3b8;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: #c4a990;
         }
 
         .admin-modal-icon {
@@ -308,11 +419,81 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #eff6ff;
-            color: #2563eb;
+            background: var(--primary-light);
+            color: var(--primary);
             border-radius: 12px;
             font-size: 20px;
             margin-bottom: 15px;
+        }
+
+        #mensaje {
+            border-radius: 10px;
+            font-size: 13px;
+            padding: 13px 16px;
+        }
+
+        .alert-success {
+            background: var(--success-light);
+            border-color: #cce5d4;
+            color: #236640;
+        }
+
+        .alert-danger {
+            background: var(--danger-light);
+            border-color: #f1d0cb;
+            color: #9e3737;
+        }
+
+        .alert-warning {
+            background: var(--warning-light);
+            border-color: #f0dfbd;
+            color: #8b641f;
+        }
+
+        .alert-info {
+            background: #f1f0ed;
+            border-color: var(--border);
+            color: var(--primary-dark);
+        }
+
+        .badge.text-bg-warning {
+            background: var(--warning-light) !important;
+            color: var(--warning) !important;
+            border: 1px solid #f0dfbd;
+        }
+
+        .badge.text-bg-secondary {
+            background: #eeeae4 !important;
+            color: #71675c !important;
+        }
+
+        .badge.text-bg-success {
+            background: var(--success-light) !important;
+            color: var(--success) !important;
+        }
+
+        .text-primary {
+            color: var(--primary) !important;
+        }
+
+        .text-success {
+            color: var(--success) !important;
+        }
+
+        .text-secondary {
+            color: var(--muted) !important;
+        }
+
+        .bg-light {
+            background: #f8f6f2 !important;
+        }
+
+        .text-danger {
+            color: var(--danger) !important;
+        }
+
+        .btn-close:focus {
+            box-shadow: 0 0 0 3px rgba(197, 154, 85, .2);
         }
 
         @media (max-width: 600px) {
@@ -339,6 +520,15 @@
 
             .btn-mobile {
                 width: 100%;
+            }
+
+            .topbar {
+                padding: 14px 0;
+            }
+
+            .topbar .container-fluid {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
             }
         }
     </style>
@@ -378,7 +568,7 @@
         <section id="seccionOtrasCajas" class="section-card" style="display:none;">
             <div class="section-header">
                 <h2>
-                    <span class="section-icon" style="background:#fff7ed;color:#c2410c;">
+                    <span class="section-icon" style="background:#fff6e7;color:#a87525;">
                         <i class="bi bi-exclamation-triangle"></i>
                     </span>
                     Cajas pendientes de cierre
@@ -468,7 +658,7 @@
                 <div class="col-md-4">
                     <div class="stat-card stat-purple">
                         <div class="stat-label">Efectivo esperado</div>
-                        <div class="stat-value text-success">
+                        <div class="stat-value">
                             Bs <span id="mostrarEsperado">0.00</span>
                         </div>
                         <div class="stat-description">Monto inicial más ventas en efectivo.</div>
@@ -617,7 +807,7 @@
 
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="tituloModalCierre">
-                        <i class="bi bi-exclamation-circle text-warning me-2"></i>
+                        <i class="bi bi-exclamation-circle me-2" style="color:var(--gold);"></i>
                         Confirmar cierre de caja
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
