@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -7,43 +8,112 @@
     <title>Reportes - Sistema de Cafetería</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --fondo: #f8f6f1;
+            --cafe: #543c2e;
+            --dorado: #b58b50;
+            --borde: #e9e2d7;
+            --texto: #493b32;
+        }
+
         body {
-            background: #f4f6f9;
+            background: var(--fondo);
+            color: var(--texto);
         }
 
         .navbar {
-            background: #172554;
+            background: var(--cafe);
         }
 
         .card {
-            border: none;
-            border-radius: 12px;
-        }
-
-        .table thead th {
-            background: #eef2ff;
-            white-space: nowrap;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
         }
 
         .seccion {
             margin-top: 30px;
         }
 
-        .filtros {
-            border-radius: 12px;
-            border: none;
+        .table thead th {
+            background: #f1ece3;
+            color: var(--cafe);
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .btn-cafe {
+            background: var(--cafe);
+            color: white;
+        }
+
+        .btn-cafe:hover {
+            background: #70513d;
+            color: white;
         }
 
         .rol-usuario {
-            font-size: 0.75rem;
+            display: inline-block;
+            font-size: .72rem;
             font-weight: 600;
-            color: #475569;
-            background: #e2e8f0;
+            color: #745b3e;
+            background: #f1e7d5;
             padding: 3px 7px;
             border-radius: 5px;
             margin-left: 5px;
+        }
+
+        .titulo-seccion {
+            color: var(--cafe);
+            font-weight: 700;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+        }
+
+        .modal-header {
+            background: var(--cafe);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        .dato-venta {
+            background: #f8f5ef;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            padding: 12px;
+            height: 100%;
+        }
+
+        .dato-venta small {
+            color: #887968;
+        }
+
+        .dato-venta strong {
+            display: block;
+            margin-top: 3px;
+        }
+
+        .total-venta {
+            background: #f1e8d9;
+            border-radius: 10px;
+            padding: 15px;
+            color: var(--cafe);
+        }
+
+        .toast-container {
+            z-index: 1100;
         }
     </style>
 </head>
@@ -52,6 +122,7 @@
 
     <nav class="navbar navbar-dark px-4 py-3">
         <span class="navbar-brand fw-bold">
+            <i class="bi bi-clipboard-data me-2"></i>
             Sistema de Cafetería | Reportes
         </span>
     </nav>
@@ -61,19 +132,17 @@
         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
             <div>
                 <h3 class="fw-bold mb-1">Reportes del Sistema</h3>
-                <p class="text-muted mb-0">
-                    Resumen de ventas, cajas y consumos
-                </p>
+                <p class="text-muted mb-0">Resumen de ventas, cajas y consumos</p>
             </div>
 
-            <button class="btn btn-outline-primary" onclick="volver()">
-                Volver al panel
+            <button class="btn btn-outline-secondary" onclick="volver()">
+                <i class="bi bi-arrow-left me-1"></i> Volver al panel
             </button>
         </div>
 
         <!-- FILTROS -->
 
-        <div class="card shadow-sm p-3 filtros mb-4">
+        <div class="card shadow-sm p-3 mb-4">
             <h6 class="fw-bold mb-3">Filtrar reportes por período</h6>
 
             <div class="row g-3 align-items-end">
@@ -102,7 +171,7 @@
 
                 <div class="col-md-2">
                     <button class="btn btn-outline-secondary w-100" onclick="restablecerFiltro()">
-                        Restablecer
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Restablecer
                     </button>
                 </div>
 
@@ -116,36 +185,40 @@
         <!-- VENTAS -->
 
         <section class="seccion">
-            <h5 class="fw-bold mb-3">Resumen de ventas</h5>
+            <h5 class="titulo-seccion mb-3">
+                <i class="bi bi-receipt me-2"></i>Resumen de ventas
+            </h5>
 
             <div class="row g-3">
+
                 <div class="col-md-4">
                     <div class="card shadow-sm p-3">
                         <div class="text-muted">Cantidad de ventas</div>
-                        <h3 id="cantidadVentas">0</h3>
+                        <h3 id="cantidadVentas" class="fw-bold">0</h3>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="card shadow-sm p-3">
                         <div class="text-muted">Total vendido</div>
-                        <h3>Bs <span id="totalVentas">0.00</span></h3>
+                        <h3 class="fw-bold">Bs <span id="totalVentas">0.00</span></h3>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="card shadow-sm p-3">
                         <div class="text-muted">Ventas en efectivo</div>
-                        <h3>Bs <span id="efectivo">0.00</span></h3>
+                        <h3 class="fw-bold">Bs <span id="efectivo">0.00</span></h3>
                     </div>
                 </div>
+
             </div>
 
             <div class="card shadow-sm p-3 mt-3">
                 <h6 class="fw-bold">Ventas por método de pago</h6>
 
                 <div class="table-responsive">
-                    <table class="table table-hover">
+                    <table class="table table-hover mb-0">
                         <thead>
                             <tr>
                                 <th>Método de pago</th>
@@ -171,7 +244,7 @@
             </div>
 
             <div class="card shadow-sm p-3 mt-3">
-                <h6 class="fw-bold">Detalle de ventas</h6>
+                <h6 class="fw-bold mb-3">Detalle de ventas</h6>
 
                 <div class="table-responsive">
                     <table class="table table-hover">
@@ -182,8 +255,8 @@
                                 <th>Total</th>
                                 <th>Método de pago</th>
                                 <th>Productos vendidos</th>
-                                <th>Cantidades</th>
                                 <th>Usuario responsable</th>
+                                <th>Detalle</th>
                             </tr>
                         </thead>
                         <tbody id="listaVentas"></tbody>
@@ -195,7 +268,9 @@
         <!-- CAJAS -->
 
         <section class="seccion">
-            <h5 class="fw-bold mb-3">Historial de cajas</h5>
+            <h5 class="titulo-seccion mb-3">
+                <i class="bi bi-cash-stack me-2"></i>Historial de cajas
+            </h5>
 
             <div class="card shadow-sm p-3">
                 <div class="table-responsive">
@@ -221,13 +296,15 @@
         <!-- CONSUMOS -->
 
         <section class="seccion">
-            <h5 class="fw-bold mb-3">Reporte de consumos</h5>
+            <h5 class="titulo-seccion mb-3">
+                <i class="bi bi-box-seam me-2"></i>Reporte de consumos
+            </h5>
 
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
                     <div class="card shadow-sm p-3">
                         <div class="text-muted">Registros de consumo</div>
-                        <h3 id="cantidadConsumos">0</h3>
+                        <h3 id="cantidadConsumos" class="fw-bold">0</h3>
                     </div>
                 </div>
             </div>
@@ -272,11 +349,104 @@
 
     </div>
 
+    <!-- MODAL DETALLE DE VENTA -->
+
+    <div class="modal fade" id="modalDetalleVenta" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title fw-bold">
+                            <i class="bi bi-receipt me-2"></i>Detalle de venta
+                        </h5>
+                        <small id="modalNumeroVenta"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="dato-venta">
+                                <small>Fecha</small>
+                                <strong id="detalleFecha">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="dato-venta">
+                                <small>Responsable</small>
+                                <strong id="detalleUsuario">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="dato-venta">
+                                <small>Método de pago</small>
+                                <strong id="detalleMetodo">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">Productos vendidos</h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th class="text-center">Cantidad</th>
+                                    <th class="text-end">Precio unitario</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detalleProductos"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="total-venta d-flex justify-content-between align-items-center">
+                        <strong>Total de la venta</strong>
+                        <h4 class="fw-bold mb-0">Bs <span id="detalleTotal">0.00</span></h4>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN -->
+
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notificacion" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto" id="tituloNotificacion">Aviso</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="mensajeNotificacion"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
 
         let ventasOriginales = [];
         let cajasOriginales = [];
         let consumosOriginales = [];
+
+        const modalDetalle = new bootstrap.Modal(
+            document.getElementById("modalDetalleVenta")
+        );
 
         function numero(valor) {
             return Number(valor || 0).toFixed(2);
@@ -284,13 +454,27 @@
 
         function formatearFecha(fecha) {
             if (!fecha) return "-";
-            return new Date(fecha).toLocaleString();
+
+            const fechaConvertida = new Date(fecha);
+
+            if (isNaN(fechaConvertida.getTime())) return "-";
+
+            return fechaConvertida.toLocaleString();
         }
 
         function crearCelda(valor) {
             const td = document.createElement("td");
             td.textContent = valor ?? "-";
             return td;
+        }
+
+        function notificar(mensaje, titulo = "Aviso") {
+            document.getElementById("tituloNotificacion").textContent = titulo;
+            document.getElementById("mensajeNotificacion").textContent = mensaje;
+
+            bootstrap.Toast.getOrCreateInstance(
+                document.getElementById("notificacion")
+            ).show();
         }
 
         function crearCeldaUsuario(venta) {
@@ -306,7 +490,6 @@
                 const etiqueta = document.createElement("span");
                 etiqueta.className = "rol-usuario";
                 etiqueta.textContent = rol;
-
                 td.appendChild(etiqueta);
             }
 
@@ -347,7 +530,6 @@
             if (periodo === "semana") {
                 const inicio = new Date();
                 const dia = inicio.getDay();
-
                 const diferencia = dia === 0 ? 6 : dia - 1;
 
                 inicio.setDate(inicio.getDate() - diferencia);
@@ -377,23 +559,13 @@
 
         function estaDentroDelRango(fecha, rango) {
 
-            if (!rango.desde && !rango.hasta) {
-                return true;
-            }
-
-            if (!fecha) {
-                return false;
-            }
+            if (!rango.desde && !rango.hasta) return true;
+            if (!fecha) return false;
 
             const dia = String(fecha).substring(0, 10);
 
-            if (rango.desde && dia < rango.desde) {
-                return false;
-            }
-
-            if (rango.hasta && dia > rango.hasta) {
-                return false;
-            }
+            if (rango.desde && dia < rango.desde) return false;
+            if (rango.hasta && dia > rango.hasta) return false;
 
             return true;
         }
@@ -424,6 +596,11 @@
         function aplicarFiltro() {
 
             const rango = obtenerRango();
+
+            if (rango.desde && rango.hasta && rango.desde > rango.hasta) {
+                notificar("La fecha inicial no puede ser posterior a la fecha final.");
+                return;
+            }
 
             const ventas = ventasOriginales.filter(venta =>
                 estaDentroDelRango(venta.fecha, rango)
@@ -471,6 +648,36 @@
                 `Mostrando registros del período: ${document.getElementById("periodo").selectedOptions[0].text}.`;
         }
 
+        // AGRUPAR PRODUCTOS REPETIDOS
+
+        function agruparProductos(productos) {
+
+            const agrupados = new Map();
+
+            productos.forEach(producto => {
+
+                const nombre = producto.nombre || "Producto no identificado";
+                const precio = Number(producto.precio || 0);
+                const clave = nombre + "|" + precio;
+
+                if (!agrupados.has(clave)) {
+                    agrupados.set(clave, {
+                        nombre,
+                        cantidad: 0,
+                        precio,
+                        subtotal: 0
+                    });
+                }
+
+                const item = agrupados.get(clave);
+
+                item.cantidad += Number(producto.cantidad || 0);
+                item.subtotal += Number(producto.subtotal || 0);
+            });
+
+            return Array.from(agrupados.values());
+        }
+
         // VENTAS
 
         function mostrarVentas(ventas) {
@@ -492,23 +699,12 @@
                 .filter(v => v.metodoPago === "TARJETA")
                 .reduce((suma, v) => suma + Number(v.total || 0), 0);
 
-            document.getElementById("cantidadVentas").textContent =
-                ventas.length;
-
-            document.getElementById("totalVentas").textContent =
-                numero(totalVentas);
-
-            document.getElementById("efectivo").textContent =
-                numero(efectivo);
-
-            document.getElementById("efectivoTabla").textContent =
-                numero(efectivo);
-
-            document.getElementById("qr").textContent =
-                numero(qr);
-
-            document.getElementById("tarjeta").textContent =
-                numero(tarjeta);
+            document.getElementById("cantidadVentas").textContent = ventas.length;
+            document.getElementById("totalVentas").textContent = numero(totalVentas);
+            document.getElementById("efectivo").textContent = numero(efectivo);
+            document.getElementById("efectivoTabla").textContent = numero(efectivo);
+            document.getElementById("qr").textContent = numero(qr);
+            document.getElementById("tarjeta").textContent = numero(tarjeta);
 
             const lista = document.getElementById("listaVentas");
             lista.innerHTML = "";
@@ -521,21 +717,28 @@
                     ? venta.productos
                     : [];
 
-                const nombres = productos.length
-                    ? productos.map(p => p.nombre).join(", ")
-                    : "Sin detalle";
+                const agrupados = agruparProductos(productos);
 
-                const cantidades = productos.length
-                    ? productos.map(p => p.cantidad).join(", ")
-                    : "-";
+                const nombres = agrupados.length
+                    ? agrupados.map(p => `${p.nombre} × ${p.cantidad}`).join(", ")
+                    : "Sin detalle";
 
                 fila.appendChild(crearCelda(venta.id));
                 fila.appendChild(crearCelda(formatearFecha(venta.fecha)));
                 fila.appendChild(crearCelda("Bs " + numero(venta.total)));
                 fila.appendChild(crearCelda(venta.metodoPago || "-"));
                 fila.appendChild(crearCelda(nombres));
-                fila.appendChild(crearCelda(cantidades));
                 fila.appendChild(crearCeldaUsuario(venta));
+
+                const tdDetalle = document.createElement("td");
+                const boton = document.createElement("button");
+
+                boton.className = "btn btn-sm btn-cafe";
+                boton.innerHTML = '<i class="bi bi-eye me-1"></i> Ver detalle';
+                boton.addEventListener("click", () => abrirDetalleVenta(venta));
+
+                tdDetalle.appendChild(boton);
+                fila.appendChild(tdDetalle);
 
                 lista.appendChild(fila);
             });
@@ -544,6 +747,63 @@
                 lista.innerHTML =
                     '<tr><td colspan="7" class="text-center text-muted">No hay ventas en este período</td></tr>';
             }
+        }
+
+        // MODAL DETALLE DE VENTA
+
+        function abrirDetalleVenta(venta) {
+
+            document.getElementById("modalNumeroVenta").textContent =
+                "Venta #" + venta.id;
+
+            document.getElementById("detalleFecha").textContent =
+                formatearFecha(venta.fecha);
+
+            document.getElementById("detalleUsuario").textContent =
+                venta.usuario || venta.vendedor || "No identificado";
+
+            document.getElementById("detalleMetodo").textContent =
+                venta.metodoPago || "-";
+
+            document.getElementById("detalleTotal").textContent =
+                numero(venta.total);
+
+            const lista = document.getElementById("detalleProductos");
+            lista.innerHTML = "";
+
+            const productos = Array.isArray(venta.productos)
+                ? venta.productos
+                : [];
+
+            const agrupados = agruparProductos(productos);
+
+            agrupados.forEach(producto => {
+
+                const fila = document.createElement("tr");
+
+                fila.appendChild(crearCelda(producto.nombre));
+
+                const cantidad = crearCelda(producto.cantidad);
+                cantidad.className = "text-center";
+                fila.appendChild(cantidad);
+
+                const precio = crearCelda("Bs " + numero(producto.precio));
+                precio.className = "text-end";
+                fila.appendChild(precio);
+
+                const subtotal = crearCelda("Bs " + numero(producto.subtotal));
+                subtotal.className = "text-end fw-semibold";
+                fila.appendChild(subtotal);
+
+                lista.appendChild(fila);
+            });
+
+            if (agrupados.length === 0) {
+                lista.innerHTML =
+                    '<tr><td colspan="4" class="text-center text-muted">No hay productos registrados</td></tr>';
+            }
+
+            modalDetalle.show();
         }
 
         // CAJAS
@@ -602,7 +862,7 @@
                 if (!agrupados[clave]) {
                     agrupados[clave] = {
                         insumo: nombre,
-                        unidad: unidad,
+                        unidad,
                         cantidadTotal: 0
                     };
                 }
@@ -690,8 +950,10 @@
             } catch (error) {
 
                 console.error(error);
-
-                alert("Ocurrió un error al cargar los reportes. Revisa la consola.");
+                notificar(
+                    "No se pudieron cargar los reportes. Comprueba la conexión e inténtalo nuevamente.",
+                    "Error al cargar"
+                );
             }
         }
 
@@ -704,5 +966,4 @@
     </script>
 
 </body>
-
 </html>
